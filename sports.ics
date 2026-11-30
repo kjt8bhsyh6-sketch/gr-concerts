@@ -24,6 +24,47 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:2026-11-30-calvin-knights-vs-hardin-simmons-universit-11eyev@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261130T190000
+DTEND;TZID=America/Detroit:20261130T220000
+SUMMARY:Calvin Knights vs. Hardin-Simmons University (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9265&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9265&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-grand-valley-state-lakers-vs-purdue-northw-1yob52@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261201T173000
+DTEND;TZID=America/Detroit:20261201T203000
+SUMMARY:Grand Valley State Lakers vs. Purdue Northwest (Women's Basketball
+ )
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14866&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14866&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-01-grand-valley-state-lakers-vs-purdue-northw-iy8e1u@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261201T193000
+DTEND;TZID=America/Detroit:20261201T223000
+SUMMARY:Grand Valley State Lakers vs. Purdue Northwest - Student T-Shirt G
+ iveaway (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14906&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14906&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-02-grand-rapids-griffins-vs-manitoba-moose@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261202T190000
@@ -33,6 +74,179 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-aquinas-saints-vs-iu-northwest-women-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261202T173000
+DTEND;TZID=America/Detroit:20261202T203000
+SUMMARY:Aquinas Saints vs. IU-Northwest (Women's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12620&sport_id=15 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12620&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-grcc-raiders-vs-kirtland-community-college-1n8ww2@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261202T173000
+DTEND;TZID=America/Detroit:20261202T203000
+SUMMARY:GRCC Raiders vs. Kirtland Community College (Women's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9860&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9860&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-calvin-knights-vs-saint-mary-s-college-ind-14l238@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261202T190000
+DTEND;TZID=America/Detroit:20261202T220000
+SUMMARY:Calvin Knights vs. Saint Mary's College (Ind.) (Women's Basketball
+ )
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9241&sport_id=14 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9241&sport_id=14
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-grcc-raiders-vs-kirtland-community-college-1q81ke@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261202T193000
+DTEND;TZID=America/Detroit:20261202T223000
+SUMMARY:GRCC Raiders vs. Kirtland Community College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9909&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9909&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-calvin-knights-vs-winter-invite-day-1-men-1msyhs@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261203T100000
+DTEND;TZID=America/Detroit:20261203T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 1) (Men's Swimming and Divin
+ g)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9290&sport_id=9 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9290&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-calvin-knights-vs-winter-invite-day-1-wome-1pxwdy@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261203T100000
+DTEND;TZID=America/Detroit:20261203T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 1) (Women's Swimming and Div
+ ing)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9312&sport_id=19 (confirm details with the 
+ venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9312&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-davenport-panthers-vs-lake-superior-state-1psulh@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261203T173000
+DTEND;TZID=America/Detroit:20261203T203000
+SUMMARY:Davenport Panthers vs. Lake Superior State (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75151&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75151&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-davenport-panthers-vs-lake-superior-state-1v9ift@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261203T193000
+DTEND;TZID=America/Detroit:20261203T223000
+SUMMARY:Davenport Panthers vs. Lake Superior State (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75370&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75370&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-calvin-knights-vs-winter-invite-day-2-men-1gk34q@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261204T100000
+DTEND;TZID=America/Detroit:20261204T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 2) (Men's Swimming and Divin
+ g)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9291&sport_id=9 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9291&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-calvin-knights-vs-winter-invite-day-2-wome-155i9v@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261204T100000
+DTEND;TZID=America/Detroit:20261204T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 2) (Women's Swimming and Div
+ ing)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9313&sport_id=19 (confirm details with the 
+ venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9313&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-davenport-panthers-vs-grand-valley-state-m-118f2y@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261204T173000
+DTEND;TZID=America/Detroit:20261204T203000
+SUMMARY:Davenport Panthers vs. Grand Valley State (Men's Ice Hockey (DI))
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75285&sport_id=9 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75285&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-grand-valley-state-lakers-vs-quincy-wrestling@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261204T190000
+DTEND;TZID=America/Detroit:20261204T220000
+SUMMARY:Grand Valley State Lakers vs. Quincy (Wrestling)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14771&sport_id=31 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14771&sport_id=31
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-calvin-knights-vs-hope-college-d1-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261204T203000
+DTEND;TZID=America/Detroit:20261204T233000
+SUMMARY:Calvin Knights vs. Hope College (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9354&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9354&sport_id=27
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-05-grand-rapids-gold-vs-wisconsin-herd@gr-concerts
@@ -46,6 +260,205 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-05-calvin-knights-vs-winter-invite-day-3-men-95us9r@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T100000
+DTEND;TZID=America/Detroit:20261205T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 3) (Men's Swimming and Divin
+ g)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9292&sport_id=9 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9292&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-calvin-knights-vs-winter-invite-day-3-wome-uex5nl@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T100000
+DTEND;TZID=America/Detroit:20261205T130000
+SUMMARY:Calvin Knights vs. Winter Invite (Day 3) (Women's Swimming and Div
+ ing)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9314&sport_id=19 (confirm details with the 
+ venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9314&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-calvin-knights-vs-university-of-wisconsin-14nhxv@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T130000
+DTEND;TZID=America/Detroit:20261205T160000
+SUMMARY:Calvin Knights vs. University of Wisconsin-La Crosse (Men's Basket
+ ball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9266&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9266&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-davenport-panthers-vs-saginaw-valley-state-1jt1bs@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T130000
+DTEND;TZID=America/Detroit:20261205T160000
+SUMMARY:Davenport Panthers vs. Saginaw Valley State (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75152&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75152&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-grcc-raiders-vs-north-central-michigan-col-1kscai@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T130000
+DTEND;TZID=America/Detroit:20261205T160000
+SUMMARY:GRCC Raiders vs. North Central Michigan College (Women's Basketbal
+ l)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9861&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9861&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-calvin-knights-vs-schoolcraft-college-d2-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T143000
+DTEND;TZID=America/Detroit:20261205T173000
+SUMMARY:Calvin Knights vs. Schoolcraft College (D2 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9384&sport_id=28 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9384&sport_id=28
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-davenport-panthers-vs-saginaw-valley-state-q7mi1v@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T150000
+DTEND;TZID=America/Detroit:20261205T180000
+SUMMARY:Davenport Panthers vs. Saginaw Valley State (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75371&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75371&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-grcc-raiders-vs-north-central-michigan-col-3gorzi@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T150000
+DTEND;TZID=America/Detroit:20261205T180000
+SUMMARY:GRCC Raiders vs. North Central Michigan College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9910&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9910&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-hope-college-vs-saint-mary-s-college-in-po-1dgfaf@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T150000
+DTEND;TZID=America/Detroit:20261205T180000
+SUMMARY:Hope College vs. Saint Mary's College (IN) - Poster Day (Women's B
+ asketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18672&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18672&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-davenport-panthers-vs-penn-state-women-s-i-1d3zil@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T211500
+DTEND;TZID=America/Detroit:20261206T001500
+SUMMARY:Davenport Panthers vs. Penn State (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 9:15 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75316&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75316&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-calvin-knights-vs-grshof-tournament-d1-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T190000
+DTEND;TZID=America/Detroit:20261205T220000
+SUMMARY:Calvin Knights vs. GRSHOF Tournament (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ calvinknights.com/calendar.aspx?game_id=9355&sport_id=27 (confirm details
+  with the venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9355&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-davenport-panthers-vs-tba-men-s-ice-hockey-di@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T190000
+DTEND;TZID=America/Detroit:20261205T220000
+SUMMARY:Davenport Panthers vs. TBA (Men's Ice Hockey (DI))
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ dupanthers.com/calendar.aspx?game_id=75286&sport_id=9 (confirm details wi
+ th the venue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75286&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-hope-college-vs-davenport-university-or-gr-288hx6@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261205T190000
+DTEND;TZID=America/Detroit:20261205T220000
+SUMMARY:Hope College vs. Davenport University or Grand Valley State Univer
+ sity (ACHA Men's Ice Hockey)
+LOCATION:Grand Rapids\, MI / Eagles Ice Arena\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ athletics.hope.edu/calendar.aspx?game_id=18791&sport_id=6 (confirm detail
+ s with the venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18791&sport_id=6
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-davenport-panthers-vs-penn-state-women-s-i-1tb8xg@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261206T103000
+DTEND;TZID=America/Detroit:20261206T133000
+SUMMARY:Davenport Panthers vs. Penn State (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:30 AM. Tickets/info: https://dupanthers
+ .com/calendar.aspx?game_id=75317&sport_id=32 (confirm details with the ve
+ nue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75317&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-davenport-panthers-vs-indiana-tech-men-s-i-1vtr6q@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261206T170000
+DTEND;TZID=America/Detroit:20261206T200000
+SUMMARY:Davenport Panthers vs. Indiana Tech (Men's Ice Hockey (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75348&sport_id=37 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75348&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-08-grand-rapids-gold-vs-wisconsin-herd@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261208T190000
@@ -55,6 +468,314 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
  .gofevo.com/group/2026274315?ref=W (confirm details with the venue)
 URL:https://www.gofevo.com/group/2026274315?ref=W
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-09-aquinas-saints-vs-cleary-men-s-hockey@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261209T140000
+DTEND;TZID=America/Detroit:20261209T170000
+SUMMARY:Aquinas Saints vs. Cleary (Men's Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12596&sport_id=8 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12596&sport_id=8
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-09-grand-valley-state-lakers-vs-florida-south-1jsb8y@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261209T190000
+DTEND;TZID=America/Detroit:20261209T220000
+SUMMARY:Grand Valley State Lakers vs. Florida Southern (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14908&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14908&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-09-hope-college-vs-kalamazoo-college-women-s-qsh00r@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261209T190000
+DTEND;TZID=America/Detroit:20261209T220000
+SUMMARY:Hope College vs. Kalamazoo College (Women's Basketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18673&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18673&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-10-davenport-panthers-vs-uindy-women-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261210T173000
+DTEND;TZID=America/Detroit:20261210T203000
+SUMMARY:Davenport Panthers vs. UIndy (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75153&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75153&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-grcc-raiders-vs-muskegon-community-college-15k3bg@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T163000
+DTEND;TZID=America/Detroit:20261211T193000
+SUMMARY:GRCC Raiders vs. Muskegon Community College (Women's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 4:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9864&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9864&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-grcc-raiders-vs-muskegon-community-college-fis7ee@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T183000
+DTEND;TZID=America/Detroit:20261211T213000
+SUMMARY:GRCC Raiders vs. Muskegon Community College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 6:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9911&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9911&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-grand-valley-state-lakers-vs-indiana-tech-jpg2tt@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T190000
+DTEND;TZID=America/Detroit:20261211T220000
+SUMMARY:Grand Valley State Lakers vs. Indiana Tech (Women's Wrestling)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14794&sport_id=33 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14794&sport_id=33
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-grand-valley-state-lakers-vs-indianapolis-1wpk8j@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T190000
+DTEND;TZID=America/Detroit:20261211T220000
+SUMMARY:Grand Valley State Lakers vs. Indianapolis (Wrestling)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14773&sport_id=31 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14773&sport_id=31
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-kalamazoo-wings-vs-wheeling-nailers-gratef-12i0bo@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T190000
+DTEND;TZID=America/Detroit:20261211T220000
+SUMMARY:Kalamazoo Wings vs. Wheeling Nailers (Grateful Dead Night + $3 Fri
+ day)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2026/12/11/grateful-dead-night-3-friday (confirm details with the venue
+ )
+URL:https://kwings.com/games/2026/12/11/grateful-dead-night-3-friday
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-muskegon-lumberjacks-vs-tri-city-storm@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T190000
+DTEND;TZID=America/Detroit:20261211T220000
+SUMMARY:Muskegon Lumberjacks vs. Tri-City Storm
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1463&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1463&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-davenport-panthers-vs-aquinas-college-wome-1u291e@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T203000
+DTEND;TZID=America/Detroit:20261211T233000
+SUMMARY:Davenport Panthers vs. Aquinas College (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75318&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75318&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-grand-valley-state-lakers-vs-gvsu-holiday-1yog94@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261211T190000
+DTEND;TZID=America/Detroit:20261211T220000
+SUMMARY:Grand Valley State Lakers vs. GVSU Holiday Open (Track & Field)
+LOCATION:Kelly Family Sports Center\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ gvsulakers.com/calendar.aspx?game_id=15004&sport_id=22 (confirm details w
+ ith the venue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=15004&sport_id=22
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-davenport-panthers-vs-michigan-state-men-s-1fsq7l@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T220000
+DTEND;TZID=America/Detroit:20261213T010000
+SUMMARY:Davenport Panthers vs. Michigan State (Men's Ice Hockey (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 PM. Tickets/info: https://dupanthers
+ .com/calendar.aspx?game_id=75351&sport_id=37 (confirm details with the ve
+ nue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75351&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-davenport-panthers-vs-grace-christian-men-d2arzl@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T130000
+DTEND;TZID=America/Detroit:20261212T160000
+SUMMARY:Davenport Panthers vs. Grace Christian (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75372&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75372&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-grand-valley-state-lakers-vs-lawrence-tech-d4ip0o@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T140000
+DTEND;TZID=America/Detroit:20261212T170000
+SUMMARY:Grand Valley State Lakers vs. Lawrence Tech - Teddy Bear Giveaway 
+ (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14909&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14909&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-grcc-raiders-vs-montcalm-community-college-1yjgqm@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T150000
+DTEND;TZID=America/Detroit:20261212T180000
+SUMMARY:GRCC Raiders vs. Montcalm Community College (Women's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9865&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9865&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-davenport-panthers-vs-aquinas-college-wome-18ehew@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T153000
+DTEND;TZID=America/Detroit:20261212T183000
+SUMMARY:Davenport Panthers vs. Aquinas College (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75319&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75319&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-grcc-raiders-vs-montcalm-community-college-gfx22z@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T170000
+DTEND;TZID=America/Detroit:20261212T200000
+SUMMARY:GRCC Raiders vs. Montcalm Community College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9912&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9912&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-muskegon-lumberjacks-vs-tri-city-storm@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T180000
+DTEND;TZID=America/Detroit:20261212T210000
+SUMMARY:Muskegon Lumberjacks vs. Tri-City Storm
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1464&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1464&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-davenport-panthers-vs-cleary-men-s-ice-hockey-di@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261212T204500
+DTEND;TZID=America/Detroit:20261212T234500
+SUMMARY:Davenport Panthers vs. Cleary (Men's Ice Hockey (DI))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:45 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75288&sport_id=9 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75288&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-13-grand-valley-state-lakers-vs-hillsdale-wom-qhasqg@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261213T130000
+DTEND;TZID=America/Detroit:20261213T160000
+SUMMARY:Grand Valley State Lakers vs. Hillsdale (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14869&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14869&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-13-kalamazoo-wings-vs-fort-wayne-komets-swiftie-day@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261213T150000
+DTEND;TZID=America/Detroit:20261213T180000
+SUMMARY:Kalamazoo Wings vs. Fort Wayne Komets (Swiftie Day)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 3:00 PM. Tickets/info: https://kwings.com/game
+ s/2026/12/13/swiftie-day (confirm details with the venue)
+URL:https://kwings.com/games/2026/12/13/swiftie-day
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-grand-valley-state-lakers-vs-cedarville-wo-1w8yhs@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261217T160000
+DTEND;TZID=America/Detroit:20261217T190000
+SUMMARY:Grand Valley State Lakers vs. Cedarville (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 4:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14870&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14870&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-aquinas-saints-vs-spring-arbor-men-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261217T190000
+DTEND;TZID=America/Detroit:20261217T220000
+SUMMARY:Aquinas Saints vs. Spring Arbor (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12806&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12806&sport_id=4
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18-grand-rapids-griffins-vs-milwaukee-admirals@gr-concerts
@@ -68,6 +789,20 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-18-kalamazoo-wings-vs-fort-wayne-komets-chris-j2of1m@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261218T190000
+DTEND;TZID=America/Detroit:20261218T220000
+SUMMARY:Kalamazoo Wings vs. Fort Wayne Komets (Christmas Jammies Night + $
+ 3 Friday)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2026/12/18/christmas-jammies-night-3-friday (confirm details with the v
+ enue)
+URL:https://kwings.com/games/2026/12/18/christmas-jammies-night-3-friday
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-19-grand-rapids-griffins-vs-milwaukee-admirals@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261219T190000
@@ -79,6 +814,70 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-19-davenport-panthers-vs-cedarville-women-s-b-12qjoh@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261219T130000
+DTEND;TZID=America/Detroit:20261219T160000
+SUMMARY:Davenport Panthers vs. Cedarville (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75154&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75154&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-19-calvin-knights-vs-ohio-wesleyan-university-15lk0e@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261219T150000
+DTEND;TZID=America/Detroit:20261219T180000
+SUMMARY:Calvin Knights vs. Ohio Wesleyan University (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9267&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9267&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20-grand-valley-state-lakers-vs-aquinas-men-s-1e4jo1@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261220T140000
+DTEND;TZID=America/Detroit:20261220T170000
+SUMMARY:Grand Valley State Lakers vs. Aquinas (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14910&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14910&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-aquinas-saints-vs-grace-christian-men-s-ba-5nffy2@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261222T150000
+DTEND;TZID=America/Detroit:20261222T180000
+SUMMARY:Aquinas Saints vs. Grace Christian (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12808&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12808&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-kalamazoo-wings-vs-cincinnati-cyclones-hoc-5c4qhv@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261226T190000
+DTEND;TZID=America/Detroit:20261226T220000
+SUMMARY:Kalamazoo Wings vs. Cincinnati Cyclones (Hockey with the Heelers)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2026/12/26/hockey-with-the-heelers (confirm details with the venue)
+URL:https://kwings.com/games/2026/12/26/hockey-with-the-heelers
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-27-grand-rapids-gold-vs-osceola-magic@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261227T150000
@@ -88,6 +887,18 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Basketball (NBA G League)\, 3:00 PM. Tickets/info: https://www
  .gofevo.com/group/2026274315?ref=W (confirm details with the venue)
 URL:https://www.gofevo.com/group/2026274315?ref=W
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-muskegon-lumberjacks-vs-youngstown-phantoms@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261228T191000
+DTEND;TZID=America/Detroit:20261228T221000
+SUMMARY:Muskegon Lumberjacks vs. Youngstown Phantoms
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:10 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1468&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1468&sport_id=16
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-29-great-lakes-invitational-semifinals-michig-e4qd4a@gr-concer
@@ -104,6 +915,32 @@ DESCRIPTION:Hockey (NCAA)\, 3:30 PM & 7:00 PM. Tickets/info: https://www.v
 URL:https://www.vanandelarena.com/events/2026/great-lakes-invitational
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-29-hope-college-vs-north-park-university-men-1edts0@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261229T190000
+DTEND;TZID=America/Detroit:20261229T220000
+SUMMARY:Hope College vs. North Park University (Men's Basketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18648&sport_id=4 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18648&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-muskegon-lumberjacks-vs-youngstown-phantoms@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261229T191000
+DTEND;TZID=America/Detroit:20261229T221000
+SUMMARY:Muskegon Lumberjacks vs. Youngstown Phantoms
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:10 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1469&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1469&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-30-great-lakes-invitational-third-place-game-1e6jum@gr-concert
  s
 DTSTAMP:20261023T120000Z
@@ -118,6 +955,21 @@ DESCRIPTION:Hockey (NCAA)\, 3:30 PM & 7:00 PM. Tickets/info: https://www.v
 URL:https://www.vanandelarena.com/events/2026/great-lakes-invitational
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-30-hope-college-university-of-st-thomas-tx-5-n5vg9w@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261230T190000
+DTEND;TZID=America/Detroit:20261230T220000
+SUMMARY:Hope College — University of St. Thomas (TX) - 5 p.m.\, Olivet vs.
+  North Park (Men's Basketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18649&sport_id=4 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18649&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-31-grand-rapids-griffins-vs-milwaukee-admirals@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261231T180000
@@ -127,6 +979,56 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 6:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-davenport-panthers-vs-northern-michigan-wo-9bnrc9@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261231T130000
+DTEND;TZID=America/Detroit:20261231T160000
+SUMMARY:Davenport Panthers vs. Northern Michigan (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75156&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75156&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-davenport-panthers-vs-northern-michigan-me-1sexed@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261231T150000
+DTEND;TZID=America/Detroit:20261231T180000
+SUMMARY:Davenport Panthers vs. Northern Michigan (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75374&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75374&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-kalamazoo-wings-vs-toledo-walleye-new-year-s-eve@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261231T180000
+DTEND;TZID=America/Detroit:20261231T210000
+SUMMARY:Kalamazoo Wings vs. Toledo Walleye (New Year's Eve)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 6:00 PM. Tickets/info: https://kwings.com/game
+ s/2026/12/31/new-years-eve (confirm details with the venue)
+URL:https://kwings.com/games/2026/12/31/new-years-eve
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-muskegon-lumberjacks-vs-chicago-steel@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20261231T190000
+DTEND;TZID=America/Detroit:20261231T220000
+SUMMARY:Muskegon Lumberjacks vs. Chicago Steel
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1470&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1470&sport_id=16
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-01-grand-rapids-gold-vs-windy-city-bulls@gr-concerts
@@ -151,6 +1053,45 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-02-davenport-panthers-vs-michigan-tech-women-1iolow@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270102T130000
+DTEND;TZID=America/Detroit:20270102T160000
+SUMMARY:Davenport Panthers vs. Michigan Tech (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75157&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75157&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-calvin-knights-vs-hope-college-women-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270102T150000
+DTEND;TZID=America/Detroit:20270102T180000
+SUMMARY:Calvin Knights vs. Hope College (Women's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9245&sport_id=14 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9245&sport_id=14
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-02-davenport-panthers-vs-michigan-tech-men-s-nyngf4@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270102T150000
+DTEND;TZID=America/Detroit:20270102T180000
+SUMMARY:Davenport Panthers vs. Michigan Tech (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75375&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75375&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-05-grand-rapids-gold-vs-long-island-nets@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270105T190000
@@ -173,6 +1114,99 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-06-aquinas-saints-vs-lawrence-tech-women-s-ba-ewbne6@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T173000
+DTEND;TZID=America/Detroit:20270106T203000
+SUMMARY:Aquinas Saints vs. Lawrence Tech (Women's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12627&sport_id=15 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12627&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-grcc-raiders-vs-alpena-community-college-w-1kg4se@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T173000
+DTEND;TZID=America/Detroit:20270106T203000
+SUMMARY:GRCC Raiders vs. Alpena Community College (Women's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9866&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9866&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-calvin-knights-vs-alma-college-women-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T190000
+DTEND;TZID=America/Detroit:20270106T220000
+SUMMARY:Calvin Knights vs. Alma College (Women's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9246&sport_id=14 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9246&sport_id=14
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-hope-college-vs-trine-university-women-s-b-1ejug7@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T190000
+DTEND;TZID=America/Detroit:20270106T220000
+SUMMARY:Hope College vs. Trine University (Women's Basketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18678&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18678&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-kalamazoo-wings-vs-fort-wayne-komets-2-6-9-1ljavn@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T190000
+DTEND;TZID=America/Detroit:20270106T220000
+SUMMARY:Kalamazoo Wings vs. Fort Wayne Komets (2/6/9 Night + Winning Weekd
+ ay)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/06/269-night-winning-weekday (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/06/269-night-winning-weekday
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-aquinas-saints-vs-lawrence-tech-men-s-basketball@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T193000
+DTEND;TZID=America/Detroit:20270106T223000
+SUMMARY:Aquinas Saints vs. Lawrence Tech (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12809&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12809&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-06-grcc-raiders-vs-alpena-community-college-m-1d2o6f@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270106T193000
+DTEND;TZID=America/Detroit:20270106T223000
+SUMMARY:GRCC Raiders vs. Alpena Community College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9915&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9915&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-07-grand-rapids-rise-vs-orlando-valkyries@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270107T190000
@@ -182,6 +1216,32 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
  ams/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-07-grand-valley-state-lakers-vs-davenport-wom-czaz5i@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270107T173000
+DTEND;TZID=America/Detroit:20270107T203000
+SUMMARY:Grand Valley State Lakers vs. Davenport (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14874&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14874&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-07-grand-valley-state-lakers-vs-davenport-men-19j0is@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270107T193000
+DTEND;TZID=America/Detroit:20270107T223000
+SUMMARY:Grand Valley State Lakers vs. Davenport (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14913&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14913&sport_id=4
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-08-grand-rapids-gold-vs-college-park-skyhawks@gr-concerts
@@ -195,6 +1255,42 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-08-muskegon-risers-vs-home-opener-masl3-opponent-tba@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270108T190000
+DTEND;TZID=America/Detroit:20270108T220000
+SUMMARY:Muskegon Risers vs. Home opener (MASL3\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 7:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-08-calvin-knights-vs-davenport-university-d1-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270108T193000
+DTEND;TZID=America/Detroit:20270108T223000
+SUMMARY:Calvin Knights vs. Davenport University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9356&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9356&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-08-aquinas-saints-vs-purdue-women-s-ice-hockey@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270108T200000
+DTEND;TZID=America/Detroit:20270108T230000
+SUMMARY:Aquinas Saints vs. Purdue (Women's Ice Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12886&sport_id=19 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12886&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-09-grand-rapids-griffins-vs-iowa-wild@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270109T190000
@@ -204,6 +1300,124 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-grand-valley-state-lakers-vs-ferris-state-19znc3@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T130000
+DTEND;TZID=America/Detroit:20270109T160000
+SUMMARY:Grand Valley State Lakers vs. Ferris State - Wear Blue (Women's Ba
+ sketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14875&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14875&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-calvin-knights-vs-adrian-college-men-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T150000
+DTEND;TZID=America/Detroit:20270109T180000
+SUMMARY:Calvin Knights vs. Adrian College (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9271&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9271&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-grand-valley-state-lakers-vs-ferris-state-1tp3x4@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T150000
+DTEND;TZID=America/Detroit:20270109T180000
+SUMMARY:Grand Valley State Lakers vs. Ferris State - Wear Blue (Men's Bask
+ etball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14914&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14914&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-hope-college-vs-the-university-of-olivet-h-ovblrk@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T150000
+DTEND;TZID=America/Detroit:20270109T180000
+SUMMARY:Hope College vs. The University of Olivet - H-Club Event (Men's Ba
+ sketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18651&sport_id=4 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18651&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-muskegon-risers-women-vs-home-opener-maslw-zqm8uw@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T180000
+DTEND;TZID=America/Detroit:20270109T210000
+SUMMARY:Muskegon Risers Women vs. Home opener (MASLW\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASLW)\, 6:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-kalamazoo-wings-vs-cincinnati-cyclones-mar-t04yei@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T190000
+DTEND;TZID=America/Detroit:20270109T220000
+SUMMARY:Kalamazoo Wings vs. Cincinnati Cyclones (Marvel Night)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/09/marvel-night (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/09/marvel-night
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-aquinas-saints-vs-western-men-s-hockey@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T193000
+DTEND;TZID=America/Detroit:20270109T223000
+SUMMARY:Aquinas Saints vs. Western (Men's Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12600&sport_id=8 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12600&sport_id=8
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-davenport-panthers-vs-calvin-men-s-ice-hockey-di@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T200500
+DTEND;TZID=America/Detroit:20270109T230500
+SUMMARY:Davenport Panthers vs. Calvin (Men's Ice Hockey (DI))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:05 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75290&sport_id=9 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75290&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-09-davenport-panthers-vs-schoolcraft-college-7mn2zd@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270109T203000
+DTEND;TZID=America/Detroit:20270109T233000
+SUMMARY:Davenport Panthers vs. Schoolcraft College (Men's Ice Hockey (DII)
+ )
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75353&sport_id=37 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75353&sport_id=37
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-10-grand-rapids-griffins-vs-rockford-icehogs@gr-concerts
@@ -217,6 +1431,84 @@ DESCRIPTION:Hockey (AHL)\, 4:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-10-kalamazoo-wings-vs-indy-fuel-mascot-madness@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270110T150000
+DTEND;TZID=America/Detroit:20270110T180000
+SUMMARY:Kalamazoo Wings vs. Indy Fuel (Mascot Madness)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 3:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/10/mascot-madness (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/10/mascot-madness
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-aquinas-saints-vs-rochester-christian-wome-tp94rr@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270113T173000
+DTEND;TZID=America/Detroit:20270113T203000
+SUMMARY:Aquinas Saints vs. Rochester Christian (Women's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12629&sport_id=15 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12629&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-calvin-knights-vs-kalamazoo-college-men-s-1087l4@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270113T190000
+DTEND;TZID=America/Detroit:20270113T220000
+SUMMARY:Calvin Knights vs. Kalamazoo College (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9272&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9272&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-davenport-panthers-vs-aquinas-men-s-volleyball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270113T190000
+DTEND;TZID=America/Detroit:20270113T220000
+SUMMARY:Davenport Panthers vs. Aquinas (Men's Volleyball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75500&sport_id=39 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75500&sport_id=39
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-hope-college-vs-adrian-college-purple-comm-8ck3mb@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270113T190000
+DTEND;TZID=America/Detroit:20270113T220000
+SUMMARY:Hope College vs. Adrian College - Purple Community Game (Women's B
+ asketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18680&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18680&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-13-aquinas-saints-vs-rochester-christian-men-kscaxv@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270113T193000
+DTEND;TZID=America/Detroit:20270113T223000
+SUMMARY:Aquinas Saints vs. Rochester Christian (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12811&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12811&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-14-grand-rapids-rise-vs-columbus-fury@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270114T190000
@@ -226,6 +1518,60 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
  ams/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-davenport-panthers-vs-ferris-state-women-s-1t7xwv@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270114T173000
+DTEND;TZID=America/Detroit:20270114T203000
+SUMMARY:Davenport Panthers vs. Ferris State (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75160&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75160&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-grand-valley-state-lakers-vs-roosevelt-stu-4sugow@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270114T173000
+DTEND;TZID=America/Detroit:20270114T203000
+SUMMARY:Grand Valley State Lakers vs. Roosevelt - Student Retro Crewneck G
+ iveaway (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14876&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14876&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-davenport-panthers-vs-ferris-state-men-s-b-8cizli@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270114T193000
+DTEND;TZID=America/Detroit:20270114T223000
+SUMMARY:Davenport Panthers vs. Ferris State (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75378&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75378&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-14-grand-valley-state-lakers-vs-roosevelt-stu-18hhh5@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270114T193000
+DTEND;TZID=America/Detroit:20270114T223000
+SUMMARY:Grand Valley State Lakers vs. Roosevelt - Student Retro Crewneck G
+ iveaway (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14915&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14915&sport_id=4
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15-grand-rapids-griffins-vs-hamilton-hammers@gr-concerts
@@ -239,6 +1585,125 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-15-calvin-knights-vs-maranatha-baptist-univer-1hilit@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T140000
+DTEND;TZID=America/Detroit:20270115T170000
+SUMMARY:Calvin Knights vs. Maranatha Baptist University (Men's Volleyball)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9481&sport_id=30 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9481&sport_id=30
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-aquinas-saints-vs-john-flaminio-classic-me-yh8npi@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T170000
+DTEND;TZID=America/Detroit:20270115T200000
+SUMMARY:Aquinas Saints vs. John Flaminio Classic (Men's Track & Field)
+LOCATION:Alksnis Athletics & Recreation Building\, Grand Rapids\, MI\, Gra
+ nd Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=13021&sport_id=12 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=13021&sport_id=12
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-aquinas-saints-vs-john-flaminio-classic-wo-ms072k@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T170000
+DTEND;TZID=America/Detroit:20270115T200000
+SUMMARY:Aquinas Saints vs. John Flaminio Classic (Women's Track & Field)
+LOCATION:Alksnis Athletics & Recreation Building\, Grand Rapids\, MI\, Gra
+ nd Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=13009&sport_id=23 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=13009&sport_id=23
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-kalamazoo-wings-vs-bloomington-bison-k-win-13myzl@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T190000
+DTEND;TZID=America/Detroit:20270115T220000
+SUMMARY:Kalamazoo Wings vs. Bloomington Bison (K-Wings Champions Night + $
+ 3 Friday)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/15/k-wings-champions-night-3-friday (confirm details with the v
+ enue)
+URL:https://kwings.com/games/2027/01/15/k-wings-champions-night-3-friday
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-muskegon-lumberjacks-vs-dubuque-fighting-saints@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T190000
+DTEND;TZID=America/Detroit:20270115T220000
+SUMMARY:Muskegon Lumberjacks vs. Dubuque Fighting Saints
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1472&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1472&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-calvin-knights-vs-john-carroll-university-d1-acha@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T193000
+DTEND;TZID=America/Detroit:20270115T223000
+SUMMARY:Calvin Knights vs. John Carroll University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9359&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9359&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-calvin-knights-vs-lakeland-university-men-clo09f@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T200000
+DTEND;TZID=America/Detroit:20270115T230000
+SUMMARY:Calvin Knights vs. Lakeland University (Men's Volleyball)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9482&sport_id=30 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9482&sport_id=30
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-hope-college-vs-roosevelt-university-acha-1nbvg1@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T200000
+DTEND;TZID=America/Detroit:20270115T230000
+SUMMARY:Hope College vs. Roosevelt University (ACHA Men's Ice Hockey)
+LOCATION:Holland Ice Arena\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18792&sport_id=6 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18792&sport_id=6
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-15-davenport-panthers-vs-northern-michigan-wo-qrg32s@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270115T203000
+DTEND;TZID=America/Detroit:20270115T233000
+SUMMARY:Davenport Panthers vs. Northern Michigan (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75320&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75320&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-16-grand-rapids-griffins-vs-hamilton-hammers@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270116T190000
@@ -248,6 +1713,349 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-aquinas-saints-vs-indiana-tech-women-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T130000
+DTEND;TZID=America/Detroit:20270116T160000
+SUMMARY:Aquinas Saints vs. Indiana Tech (Women's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12630&sport_id=15 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12630&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-grcc-raiders-vs-kalamazoo-valley-community-ub94q@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T130000
+DTEND;TZID=America/Detroit:20270116T160000
+SUMMARY:GRCC Raiders vs. Kalamazoo Valley Community College (Women's Baske
+ tball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9869&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9869&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-grand-valley-state-lakers-vs-parkside-athl-1rgida@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T130000
+DTEND;TZID=America/Detroit:20270116T160000
+SUMMARY:Grand Valley State Lakers vs. Parkside - Athletics Fund Day (Women
+ 's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14877&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14877&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-lake-forest-college-men-s022f4@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T140000
+DTEND;TZID=America/Detroit:20270116T170000
+SUMMARY:Calvin Knights vs. Lake Forest College (Men's Volleyball)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9483&sport_id=30 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9483&sport_id=30
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-aquinas-saints-vs-indiana-tech-men-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Aquinas Saints vs. Indiana Tech (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12812&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12812&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-albion-college-women-s-b-wi4ajk@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Calvin Knights vs. Albion College (Women's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9249&sport_id=14 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9249&sport_id=14
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-davenport-panthers-vs-grand-valley-state-u-1v66s2@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Davenport Panthers vs. Grand Valley State University (Men's Swimmi
+ ng and Diving)
+LOCATION:Kentwood Aquatic Center\, Kentwood\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75421&sport_id=55 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75421&sport_id=55
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-davenport-panthers-vs-grand-valley-state-u-1fov7p@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Davenport Panthers vs. Grand Valley State University (Women's Swim
+ ming and Diving)
+LOCATION:Kentwood Aquatic Center\, Kentwood\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75436&sport_id=47 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75436&sport_id=47
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-grcc-raiders-vs-kalamazoo-valley-community-1894fh@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:GRCC Raiders vs. Kalamazoo Valley Community College (Men's Basketb
+ all)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9918&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9918&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-grand-valley-state-lakers-vs-parkside-athl-sdyz2a@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Grand Valley State Lakers vs. Parkside - Athletics Fund Day (Men's
+  Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14916&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14916&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-hope-college-vs-alma-college-purple-commun-1w431s@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T150000
+DTEND;TZID=America/Detroit:20270116T180000
+SUMMARY:Hope College vs. Alma College - Purple Community Game (Men's Baske
+ tball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18653&sport_id=4 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18653&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-davenport-panthers-vs-northern-michigan-wo-13gnpf@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T153000
+DTEND;TZID=America/Detroit:20270116T183000
+SUMMARY:Davenport Panthers vs. Northern Michigan (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75321&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75321&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-john-carroll-university-d1-acha@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T163000
+DTEND;TZID=America/Detroit:20270116T193000
+SUMMARY:Calvin Knights vs. John Carroll University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 4:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9360&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9360&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-aquinas-saints-vs-michigan-women-s-ice-hockey@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T170000
+DTEND;TZID=America/Detroit:20270116T200000
+SUMMARY:Aquinas Saints vs. Michigan (Women's Ice Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12668&sport_id=19 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12668&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-lakeland-university-men-1b3p3h@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T180000
+DTEND;TZID=America/Detroit:20270116T210000
+SUMMARY:Calvin Knights vs. Lakeland University (Men's Volleyball)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 6:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9484&sport_id=30 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9484&sport_id=30
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-muskegon-lumberjacks-vs-dubuque-fighting-saints@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T180000
+DTEND;TZID=America/Detroit:20270116T210000
+SUMMARY:Muskegon Lumberjacks vs. Dubuque Fighting Saints
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1473&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1473&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-kalamazoo-wings-vs-bloomington-bison-kids-night@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T190000
+DTEND;TZID=America/Detroit:20270116T220000
+SUMMARY:Kalamazoo Wings vs. Bloomington Bison (Kids Night)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/16/kids-night (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/16/kids-night
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-trine-university-d2-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T193000
+DTEND;TZID=America/Detroit:20270116T223000
+SUMMARY:Calvin Knights vs. Trine University (D2 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9386&sport_id=28 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9386&sport_id=28
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-aquinas-saints-vs-cleary-men-s-hockey@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T200000
+DTEND;TZID=America/Detroit:20270116T230000
+SUMMARY:Aquinas Saints vs. Cleary (Men's Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12602&sport_id=8 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12602&sport_id=8
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-davenport-panthers-vs-milwaukee-school-of-8qaiyw@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T204500
+DTEND;TZID=America/Detroit:20270116T234500
+SUMMARY:Davenport Panthers vs. Milwaukee School of Engineering (Men's Ice 
+ Hockey (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:45 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75354&sport_id=37 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75354&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-university-of-chicago-me-1veydu@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T190000
+DTEND;TZID=America/Detroit:20270116T220000
+SUMMARY:Calvin Knights vs. University of Chicago (Men's Swimming and Divin
+ g)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ calvinknights.com/calendar.aspx?game_id=9293&sport_id=9 (confirm details 
+ with the venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9293&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-calvin-knights-vs-university-of-chicago-wo-a4j53u@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T190000
+DTEND;TZID=America/Detroit:20270116T220000
+SUMMARY:Calvin Knights vs. University of Chicago (Women's Swimming and Div
+ ing)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ calvinknights.com/calendar.aspx?game_id=9315&sport_id=19 (confirm details
+  with the venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9315&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-davenport-panthers-vs-davenport-tournament-w1ycq2@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T190000
+DTEND;TZID=America/Detroit:20270116T220000
+SUMMARY:Davenport Panthers vs. Davenport Tournament (Men's Volleyball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ dupanthers.com/calendar.aspx?game_id=75501&sport_id=39 (confirm details w
+ ith the venue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75501&sport_id=39
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-16-grand-valley-state-lakers-vs-gvsu-bob-euba-1dwrn2@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270116T190000
+DTEND;TZID=America/Detroit:20270116T220000
+SUMMARY:Grand Valley State Lakers vs. GVSU Bob Eubanks Open (Track & Field
+ )
+LOCATION:Kelly Family Sports Center\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ gvsulakers.com/calendar.aspx?game_id=15005&sport_id=22 (confirm details w
+ ith the venue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=15005&sport_id=22
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-17-davenport-panthers-vs-milwaukee-school-of-1nsa09@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270117T123000
+DTEND;TZID=America/Detroit:20270117T153000
+SUMMARY:Davenport Panthers vs. Milwaukee School of Engineering (Men's Ice 
+ Hockey (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 12:30 PM. Tickets/info: https://dupanthers
+ .com/calendar.aspx?game_id=75355&sport_id=37 (confirm details with the ve
+ nue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75355&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-17-muskegon-lumberjacks-vs-usntdp-under-17@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270117T150000
+DTEND;TZID=America/Detroit:20270117T180000
+SUMMARY:Muskegon Lumberjacks vs. USNTDP Under-17
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 3:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1474&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1474&sport_id=16
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-19-grand-rapids-gold-vs-motor-city-cruise@gr-concerts
@@ -272,6 +2080,558 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-20-aquinas-saints-vs-cornerstone-women-s-basketball@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270120T173000
+DTEND;TZID=America/Detroit:20270120T203000
+SUMMARY:Aquinas Saints vs. Cornerstone (Women's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12631&sport_id=15 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12631&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-20-davenport-panthers-vs-cornerstone-men-s-vo-53qep1@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270120T173000
+DTEND;TZID=America/Detroit:20270120T203000
+SUMMARY:Davenport Panthers vs. Cornerstone (Men's Volleyball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75502&sport_id=39 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75502&sport_id=39
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-20-calvin-knights-vs-trine-university-men-s-b-1flzhn@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270120T190000
+DTEND;TZID=America/Detroit:20270120T220000
+SUMMARY:Calvin Knights vs. Trine University (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9274&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9274&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-20-hope-college-vs-kalamazoo-college-men-s-ba-r2tv73@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270120T190000
+DTEND;TZID=America/Detroit:20270120T220000
+SUMMARY:Hope College vs. Kalamazoo College (Men's Basketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18654&sport_id=4 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18654&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-20-aquinas-saints-vs-cornerstone-men-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270120T193000
+DTEND;TZID=America/Detroit:20270120T223000
+SUMMARY:Aquinas Saints vs. Cornerstone (Men's Basketball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12980&sport_id=4 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12980&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-21-davenport-panthers-vs-roosevelt-women-s-ba-16sska@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270121T173000
+DTEND;TZID=America/Detroit:20270121T203000
+SUMMARY:Davenport Panthers vs. Roosevelt (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75162&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75162&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-21-grand-valley-state-lakers-vs-michigan-tech-1feti8@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270121T173000
+DTEND;TZID=America/Detroit:20270121T203000
+SUMMARY:Grand Valley State Lakers vs. Michigan Tech - Student Mega Raffles
+  (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14878&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14878&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-21-davenport-panthers-vs-roosevelt-men-s-basketball@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270121T193000
+DTEND;TZID=America/Detroit:20270121T223000
+SUMMARY:Davenport Panthers vs. Roosevelt (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75380&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75380&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-21-grand-valley-state-lakers-vs-michigan-tech-cu7swb@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270121T193000
+DTEND;TZID=America/Detroit:20270121T223000
+SUMMARY:Grand Valley State Lakers vs. Michigan Tech - Student Mega Raffles
+  (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14917&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14917&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-calvin-knights-vs-purdue-university-northw-1jph6n@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T173000
+DTEND;TZID=America/Detroit:20270122T203000
+SUMMARY:Calvin Knights vs. Purdue University Northwest (D2 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9387&sport_id=28 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9387&sport_id=28
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-hope-college-vs-grand-valley-state-univers-yirdcf@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T183000
+DTEND;TZID=America/Detroit:20270122T213000
+SUMMARY:Hope College vs. Grand Valley State University - Senior Night (Men
+ 's Swimming and Diving)
+LOCATION:Holland Aquatic Center\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 6:30 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18704&sport_id=9 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18704&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-hope-college-vs-grand-valley-state-univers-bt7eal@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T183000
+DTEND;TZID=America/Detroit:20270122T213000
+SUMMARY:Hope College vs. Grand Valley State University - Senior Night (Wom
+ en's Swimming and Diving)
+LOCATION:Holland Aquatic Center\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 6:30 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18757&sport_id=18 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18757&sport_id=18
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-hope-college-vs-illinois-state-university-10riav@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T193000
+DTEND;TZID=America/Detroit:20270122T223000
+SUMMARY:Hope College vs. Illinois State University (ACHA Men's Ice Hockey)
+LOCATION:Holland Ice Arena\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18794&sport_id=6 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18794&sport_id=6
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-aquinas-saints-vs-rochester-christian-men-y1rltp@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T200000
+DTEND;TZID=America/Detroit:20270122T230000
+SUMMARY:Aquinas Saints vs. Rochester Christian (Men's Hockey)
+LOCATION:Southside Ice Arena\, Byron Center\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12603&sport_id=8 (confirm details with the venue)
+URL:https://aqsaints.com/calendar.aspx?game_id=12603&sport_id=8
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-calvin-knights-vs-syracuse-university-d1-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T203000
+DTEND;TZID=America/Detroit:20270122T233000
+SUMMARY:Calvin Knights vs. Syracuse University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9362&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9362&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-davenport-panthers-vs-grand-valley-state-w-1in4sa@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T203000
+DTEND;TZID=America/Detroit:20270122T233000
+SUMMARY:Davenport Panthers vs. Grand Valley State (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:30 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75322&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75322&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-grand-valley-state-lakers-vs-gvsu-bill-cli-19sr3l@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270122T190000
+DTEND;TZID=America/Detroit:20270122T220000
+SUMMARY:Grand Valley State Lakers vs. GVSU Bill Clinger Classic (Track & F
+ ield)
+LOCATION:Kelly Family Sports Center\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ gvsulakers.com/calendar.aspx?game_id=15006&sport_id=22 (confirm details w
+ ith the venue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=15006&sport_id=22
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-calvin-knights-vs-miaa-invite-men-s-swimmi-biuhg9@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T110000
+DTEND;TZID=America/Detroit:20270123T140000
+SUMMARY:Calvin Knights vs. MIAA Invite (Men's Swimming and Diving)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 11:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9294&sport_id=9 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9294&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-calvin-knights-vs-miaa-invite-women-s-swim-305drv@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T110000
+DTEND;TZID=America/Detroit:20270123T140000
+SUMMARY:Calvin Knights vs. MIAA Invite (Women's Swimming and Diving)
+LOCATION:Venema Aquatic Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 11:00 AM. Tickets/info: https://calvinknig
+ hts.com/calendar.aspx?game_id=9316&sport_id=19 (confirm details with the 
+ venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9316&sport_id=19
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-parkside-women-s-basketball@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T130000
+DTEND;TZID=America/Detroit:20270123T160000
+SUMMARY:Davenport Panthers vs. Parkside (Women's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75163&sport_id=15 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75163&sport_id=15
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-grand-valley-state-lakers-vs-northern-mich-wk5pl5@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T130000
+DTEND;TZID=America/Detroit:20270123T160000
+SUMMARY:Grand Valley State Lakers vs. Northern Michigan - Youth Jersey Giv
+ eaway | Alumni Day | Kids Day (Women's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 1:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14879&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14879&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-calvin-knights-vs-hope-college-men-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Calvin Knights vs. Hope College (Men's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9275&sport_id=3 (confirm details with the ve
+ nue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9275&sport_id=3
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-aquinas-college-men-qan8bi@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Davenport Panthers vs. Aquinas College (Men's Swimming and Diving)
+LOCATION:Kentwood Aquatic Center\, Kentwood\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75423&sport_id=55 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75423&sport_id=55
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-aquinas-college-wome-vufets@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Davenport Panthers vs. Aquinas College (Women's Swimming and Divin
+ g)
+LOCATION:Kentwood Aquatic Center\, Kentwood\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75438&sport_id=47 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75438&sport_id=47
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-parkside-men-s-basketball@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Davenport Panthers vs. Parkside (Men's Basketball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75381&sport_id=5 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75381&sport_id=5
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-grand-valley-state-lakers-vs-northern-mich-52ch2w@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Grand Valley State Lakers vs. Northern Michigan - Youth Jersey Giv
+ eaway | Alumni Day (Men's Basketball)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14918&sport_id=4 (confirm details with the venu
+ e)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14918&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-hope-college-vs-calvin-university-the-riva-ue222l@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T150000
+DTEND;TZID=America/Detroit:20270123T180000
+SUMMARY:Hope College vs. Calvin University - The Rivalry (Women's Basketba
+ ll)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 3:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18683&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18683&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-muskegon-risers-vs-home-game-masl3-opponent-tba@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T160000
+DTEND;TZID=America/Detroit:20270123T190000
+SUMMARY:Muskegon Risers vs. Home game (MASL3\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 4:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-grand-valley-state-m-elpaow@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T171500
+DTEND;TZID=America/Detroit:20270123T201500
+SUMMARY:Davenport Panthers vs. Grand Valley State (Men's Ice Hockey (DI))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:15 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75294&sport_id=9 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75294&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-calvin-knights-vs-syracuse-university-d1-acha@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T173000
+DTEND;TZID=America/Detroit:20270123T203000
+SUMMARY:Calvin Knights vs. Syracuse University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9363&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9363&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-muskegon-risers-women-vs-home-game-maslw-o-pq2rdj@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T180000
+DTEND;TZID=America/Detroit:20270123T210000
+SUMMARY:Muskegon Risers Women vs. Home game (MASLW\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASLW)\, 6:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-kalamazoo-wings-vs-indy-fuel-kalamazoo-kazoos@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T190000
+DTEND;TZID=America/Detroit:20270123T220000
+SUMMARY:Kalamazoo Wings vs. Indy Fuel (Kalamazoo Kazoos)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/23/kalamazoo-kazoos (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/23/kalamazoo-kazoos
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-hope-college-vs-illinois-state-university-sy645g@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T193000
+DTEND;TZID=America/Detroit:20270123T223000
+SUMMARY:Hope College vs. Illinois State University (ACHA Men's Ice Hockey)
+LOCATION:Holland Ice Arena\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18795&sport_id=6 (confirm details with the 
+ venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18795&sport_id=6
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-23-davenport-panthers-vs-illinois-state-unive-11k9sc@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270123T204500
+DTEND;TZID=America/Detroit:20270123T234500
+SUMMARY:Davenport Panthers vs. Illinois State University (Men's Ice Hockey
+  (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:45 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75356&sport_id=37 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75356&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-24-grand-valley-state-lakers-vs-west-liberty-1p043u@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270124T140000
+DTEND;TZID=America/Detroit:20270124T170000
+SUMMARY:Grand Valley State Lakers vs. West Liberty University (Women's Wre
+ stling)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 2:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14798&sport_id=33 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14798&sport_id=33
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-24-davenport-panthers-vs-southwestern-michiga-m9d3hi@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270124T160000
+DTEND;TZID=America/Detroit:20270124T190000
+SUMMARY:Davenport Panthers vs. Southwestern Michigan (Women's Wrestling)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 4:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75451&sport_id=56 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75451&sport_id=56
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-24-davenport-panthers-vs-illinois-state-unive-1urmeb@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270124T170000
+DTEND;TZID=America/Detroit:20270124T200000
+SUMMARY:Davenport Panthers vs. Illinois State University (Men's Ice Hockey
+  (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75357&sport_id=37 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75357&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-grcc-raiders-vs-kellogg-community-college-1vslmn@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270127T173000
+DTEND;TZID=America/Detroit:20270127T203000
+SUMMARY:GRCC Raiders vs. Kellogg Community College (Women's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 5:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9872&sport_id=11 (confirm details with the ven
+ ue)
+URL:https://grccraiders.com/calendar.aspx?game_id=9872&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-calvin-knights-vs-the-university-of-olivet-14th9f@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270127T190000
+DTEND;TZID=America/Detroit:20270127T220000
+SUMMARY:Calvin Knights vs. The University of Olivet (Women's Basketball)
+LOCATION:Van Noord Arena\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9252&sport_id=14 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9252&sport_id=14
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-davenport-panthers-vs-grand-valley-state-m-gbz2an@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270127T190000
+DTEND;TZID=America/Detroit:20270127T220000
+SUMMARY:Davenport Panthers vs. Grand Valley State (Men's Volleyball)
+LOCATION:Davenport Student Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75503&sport_id=39 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75503&sport_id=39
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-hope-college-vs-albion-college-fan-appreci-x6wvg7@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270127T190000
+DTEND;TZID=America/Detroit:20270127T220000
+SUMMARY:Hope College vs. Albion College - Fan Appreciation Day (Women's Ba
+ sketball)
+LOCATION:DeVos Fieldhouse DeVette-VanWieren Court\, Holland\, MI\, Grand R
+ apids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18684&sport_id=13 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18684&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-27-grcc-raiders-vs-kellogg-community-college-ykoib9@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270127T193000
+DTEND;TZID=America/Detroit:20270127T223000
+SUMMARY:GRCC Raiders vs. Kellogg Community College (Men's Basketball)
+LOCATION:Ford Fieldhouse\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://grccraiders
+ .com/calendar.aspx?game_id=9921&sport_id=4 (confirm details with the venu
+ e)
+URL:https://grccraiders.com/calendar.aspx?game_id=9921&sport_id=4
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-28-grand-rapids-rise-vs-minnesota-forge@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270128T190000
@@ -294,6 +2654,167 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-29-davenport-panthers-vs-calvin-university-me-wh7cgf@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T220000
+DTEND;TZID=America/Detroit:20270130T010000
+SUMMARY:Davenport Panthers vs. Calvin University (Men's Ice Hockey (DII))
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 10:00 PM. Tickets/info: https://dupanthers
+ .com/calendar.aspx?game_id=75358&sport_id=37 (confirm details with the ve
+ nue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75358&sport_id=37
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-aquinas-saints-vs-aquinas-college-challeng-1xk7c4@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T170000
+DTEND;TZID=America/Detroit:20270129T200000
+SUMMARY:Aquinas Saints vs. Aquinas College Challenge (Men's Track & Field)
+LOCATION:Alksnis Athletics & Recreation Building\, Grand Rapids\, MI\, Gra
+ nd Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=13023&sport_id=12 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=13023&sport_id=12
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-aquinas-saints-vs-aquinas-college-challeng-wkuwpr@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T170000
+DTEND;TZID=America/Detroit:20270129T200000
+SUMMARY:Aquinas Saints vs. Aquinas College Challenge (Women's Track & Fiel
+ d)
+LOCATION:Alksnis Athletics & Recreation Building\, Grand Rapids\, MI\, Gra
+ nd Rapids\, MI
+DESCRIPTION:College Athletics\, 5:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=13011&sport_id=23 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=13011&sport_id=23
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-aquinas-saints-vs-saint-mary-of-the-woods-cp8kp0@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T180000
+DTEND;TZID=America/Detroit:20270129T210000
+SUMMARY:Aquinas Saints vs. Saint Mary-of-the-Woods (Men's Volleyball)
+LOCATION:Sturrus Sports & Fitness Center\, Grand Rapids\, MI\, Grand Rapid
+ s\, MI
+DESCRIPTION:College Athletics\, 6:00 PM. Tickets/info: https://aqsaints.co
+ m/calendar.aspx?game_id=12825&sport_id=13 (confirm details with the venue
+ )
+URL:https://aqsaints.com/calendar.aspx?game_id=12825&sport_id=13
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-davenport-panthers-vs-purdue-northwest-wom-b05p8o@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Davenport Panthers vs. Purdue Northwest (Women's Ice Hockey)
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75324&sport_id=32 (confirm details with the ven
+ ue)
+URL:https://dupanthers.com/calendar.aspx?game_id=75324&sport_id=32
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-grand-valley-state-lakers-vs-upper-iowa-wrestling@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Grand Valley State Lakers vs. Upper Iowa (Wrestling)
+LOCATION:GVSU Fieldhouse Arena\, Allendale\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://gvsulakers.
+ com/calendar.aspx?game_id=14781&sport_id=31 (confirm details with the ven
+ ue)
+URL:https://gvsulakers.com/calendar.aspx?game_id=14781&sport_id=31
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-hope-college-vs-adrian-college-acha-women-patk2i@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Hope College vs. Adrian College (ACHA Women's Ice Hockey)
+LOCATION:Holland Ice Arena\, Holland\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:00 PM. Tickets/info: https://athletics.h
+ ope.edu/calendar.aspx?game_id=18815&sport_id=30 (confirm details with the
+  venue)
+URL:https://athletics.hope.edu/calendar.aspx?game_id=18815&sport_id=30
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-muskegon-lumberjacks-vs-sioux-falls-stampede@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Muskegon Lumberjacks vs. Sioux Falls Stampede
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1477&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1477&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-calvin-knights-vs-minot-state-university-d1-acha@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T193000
+DTEND;TZID=America/Detroit:20270129T223000
+SUMMARY:Calvin Knights vs. Minot State University (D1 ACHA)
+LOCATION:Eagles Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 7:30 PM. Tickets/info: https://calvinknigh
+ ts.com/calendar.aspx?game_id=9364&sport_id=27 (confirm details with the v
+ enue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9364&sport_id=27
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-davenport-panthers-vs-roosevelt-university-5xcrpl@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T203500
+DTEND;TZID=America/Detroit:20270129T233500
+SUMMARY:Davenport Panthers vs. Roosevelt University (Men's Ice Hockey (DI)
+ )
+LOCATION:Patterson Ice Center\, Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, 8:35 PM. Tickets/info: https://dupanthers.
+ com/calendar.aspx?game_id=75295&sport_id=9 (confirm details with the venu
+ e)
+URL:https://dupanthers.com/calendar.aspx?game_id=75295&sport_id=9
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-calvin-knights-vs-aquinas-college-mich-men-7gj2ey@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Calvin Knights vs. Aquinas College (Mich.) (Men's Track and Field)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ calvinknights.com/calendar.aspx?game_id=9601&sport_id=11 (confirm details
+  with the venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9601&sport_id=11
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-29-calvin-knights-vs-aquinas-college-mich-wom-hz230w@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270129T190000
+DTEND;TZID=America/Detroit:20270129T220000
+SUMMARY:Calvin Knights vs. Aquinas College (Mich.) (Women's Track and Fiel
+ d)
+LOCATION:Grand Rapids\, MI\, Grand Rapids\, MI
+DESCRIPTION:College Athletics\, Time on venue site. Tickets/info: https://
+ calvinknights.com/calendar.aspx?game_id=9569&sport_id=21 (confirm details
+  with the venue)
+URL:https://calvinknights.com/calendar.aspx?game_id=9569&sport_id=21
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-30-grand-rapids-rise-vs-atlanta-vibe@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270130T190000
@@ -305,6 +2826,30 @@ DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-30-muskegon-lumberjacks-vs-sioux-falls-stampede@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270130T180000
+DTEND;TZID=America/Detroit:20270130T210000
+SUMMARY:Muskegon Lumberjacks vs. Sioux Falls Stampede
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1478&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1478&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-kalamazoo-wings-vs-cincinnati-cyclones-rai-qq0v9m@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270130T190000
+DTEND;TZID=America/Detroit:20270130T220000
+SUMMARY:Kalamazoo Wings vs. Cincinnati Cyclones (Rainbow Ice)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/30/rainbow-ice (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/30/rainbow-ice
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-31-grand-rapids-griffins-vs-rockford-icehogs@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270131T160000
@@ -314,6 +2859,17 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 4:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-31-kalamazoo-wings-vs-toledo-walleye-outdoor-game@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270131T150000
+DTEND;TZID=America/Detroit:20270131T180000
+SUMMARY:Kalamazoo Wings vs. Toledo Walleye (Outdoor Game)
+LOCATION:Waldo Stadium (Western Michigan University)\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 3:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/01/31/outdoor-game (confirm details with the venue)
+URL:https://kwings.com/games/2027/01/31/outdoor-game
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-02-grand-rapids-gold-vs-westchester-knicks@gr-concerts
@@ -349,6 +2905,18 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-05-kalamazoo-wings-vs-toledo-walleye-hockey-f-14i419@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270205T190000
+DTEND;TZID=America/Detroit:20270205T220000
+SUMMARY:Kalamazoo Wings vs. Toledo Walleye (Hockey for Her + $3 Friday)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/02/05/hockey-for-her-3-friday (confirm details with the venue)
+URL:https://kwings.com/games/2027/02/05/hockey-for-her-3-friday
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-06-grand-rapids-griffins-vs-iowa-wild@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270206T190000
@@ -358,6 +2926,43 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-muskegon-risers-vs-men-s-or-women-s-double-1kucm9@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270206T160000
+DTEND;TZID=America/Detroit:20270206T190000
+SUMMARY:Muskegon Risers vs. Men's or women's double-header match (kickoff 
+ order not listed\; opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 4:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-muskegon-risers-vs-men-s-or-women-s-double-5mpzk3@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270206T180000
+DTEND;TZID=America/Detroit:20270206T210000
+SUMMARY:Muskegon Risers vs. Men's or women's double-header match (kickoff 
+ order not listed\; opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 6:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-kalamazoo-wings-vs-indy-fuel-pink-ice@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270206T190000
+DTEND;TZID=America/Detroit:20270206T220000
+SUMMARY:Kalamazoo Wings vs. Indy Fuel (Pink Ice)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/02/06/pink-ice (confirm details with the venue)
+URL:https://kwings.com/games/2027/02/06/pink-ice
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-09-grand-rapids-gold-vs-laketown-squadron@gr-concerts
@@ -404,6 +3009,29 @@ DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-13-muskegon-risers-vs-home-game-masl3-opponent-tba@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270213T160000
+DTEND;TZID=America/Detroit:20270213T190000
+SUMMARY:Muskegon Risers vs. Home game (MASL3\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 4:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-13-muskegon-risers-women-vs-home-finale-maslw-1f9g1d@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270213T180000
+DTEND;TZID=America/Detroit:20270213T210000
+SUMMARY:Muskegon Risers Women vs. Home finale (MASLW\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASLW)\, 6:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-14-grand-rapids-rise-vs-omaha-supernovas@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270214T190000
@@ -413,6 +3041,69 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
  ams/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-17-kalamazoo-wings-vs-fort-wayne-komets-educa-1msbng@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270217T103000
+DTEND;TZID=America/Detroit:20270217T133000
+SUMMARY:Kalamazoo Wings vs. Fort Wayne Komets (Education Day)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 10:30 AM. Tickets/info: https://kwings.com/gam
+ es/2027/02/17/education-day (confirm details with the venue)
+URL:https://kwings.com/games/2027/02/17/education-day
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-kalamazoo-wings-vs-norfolk-admirals-first-ddx0ny@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270219T190000
+DTEND;TZID=America/Detroit:20270219T220000
+SUMMARY:Kalamazoo Wings vs. Norfolk Admirals (First Responders Appreciatio
+ n + $3 Friday)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/02/19/first-responders-appreciation-3-friday (confirm details with
+  the venue)
+URL:https://kwings.com/games/2027/02/19/first-responders-appreciation-3-fr
+ iday
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-muskegon-lumberjacks-vs-usntdp-under-18@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270219T190000
+DTEND;TZID=America/Detroit:20270219T220000
+SUMMARY:Muskegon Lumberjacks vs. USNTDP Under-18
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1483&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1483&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-20-muskegon-lumberjacks-vs-chicago-steel@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270220T180000
+DTEND;TZID=America/Detroit:20270220T210000
+SUMMARY:Muskegon Lumberjacks vs. Chicago Steel
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1484&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1484&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-20-kalamazoo-wings-vs-norfolk-admirals-wizard-5jtjx7@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270220T190000
+DTEND;TZID=America/Detroit:20270220T220000
+SUMMARY:Kalamazoo Wings vs. Norfolk Admirals (Wizards\, Wands\, and Wings)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/02/20/wizards-wands-and-wings (confirm details with the venue)
+URL:https://kwings.com/games/2027/02/20/wizards-wands-and-wings
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-24-grand-rapids-rise-vs-dc-flight@gr-concerts
@@ -437,6 +3128,18 @@ DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-26-muskegon-lumberjacks-vs-green-bay-gamblers@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270226T190000
+DTEND;TZID=America/Detroit:20270226T220000
+SUMMARY:Muskegon Lumberjacks vs. Green Bay Gamblers
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1486&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1486&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-27-grand-rapids-griffins-vs-texas-stars@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270227T190000
@@ -446,6 +3149,18 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-27-muskegon-lumberjacks-vs-green-bay-gamblers@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270227T180000
+DTEND;TZID=America/Detroit:20270227T210000
+SUMMARY:Muskegon Lumberjacks vs. Green Bay Gamblers
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1487&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1487&sport_id=16
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-02-grand-rapids-gold-vs-maine-celtics@gr-concerts
@@ -492,6 +3207,55 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-05-kalamazoo-wings-vs-savannah-ghost-pirates-1hsesr@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270305T190000
+DTEND;TZID=America/Detroit:20270305T220000
+SUMMARY:Kalamazoo Wings vs. Savannah Ghost Pirates (Hockeytonk + $3 Friday
+ )
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/03/05/hockeytonk-3-friday (confirm details with the venue)
+URL:https://kwings.com/games/2027/03/05/hockeytonk-3-friday
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-05-muskegon-lumberjacks-vs-omaha-lancers@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270305T190000
+DTEND;TZID=America/Detroit:20270305T220000
+SUMMARY:Muskegon Lumberjacks vs. Omaha Lancers
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1489&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1489&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-muskegon-lumberjacks-vs-omaha-lancers@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270306T180000
+DTEND;TZID=America/Detroit:20270306T210000
+SUMMARY:Muskegon Lumberjacks vs. Omaha Lancers
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1490&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1490&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-kalamazoo-wings-vs-savannah-ghost-pirates-882158@gr-concert
+ s
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270306T190000
+DTEND;TZID=America/Detroit:20270306T220000
+SUMMARY:Kalamazoo Wings vs. Savannah Ghost Pirates (Pucks n Paws)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/03/06/pucks-n-paws (confirm details with the venue)
+URL:https://kwings.com/games/2027/03/06/pucks-n-paws
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-09-grand-rapids-gold-vs-raptors-905@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270309T190000
@@ -512,6 +3276,42 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
  venue.net/events/S (confirm details with the venue)
 URL:https://griffinshockey.evenue.net/events/S
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-kalamazoo-wings-vs-fort-wayne-komets-the-o-1dp952@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270312T190000
+DTEND;TZID=America/Detroit:20270312T220000
+SUMMARY:Kalamazoo Wings vs. Fort Wayne Komets (The Office Night + $3 Frida
+ y)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/03/12/the-office-night-3-friday (confirm details with the venue)
+URL:https://kwings.com/games/2027/03/12/the-office-night-3-friday
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-muskegon-risers-vs-home-finale-masl3-opponent-tba@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270312T190000
+DTEND;TZID=America/Detroit:20270312T220000
+SUMMARY:Muskegon Risers vs. Home finale (MASL3\, opponent TBA)
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Indoor Soccer (MASL3)\, 7:00 PM. Tickets/info: https://www.mus
+ kegonrisers.com/26-27-season-tickets (confirm details with the venue)
+URL:https://www.muskegonrisers.com/26-27-season-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-13-kalamazoo-wings-vs-indy-fuel-green-ice@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270313T190000
+DTEND;TZID=America/Detroit:20270313T220000
+SUMMARY:Kalamazoo Wings vs. Indy Fuel (Green Ice)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/03/13/green-ice (confirm details with the venue)
+URL:https://kwings.com/games/2027/03/13/green-ice
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-17-grand-rapids-rise-vs-atlanta-vibe@gr-concerts
@@ -536,6 +3336,18 @@ DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
 URL:https://griffinshockey.evenue.net/events/S
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-19-muskegon-lumberjacks-vs-waterloo-black-hawks@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270319T190000
+DTEND;TZID=America/Detroit:20270319T220000
+SUMMARY:Muskegon Lumberjacks vs. Waterloo Black Hawks
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1494&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1494&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-20-grand-rapids-griffins-vs-milwaukee-admirals@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20270320T190000
@@ -558,6 +3370,18 @@ DESCRIPTION:Basketball (NBA G League)\, 12:00 PM. Tickets/info: https://ww
 URL:https://www.gofevo.com/group/2026274315?ref=W
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-20-muskegon-lumberjacks-vs-waterloo-black-hawks@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270320T180000
+DTEND;TZID=America/Detroit:20270320T210000
+SUMMARY:Muskegon Lumberjacks vs. Waterloo Black Hawks
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 6:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1495&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1495&sport_id=16
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-21-grand-rapids-rise-vs-los-angeles-thunder@gr-concerts
 DTSTAMP:20261031T120000Z
 DTSTART;TZID=America/Detroit:20270321T190000
@@ -567,6 +3391,17 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
  ams/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-22-kalamazoo-wings-vs-indy-fuel-2-6-9-night@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270322T190000
+DTEND;TZID=America/Detroit:20270322T220000
+SUMMARY:Kalamazoo Wings vs. Indy Fuel (2/6/9 Night)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/03/22/269-night (confirm details with the venue)
+URL:https://kwings.com/games/2027/03/22/269-night
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-24-grand-rapids-griffins-vs-chicago-wolves@gr-concerts
@@ -623,6 +3458,18 @@ DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
  milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
  the venue)
 URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-02-muskegon-lumberjacks-vs-usntdp-under-17@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270402T190000
+DTEND;TZID=America/Detroit:20270402T220000
+SUMMARY:Muskegon Lumberjacks vs. USNTDP Under-17
+LOCATION:Trinity Health Arena\, Grand Rapids\, MI
+DESCRIPTION:Hockey (USHL)\, 7:00 PM. Tickets/info: https://muskegonlumberj
+ acks.com/calendar.aspx?game_id=1499&sport_id=16 (confirm details with the
+  venue)
+URL:https://muskegonlumberjacks.com/calendar.aspx?game_id=1499&sport_id=16
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-03-grand-rapids-griffins-vs-colorado-eagles@gr-concerts
@@ -691,6 +3538,32 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
  ams/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-10-kalamazoo-wings-vs-bloomington-bison-fan-a-1qdzd8@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270410T190000
+DTEND;TZID=America/Detroit:20270410T220000
+SUMMARY:Kalamazoo Wings vs. Bloomington Bison (Fan Appreciation)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 7:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/04/10/fan-appreciation (confirm details with the venue)
+URL:https://kwings.com/games/2027/04/10/fan-appreciation
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-11-kalamazoo-wings-vs-bloomington-bison-farew-u3uujb@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270411T150000
+DTEND;TZID=America/Detroit:20270411T180000
+SUMMARY:Kalamazoo Wings vs. Bloomington Bison (Farewell to Wings Event Cen
+ ter)
+LOCATION:Wings Event Center\, Grand Rapids\, MI
+DESCRIPTION:Hockey (ECHL)\, 3:00 PM. Tickets/info: https://kwings.com/game
+ s/2027/04/11/farewell-to-wings-event-center (confirm details with the ven
+ ue)
+URL:https://kwings.com/games/2027/04/11/farewell-to-wings-event-center
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-13-west-michigan-whitecaps-vs-south-bend-cubs@gr-concerts
@@ -776,6 +3649,17 @@ DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-24-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270424T190000
+DTEND;TZID=America/Detroit:20270424T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-27-west-michigan-whitecaps-vs-lake-county-captains@gr-concerts
 DTSTAMP:20261025T120000Z
 DTSTART;TZID=America/Detroit:20270427T183500
@@ -822,5 +3706,240 @@ DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
  milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
  the venue)
 URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-01-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270501T190000
+DTEND;TZID=America/Detroit:20270501T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-08-berlin-raceway-vs-slm-llm-4c-vroa@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270508T190000
+DTEND;TZID=America/Detroit:20270508T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, 4C\, VROA
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-15-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270515T190000
+DTEND;TZID=America/Detroit:20270515T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-22-berlin-raceway-vs-modifieds-sp-vroa-dwarf@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270522T190000
+DTEND;TZID=America/Detroit:20270522T220000
+SUMMARY:Berlin Raceway vs. Modifieds\, SP\, VROA\, Dwarf
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-29-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270529T190000
+DTEND;TZID=America/Detroit:20270529T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-05-berlin-raceway-vs-arca-llm@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270605T190000
+DTEND;TZID=America/Detroit:20270605T220000
+SUMMARY:Berlin Raceway vs. ARCA\, LLM
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-09-berlin-raceway-vs-money-in-the-bank-sp@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270609T190000
+DTEND;TZID=America/Detroit:20270609T220000
+SUMMARY:Berlin Raceway vs. Money in the Bank\, SP
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-12-berlin-raceway-vs-modifieds-4c-vroa-dwarf@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270612T190000
+DTEND;TZID=America/Detroit:20270612T220000
+SUMMARY:Berlin Raceway vs. Modifieds\, 4C\, VROA\, Dwarf
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-19-berlin-raceway-vs-outlaws-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270619T190000
+DTEND;TZID=America/Detroit:20270619T220000
+SUMMARY:Berlin Raceway vs. Outlaws\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-25-berlin-raceway-vs-isma-slm-sp@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270625T190000
+DTEND;TZID=America/Detroit:20270625T220000
+SUMMARY:Berlin Raceway vs. ISMA\, SLM\, SP
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-26-berlin-raceway-vs-isma-llm-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270626T190000
+DTEND;TZID=America/Detroit:20270626T220000
+SUMMARY:Berlin Raceway vs. ISMA\, LLM\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-03-berlin-raceway-vs-llm-sp-4c-vroa-dwarf@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270703T190000
+DTEND;TZID=America/Detroit:20270703T220000
+SUMMARY:Berlin Raceway vs. LLM\, SP\, 4C\, VROA\, Dwarf
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-17-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270717T190000
+DTEND;TZID=America/Detroit:20270717T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-24-berlin-raceway-vs-race-for-the-million-outlaws@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270724T190000
+DTEND;TZID=America/Detroit:20270724T220000
+SUMMARY:Berlin Raceway vs. Race for the Million\, Outlaws
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-31-berlin-raceway-vs-slm-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270731T190000
+DTEND;TZID=America/Detroit:20270731T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-10-berlin-raceway-vs-tekton-250-battle-at-berlin@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270810T190000
+DTEND;TZID=America/Detroit:20270810T220000
+SUMMARY:Berlin Raceway vs. Tekton 250 Battle at Berlin
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-13-berlin-raceway-vs-cleetus-mcfarland-weeken-6r1jk8@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270813T190000
+DTEND;TZID=America/Detroit:20270813T220000
+SUMMARY:Berlin Raceway vs. Cleetus McFarland Weekend: Heatwave Michigan 10
+ 0
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-14-berlin-raceway-vs-cleetus-mcfarland-weeken-esqhu3@gr-concer
+ ts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270814T190000
+DTEND;TZID=America/Detroit:20270814T220000
+SUMMARY:Berlin Raceway vs. Cleetus McFarland Weekend: Burnout Rivals & Lat
+ e Model Series
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-21-berlin-raceway-vs-llm-sp-4c@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270821T190000
+DTEND;TZID=America/Detroit:20270821T220000
+SUMMARY:Berlin Raceway vs. LLM\, SP\, 4C
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-28-berlin-raceway-vs-slm-llm-sp-4c-vroa@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270828T190000
+DTEND;TZID=America/Detroit:20270828T220000
+SUMMARY:Berlin Raceway vs. SLM\, LLM\, SP\, 4C\, VROA
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-11-berlin-raceway-vs-500-sprints-outlaws-dwarf@gr-concerts
+DTSTAMP:20261130T120000Z
+DTSTART;TZID=America/Detroit:20270911T190000
+DTEND;TZID=America/Detroit:20270911T220000
+SUMMARY:Berlin Raceway vs. 500 Sprints\, Outlaws\, Dwarf
+LOCATION:Berlin Raceway\, Grand Rapids\, MI
+DESCRIPTION:Auto Racing\, Time on venue site. Tickets/info: https://www.be
+ rlinraceway.com/ (confirm details with the venue)
+URL:https://www.berlinraceway.com/
 END:VEVENT
 END:VCALENDAR
