@@ -24,11 +24,12 @@
     const dt = new Date(d + 'T12:00');
     return dt.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
+  let dayLabSeq = 0;
   function groupDays(items, dateOf, renderItem, today) {
-    let html = '', last = '', buf = '', label = '', n = 0;
+    let html = '', last = '', buf = '', label = '';
     const flush = () => {
       if (!buf) return;
-      const id = 'daylab-' + (++n);
+      const id = 'daylab-' + (++dayLabSeq);
       html += `<section class="day" role="group" aria-labelledby="${id}"><h3 class="day-h" id="${id}">${escape(label)}</h3>${buf}</section>`;
     };
     items.forEach(item => {

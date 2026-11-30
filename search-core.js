@@ -473,8 +473,7 @@
       if (onload) s.onload = onload;
       document.body.appendChild(s);
     };
-    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(run, 0));
-    else setTimeout(run, 0);
+    setTimeout(run, 2500);
   }
   function injectJsonLd(builder) {
     whenIdle(() => {
@@ -498,7 +497,7 @@
       }
       if (i < items.length) whenIdle(run, 400);
     }
-    whenIdle(run, 800);
+    whenIdle(run, 2500);
   }
 
   const api = {

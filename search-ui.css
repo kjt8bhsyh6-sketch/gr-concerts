@@ -99,3 +99,11 @@ button.agenda-row.is-selected{background:var(--ms-sel);box-shadow:inset 3px 0 0 
 button.agenda-row.is-selected:hover{background:var(--ms-sel)}
 button.agenda-row.mark-going:not(.is-selected){box-shadow:inset 3px 0 0 var(--mark-going)}
 button.agenda-row.mark-interested:not(.is-selected){box-shadow:inset 3px 0 0 var(--interested)}
+
+/* Reserve space so the first paint doesn't jump when lists fill in. */
+.seg-cat-wrap{min-height:3.25rem}
+p.newcount,p.newcount[hidden]{display:block!important;min-height:3.25rem;margin:.5rem 0}
+p.newcount[hidden]{visibility:hidden}
+.just-lead{margin:.35rem 0 .6rem;font-weight:600;font-size:1.05rem;line-height:1.45;min-height:4.6rem}
+section.just ul#just{min-height:14rem}
+#agenda{min-height:20rem}
