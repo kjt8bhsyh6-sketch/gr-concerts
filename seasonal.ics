@@ -50,6 +50,20 @@ URL:https://www.holland.org/kerstmarkt/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-11-20-holland-ice-park@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270315
+SUMMARY:Holland Ice Park
+LOCATION:Holland Ice Park\, 71 E 6th Street\, Holland\, Grand Rapids\, MI
+DESCRIPTION:Ice Rink. Nov 20\, 2026–Mar 14\, 2027 · Tuesday–Sunday\, close
+ d Mondays · $10 skating ticket includes skate rental\, 90-minute sessions
+ \, tickets sold in advance. Info: https://hollandrecreation.com/holland-i
+ ce-park/ (confirm details with the organizer)
+URL:https://hollandrecreation.com/holland-ice-park/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-11-23-enlighten-at-meijer-gardens@gr-seasonal
 DTSTAMP:20261019T120000Z
 DTSTART;VALUE=DATE:20261123
@@ -103,6 +117,20 @@ DESCRIPTION:Holiday Lights. Nov 25–Jan 2 · departures 5:30\, 6:30\, 7:30 P
  M (+8:30 PM Fri–Sat)\, $40 per bench. Info: https://christmasliteshow.com
  /memory-lane-train/ (confirm details with the organizer)
 URL:https://christmasliteshow.com/memory-lane-train/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-26-festival-of-trees-at-the-muskegon-museum-of-art@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20270105
+SUMMARY:Festival of Trees at the Muskegon Museum of Art
+LOCATION:Muskegon Museum of Art\, 296 W. Webster Ave\, Muskegon\, Grand Ra
+ pids\, MI
+DESCRIPTION:Holiday Exhibit. Nov 26\, 2026–Jan 4\, 2027 · closed Thanksgiv
+ ing\, Dec 24–25\, Dec 31 and Jan 1. Info: https://muskegonartmuseum.org/f
+ estival-of-trees/ (confirm details with the organizer)
+URL:https://muskegonartmuseum.org/festival-of-trees/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -244,6 +272,24 @@ URL:https://uptowngr.com/shop-hop/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-03-kentwood-tree-lighting-ceremony-and-stationary-ho@gr-season
+ al
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Kentwood Tree Lighting Ceremony and Stationary Holiday Parade
+LOCATION:Kentwood Community Center\, 4755 Walma Ave SE\, Kentwood\, Grand 
+ Rapids\, MI
+DESCRIPTION:Holiday Parade. Thu Dec 3 · 6:00–8:00 PM · Santa\, hot chocola
+ te\, snow globe photo booth\, and a Michigan Ballet Academy performance i
+ nside. Info: https://www.kentwood.us/city_services/city_departments/parks
+ _and_recreation/community-events/index.php (confirm details with the orga
+ nizer)
+URL:https://www.kentwood.us/city_services/city_departments/parks_and_recre
+ ation/community-events/index.php
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-04-magic-at-the-mill-at-windmill-island-gardens@gr-seasonal
 DTSTAMP:20261023T120000Z
 DTSTART;VALUE=DATE:20261204
@@ -271,6 +317,22 @@ DESCRIPTION:Holiday Parade. Fri Dec 4 · starts 6 PM. Info: https://saugatu
   with the organizer)
 URL:https://saugatuck.com/event/fennville-holiday-parade-and-tree-lighting
  /
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-rosa-parks-circle-ice-rink@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Rosa Parks Circle Ice Rink
+LOCATION:Rosa Parks Circle\, downtown Grand Rapids\, Grand Rapids\, MI
+DESCRIPTION:Ice Rink. Opens Friday\, Dec 4\, 2026\, weather permitting · 9
+ 0-minute sessions (Sun–Thu 11 AM–8:30 PM sessions\; Fri–Sat 10 AM–9:30 PM
+  sessions) · no official close date posted for the 2026–27 season. Info: 
+ https://www.grandrapidsmi.gov/Departments/Parks-Recreation/Recreation/Ros
+ a-Parks-Circle-Ice-Rink (confirm details with the organizer)
+URL:https://www.grandrapidsmi.gov/Departments/Parks-Recreation/Recreation/
+ Rosa-Parks-Circle-Ice-Rink
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -350,6 +412,47 @@ URL:https://www.meijergardens.org/events/sensory-friendly-santa-meet-and-g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-05-christmas-in-the-commons-downtown-grandville@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Christmas in the Commons (Downtown Grandville)
+LOCATION:Downtown Grandville Commons\, Grandville\, Grand Rapids\, MI
+DESCRIPTION:Holiday Celebration. Sat Dec 5 · 5:00–8:00 PM. Info: https://d
+ owntowngrandville.com/event/christmas-in-the-commons/ (confirm details wi
+ th the organizer)
+URL:https://downtowngrandville.com/event/christmas-in-the-commons/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-holly-jolly-family-day-at-tri-cities-historical-m@gr-season
+ al
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Holly Jolly Family Day at Tri-Cities Historical Museum
+LOCATION:Tri-Cities Historical Museum\, 200 Washington Street\, Grand Have
+ n\, Grand Rapids\, MI
+DESCRIPTION:Holiday Family Event. Sat Dec 5 · 3:00–6:00 PM. Info: https://
+ www.tri-citiesmuseum.org/events (confirm details with the organizer)
+URL:https://www.tri-citiesmuseum.org/events
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-downtown-muskegon-holiday-beer-crawl@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Downtown Muskegon Holiday Beer Crawl
+LOCATION:The Brewer's Lounge (Pigeon Hill Brewing)\, 895 4th St\, Muskegon
+ \, Grand Rapids\, MI
+DESCRIPTION:Holiday Celebration. Sat Dec 5 · starts 11:00 AM. Info: https:
+ //pigeonhillbrew.com/event/downtown-muskegon-holiday-beer-crawl/ (confirm
+  details with the organizer)
+URL:https://pigeonhillbrew.com/event/downtown-muskegon-holiday-beer-crawl/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-06-a-dramatic-reading-of-charles-dickens-a-christmas@gr-season
  al
 DTSTAMP:20261023T120000Z
@@ -396,6 +499,96 @@ URL:https://grballet.com/grb_performance/the-nutcracker-2026/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-12-hot-cocoa-hop-santa-visit-at-the-muskegon-museum-@gr-season
+ al
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Hot Cocoa Hop & Santa Visit at the Muskegon Museum of Art
+LOCATION:Muskegon Museum of Art\, 296 W. Webster Ave\, Muskegon\, Grand Ra
+ pids\, MI
+DESCRIPTION:Santa Visit. Sat Dec 12 · 11:00 AM–2:00 PM · Santa visits 11 A
+ M–2 PM. Info: https://muskegonartmuseum.org/event/hot-cocoa-hop-2026/ (co
+ nfirm details with the organizer)
+URL:https://muskegonartmuseum.org/event/hot-cocoa-hop-2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-pizza-photos-with-santa-at-pigeon-hill@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Pizza & Photos with Santa at Pigeon Hill
+LOCATION:The Brewer's Lounge (Pigeon Hill Brewing)\, 895 4th St\, Muskegon
+ \, Grand Rapids\, MI
+DESCRIPTION:Santa Visit. Sat Dec 12 · starts 12:00 PM. Info: https://pigeo
+ nhillbrew.com/event/photos-with-santa/ (confirm details with the organize
+ r)
+URL:https://pigeonhillbrew.com/event/photos-with-santa/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-downtown-muskegon-santa-crawl@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Downtown Muskegon Santa Crawl
+LOCATION:The Brewer's Lounge (Pigeon Hill Brewing)\, 895 4th St\, Muskegon
+ \, Grand Rapids\, MI
+DESCRIPTION:Holiday Celebration. Sat Dec 12 · starts 12:00 PM. Info: https
+ ://pigeonhillbrew.com/event/downtown-muskegon-santa-crawl/ (confirm detai
+ ls with the organizer)
+URL:https://pigeonhillbrew.com/event/downtown-muskegon-santa-crawl/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-cannonsburg-christmas-forest@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:Cannonsburg Christmas Forest
+LOCATION:Cannonsburg Ski Area\, 6800 Cannonsburg Rd\, Belmont\, Grand Rapi
+ ds\, MI
+DESCRIPTION:Holiday Lights. 2026/27 season\, reservations on the official 
+ page · Fridays 5:15–8:30 PM\, Saturdays 5:00–8:30 PM\; also Thursday\, De
+ c 17\, 5:30–8 PM and Sunday\, Dec 20\, 5:00–8:30 PM · adults $15\, youth 
+ 3–17 $10\, ages 2 and under free. The public page does not post a full ni
+ ght-by-night calendar.. Info: https://cannonsburg.com/the-christmas-fores
+ t/ (confirm details with the organizer)
+URL:https://cannonsburg.com/the-christmas-forest/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-holiday-programming-at-grand-rapids-children-s-mu@gr-season
+ al
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270104
+SUMMARY:Holiday programming at Grand Rapids Children's Museum
+LOCATION:Grand Rapids Children's Museum\, 11 Sheldon Ave NE\, Grand Rapids
+ \, Grand Rapids\, MI
+DESCRIPTION:Holiday Family Event. Dec 17\, 2026–Jan 3\, 2027 · special dai
+ ly activities\, workshops and performances\, included with admission. Inf
+ o: https://www.grcm.org/events (confirm details with the organizer)
+URL:https://www.grcm.org/events
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-19-ugly-sweater-party-at-pigeon-hill-brewing@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Ugly Sweater Party at Pigeon Hill Brewing
+LOCATION:The Brewer's Lounge (Pigeon Hill Brewing)\, 895 4th St\, Muskegon
+ \, Grand Rapids\, MI
+DESCRIPTION:Holiday Celebration. Sat Dec 19 · starts 6:30 PM. Info: https:
+ //pigeonhillbrew.com/event/ugly-sweater-party-at-pigeon-hill-brewing-co/ 
+ (confirm details with the organizer)
+URL:https://pigeonhillbrew.com/event/ugly-sweater-party-at-pigeon-hill-bre
+ wing-co/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-20-last-chance-holiday-market@gr-seasonal
 DTSTAMP:20261021T120000Z
 DTSTART;VALUE=DATE:20261220
@@ -410,6 +603,20 @@ URL:https://www.ticketweb.com/event/last-chance-holiday-market-the-pyramid
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-20-ugly-sweater-open-skate-at-trinity-health-arena@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Ugly Sweater Open Skate at Trinity Health Arena
+LOCATION:Trinity Health Arena\, 470 W Western\, Muskegon\, Grand Rapids\, 
+ MI
+DESCRIPTION:Open Skate. Sun Dec 20 · 12:00–1:20 PM · $5. Info: https://mus
+ kegon-mi.gov/event/ugly-sweater-open-skate/ (confirm details with the org
+ anizer)
+URL:https://muskegon-mi.gov/event/ugly-sweater-open-skate/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-31-coral-gables-nye-celebration-with-fireworks@gr-seasonal
 DTSTAMP:20261117T120000Z
 DTSTART;VALUE=DATE:20261231
@@ -421,6 +628,34 @@ DESCRIPTION:Holiday Celebration. Thu Dec 31 · 9:00 PM–1:00 AM. Info: https
  irm details with the organizer)
 URL:https://saugatuck.com/event/coral-gables-nye-celebration-with-firework
  s/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-pigeon-hill-new-year-s-eve-party@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Pigeon Hill New Year's Eve Party
+LOCATION:The Brewer's Lounge (Pigeon Hill Brewing)\, 895 4th St\, Muskegon
+ \, Grand Rapids\, MI
+DESCRIPTION:Holiday Celebration. Thu Dec 31 · starts 4:00 PM. Info: https:
+ //pigeonhillbrew.com/event/pigeon-hill-new-years-eve-party/ (confirm deta
+ ils with the organizer)
+URL:https://pigeonhillbrew.com/event/pigeon-hill-new-years-eve-party/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-10-muskegon-open-skate-at-trinity-health-arena@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270308
+SUMMARY:Muskegon Open Skate at Trinity Health Arena
+LOCATION:Trinity Health Arena\, 470 W Western\, Muskegon\, Grand Rapids\, 
+ MI
+DESCRIPTION:Open Skate. Sundays Jan 10\, Feb 7 and Mar 7\, 2027 · 12:00–1:
+ 20 PM · $5. Info: https://muskegon-mi.gov/series/open-skate/ (confirm det
+ ails with the organizer)
+URL:https://muskegon-mi.gov/series/open-skate/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -441,6 +676,19 @@ URL:https://www.meijergardens.org/events/2027-orchid-show-presented-by-gra
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-30-tulip-time-festival-2027@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270510
+SUMMARY:Tulip Time Festival 2027
+LOCATION:Downtown Holland\, Grand Rapids\, MI
+DESCRIPTION:Festival. Apr 30–May 9\, 2027 · 98th festival\; tickets on sal
+ e on the official Tulip Time site. Info: https://www.tuliptime.com/ (conf
+ irm details with the organizer)
+URL:https://www.tuliptime.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-14-trolls-a-field-study-at-meijer-gardens@gr-seasonal
 DTSTAMP:20261028T120000Z
 DTSTART;VALUE=DATE:20270514
@@ -452,6 +700,70 @@ DESCRIPTION:Sculpture Exhibit. May 14–Oct 31\, 2027 · included with genera
  l admission. Info: https://www.meijergardens.org/trolls/ (confirm details
   with the organizer)
 URL:https://www.meijergardens.org/trolls/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-04-holland-independence-day-fireworks@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Holland Independence Day Fireworks
+LOCATION:Kollen Park\, Holland (fireworks over Lake Macatawa)\, Grand Rapi
+ ds\, MI
+DESCRIPTION:Fireworks. July 4\, 2027 · fireworks around dusk · fair food n
+ oon–10 PM · free. Info: https://www.holland.org/independence-day-firework
+ s/ (confirm details with the organizer)
+URL:https://www.holland.org/independence-day-fireworks/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-05-berlin-fair@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270711
+SUMMARY:Berlin Fair
+LOCATION:Berlin Fairgrounds\, 2008 Berlin Fair Drive\, Marne\, Grand Rapid
+ s\, MI
+DESCRIPTION:County Fair. July 5–10\, 2027. Info: https://berlinfair.org/ev
+ ent/berlin-fair-2/ (confirm details with the organizer)
+URL:https://berlinfair.org/event/berlin-fair-2/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-15-ionia-free-fair@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270725
+SUMMARY:Ionia Free Fair
+LOCATION:Ionia Free Fair\, Ionia\, MI\, Grand Rapids\, MI
+DESCRIPTION:County Fair. July 15–24\, 2027. Info: https://ioniafreefair.co
+ m/fair-schedule/ (confirm details with the organizer)
+URL:https://ioniafreefair.com/fair-schedule/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-30-grand-haven-coast-guard-festival-2027@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270809
+SUMMARY:Grand Haven Coast Guard Festival 2027
+LOCATION:Downtown Grand Haven\, Grand Rapids\, MI
+DESCRIPTION:Festival. Jul 30–Aug 8\, 2027. Info: https://coastguardfest.or
+ g/ (confirm details with the organizer)
+URL:https://coastguardfest.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-10-allegan-county-fair@gr-seasonal
+DTSTAMP:20261130T120000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270919
+SUMMARY:Allegan County Fair
+LOCATION:Allegan County Fairgrounds\, 150 Allegan Co. Fair Dr.\, Allegan\,
+  Grand Rapids\, MI
+DESCRIPTION:County Fair. September 10–18\, 2027. Info: https://allegancoun
+ tyfair.com/ (confirm details with the organizer)
+URL:https://allegancountyfair.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
