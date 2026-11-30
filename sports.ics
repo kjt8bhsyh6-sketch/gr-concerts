@@ -24,39 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-11-27-grand-rapids-griffins-vs-iowa-wild@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261127T190000
-DTEND;TZID=America/Detroit:20261127T220000
-SUMMARY:Grand Rapids Griffins vs. Iowa Wild
-LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Hockey (AHL)\, 7:00 PM. Tickets/info: https://griffinshockey.e
- venue.net/events/S (confirm details with the venue)
-URL:https://griffinshockey.evenue.net/events/S
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-28-grand-rapids-gold-vs-noblesville-boom@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261128T190000
-DTEND;TZID=America/Detroit:20261128T220000
-SUMMARY:Grand Rapids Gold vs. Noblesville Boom
-LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
- .gofevo.com/group/2026274315?ref=W (confirm details with the venue)
-URL:https://www.gofevo.com/group/2026274315?ref=W
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-29-grand-rapids-griffins-vs-iowa-wild@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261129T160000
-DTEND;TZID=America/Detroit:20261129T190000
-SUMMARY:Grand Rapids Griffins vs. Iowa Wild
-LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Hockey (AHL)\, 4:00 PM. Tickets/info: https://griffinshockey.e
- venue.net/events/S (confirm details with the venue)
-URL:https://griffinshockey.evenue.net/events/S
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-02-grand-rapids-griffins-vs-manitoba-moose@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261202T190000
