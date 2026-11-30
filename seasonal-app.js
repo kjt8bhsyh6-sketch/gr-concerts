@@ -318,6 +318,10 @@
 
     const matchWith = (pool, pred, allowFuzzy) => {
       const out = [];
+      if (!qToks.length) {
+        for (const e of pool) if (pred(e)) out.push({ e, sc: 1 });
+        return out;
+      }
       for (const e of pool) {
         if (!pred(e)) continue;
         const sc = S.scoreItem(idxEv(e), qToks, qNorm, SYNONYMS, allowFuzzy);
@@ -381,9 +385,16 @@
     scored.sort((a, b) => a.sc - b.sc || GRPane.anchorDate(a.e.sort, a.e.end || a.e.sort, windowStart, today).localeCompare(GRPane.anchorDate(b.e.sort, b.e.end || b.e.sort, windowStart, today)) || a.e.sort.localeCompare(b.e.sort) || a.e.name.localeCompare(b.e.name));
     const ordered = scored.map(x => x.e);
     const agenda = $('#agenda');
+    const dateOfEv = e => GRPane.anchorDate(e.sort, e.end || e.sort, windowStart, today);
     if (ordered.length) {
-      agenda.innerHTML = GRPane.groupDays(ordered, e => GRPane.anchorDate(e.sort, e.end || e.sort, windowStart, today), eventRow, today);
+      S.fillAgenda(agenda, ordered, dateOfEv, eventRow, today, {
+        hash: location.hash,
+        idOf: sid,
+        onDone: () => pane.afterRender(ordered.map(sid))
+      });
     } else {
+      S.cancelFill(agenda);
+      agenda.style.minHeight = '';
       const otherMatched = inR ? matchWith(live, structOk, true).map(x => x.e) : [];
       const near = inR ? S.nearestDates(today, activeRg[0], otherMatched, e => e.sort, e => e.end || e.sort) : [];
       const hasOtherFilters = !!(tw || tp || sub || pr || mine || nw || qToks.length);
@@ -539,6 +550,8 @@
 
   applyFromUrl();
   render(false);
+  S.warmInIdle(list, idxEv);
+  S.loadAfterPaint('bios.js', () => { list.forEach(e => { delete e._idx; }); });
   syncUrl(false);
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2500); }
   const gcalFix = ev => { const a = ev.target.closest('a.gcal'); if (!a || !a.dataset.id) return; const e = byId(a.dataset.id); if (e) a.href = calLink(e, Marks.state(a.dataset.id)); };

@@ -427,6 +427,10 @@
 
     const matchWith = (pool, pred, allowFuzzy) => {
       const out = [];
+      if (!qToks.length) {
+        for (const c of pool) if (pred(c)) out.push({ c, sc: 1 });
+        return out;
+      }
       for (const c of pool) {
         if (!pred(c)) continue;
         const sc = scoreShow(c, qToks, qNorm, allowFuzzy);
@@ -437,7 +441,8 @@
     };
 
     const upcoming = w => shows.filter(c => c.week === w && endOf(c) >= today);
-    const all = inR ? shows.filter(c => c.date <= activeRg[1] && endOf(c) >= activeRg[0]) : upcoming(wk);
+    const upThis = upcoming('this'), upNext = upcoming('next'), upLater = upcoming('later');
+    const all = inR ? shows.filter(c => c.date <= activeRg[1] && endOf(c) >= activeRg[0]) : (wk === 'this' ? upThis : wk === 'next' ? upNext : upLater);
     let scored = matchWith(all, structOk, false);
     let usedFuzzy = false;
     if (!scored.length && qToks.length) {
@@ -447,9 +452,9 @@
     const list = scored.map(x => x.c);
     const catBase = matchWith(all, nonCatOk, usedFuzzy).map(x => x.c);
     const counts = {
-      this: matchWith(upcoming('this'), structOk, usedFuzzy).length,
-      next: matchWith(upcoming('next'), structOk, usedFuzzy).length,
-      later: matchWith(upcoming('later'), structOk, usedFuzzy).length
+      this: matchWith(upThis, structOk, usedFuzzy).length,
+      next: matchWith(upNext, structOk, usedFuzzy).length,
+      later: matchWith(upLater, structOk, usedFuzzy).length
     };
 
     if (!booted) {
@@ -504,20 +509,30 @@
 
     const windowStart = inR ? activeRg[0] : WEEKS.ranges[wk][0];
     const agenda = $('#agenda');
+    const dateOfShow = c => GRPane.anchorDate(c.date, endOf(c), windowStart, today);
+    const ids = list.map(cid);
     if (list.length) {
       const tiers = [...new Set(scored.map(x => x.sc))];
       if (tiers.length <= 1) {
-        agenda.innerHTML = GRPane.groupDays(list, c => GRPane.anchorDate(c.date, endOf(c), windowStart, today), concertRow, today);
+        S.fillAgenda(agenda, list, dateOfShow, concertRow, today, {
+          hash: location.hash,
+          idOf: cid,
+          onDone: () => pane.afterRender(ids)
+        });
       } else {
+        S.cancelFill(agenda);
+        agenda.style.minHeight = '';
         agenda.innerHTML = tiers.map(tr => {
           const chunk = scored.filter(x => x.sc === tr).map(x => x.c);
-          return GRPane.groupDays(chunk, c => GRPane.anchorDate(c.date, endOf(c), windowStart, today), concertRow, today);
+          return GRPane.groupDays(chunk, dateOfShow, concertRow, today);
         }).join('');
       }
       if (!inR && wk === 'this' && list.length === all.length && all.length < 3 && !hasFilter) {
         agenda.insertAdjacentHTML('beforeend', '<p class="few">Few shows found this week.</p>');
       }
     } else {
+      S.cancelFill(agenda);
+      agenda.style.minHeight = '';
       const upcomingPool = shows.filter(c => endOf(c) >= today);
       const otherMatched = inR ? matchWith(upcomingPool, structOk, true).map(x => x.c) : [];
       const near = inR ? nearestDates(activeRg[0], otherMatched) : [];
@@ -547,7 +562,7 @@
     }
 
     pane.setCounts(counts);
-    pane.afterRender(list.map(cid));
+    pane.afterRender(ids);
     if (urlMode === 'push') syncUrl(true);
     else if (urlMode === 'replace') syncUrl(false);
   }
@@ -698,6 +713,8 @@
   applyFromUrl();
   render(false);
   syncUrl(false);
+  S.warmInIdle(shows, idx);
+  S.loadAfterPaint('bios.js', () => shows.forEach(c => { delete c._idx; }));
 
   // ---- buttons (event delegation) ----
   const byId = id => shows.find(c => cid(c) === id);
@@ -730,15 +747,14 @@
   $('#sub-google').href = 'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent(feed.replace(/^https?:/, 'webcal:'));
   $('#sub-url').textContent = feed;
 
-  // ---- schema.org Event JSON-LD (helps Google show these as events) ----
-  const ld = shows.filter(c => ago(c.date) <= 0).map(c => ({
+  // ---- schema.org Event JSON-LD after first paint (same content, just not on the first turn) ----
+  S.injectJsonLd(() => shows.filter(c => ago(c.date) <= 0).map(c => ({
     '@context': 'https://schema.org', '@type': /^(Theater|Comedy|Musical|Live Show|Family Show)$/.test(c.genre) ? 'Event' : 'MusicEvent', name: c.artist, startDate: GRICS.startISO(c),
     eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: c.venue, address: { '@type': 'PostalAddress', ...(VMAP[c.venue] ? { streetAddress: typeof VMAP[c.venue] === 'string' ? VMAP[c.venue] : VMAP[c.venue].address } : {}), addressLocality: townOf(c.venue) !== TOWN_UNKNOWN ? townOf(c.venue) : 'Grand Rapids', addressRegion: 'MI', addressCountry: 'US' } },
     performer: { '@type': 'PerformingGroup', name: c.artist }, url: c.link,
     ...GRICS.eventLd(c, BIO[c.artist] && BIO[c.artist].text)
-  }));
-  const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+  })));
 
   // ---- optional: Submit-an-event form + giscus comments (hidden until set in config.js) ----
   if (C.SUBMIT_FORM_URL) { $('#submit').hidden = false; $('#submit-link').href = C.SUBMIT_FORM_URL; }

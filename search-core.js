@@ -376,8 +376,133 @@
   function safeLinks(lists) {
   (lists || []).forEach(a => a && a.forEach(x => ['link', 'affiliate'].forEach(k => { if (x[k] && !/^https?:\/\//i.test(String(x[k]))) x[k] = '#'; })));
   }
+
+  // ---- first-paint helpers: don't block the first list on later cards, indexing, or JSON-LD ----
+  function whenIdle(fn, timeout) {
+    if (typeof requestIdleCallback === 'function') return { kind: 'ric', id: requestIdleCallback(fn, { timeout: timeout || 400 }) };
+    return { kind: 't', id: setTimeout(fn, 16) };
+  }
+  function cancelIdle(handle) {
+    if (!handle) return;
+    if (handle.kind === 'ric' && typeof cancelIdleCallback === 'function') cancelIdleCallback(handle.id);
+    else clearTimeout(handle.id);
+  }
+  function cancelFill(el) {
+    if (!el) return;
+    if (el._grIO) { el._grIO.disconnect(); el._grIO = null; }
+    if (el._grFill) { cancelIdle(el._grFill); el._grFill = null; }
+  }
+  function cutAtDay(items, dateOf, minCount) {
+    const n = items.length;
+    if (minCount >= n) return n;
+    if (minCount <= 0) return 0;
+    const d = dateOf(items[minCount - 1]);
+    let i = minCount;
+    while (i < n && dateOf(items[i]) === d) i++;
+    return i;
+  }
+  function fillAgenda(agenda, items, dateOf, renderItem, today, opts) {
+    opts = opts || {};
+    cancelFill(agenda);
+    if (!agenda) return;
+    if (!items.length) {
+      agenda.style.minHeight = '';
+      agenda.innerHTML = opts.emptyHTML || '';
+      return;
+    }
+    const hash = String(opts.hash || '').replace(/^#/, '');
+    const idOf = opts.idOf;
+    const hashIdx = (hash && idOf) ? items.findIndex(it => idOf(it) === hash) : -1;
+    const minFirst = opts.initial || 30;
+    let firstEnd = items.length;
+    if (hashIdx < 0 && items.length > minFirst) firstEnd = cutAtDay(items, dateOf, minFirst);
+    agenda.innerHTML = (window.GRPane ? GRPane.groupDays(items.slice(0, firstEnd), dateOf, renderItem, today) : '');
+    if (firstEnd >= items.length) {
+      agenda.style.minHeight = '';
+      return;
+    }
+    const per = agenda.offsetHeight / Math.max(1, firstEnd);
+    let i = firstEnd;
+    const chunk = opts.chunk || 40;
+    const sent = document.createElement('div');
+    sent.setAttribute('data-agenda-more', '1');
+    sent.setAttribute('aria-hidden', 'true');
+    sent.style.minHeight = Math.round(per * (items.length - firstEnd)) + 'px';
+    agenda.appendChild(sent);
+    agenda.style.minHeight = '';
+    function pump() {
+      if (!agenda._grFill && i > firstEnd) return;
+      const end = cutAtDay(items, dateOf, i + chunk);
+      sent.insertAdjacentHTML('beforebegin', GRPane.groupDays(items.slice(i, end), dateOf, renderItem, today));
+      i = end;
+      if (i < items.length) {
+        sent.style.minHeight = Math.round(per * (items.length - i)) + 'px';
+        agenda._grFill = whenIdle(pump, 200);
+      } else {
+        agenda._grFill = null;
+        sent.remove();
+        if (opts.onDone) opts.onDone();
+      }
+    }
+    function startRest() {
+      if (agenda._grIO) { agenda._grIO.disconnect(); agenda._grIO = null; }
+      if (i >= items.length || agenda._grFill) return;
+      agenda._grFill = whenIdle(pump, 200);
+    }
+    if (typeof IntersectionObserver === 'function') {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) startRest();
+      }, { root: null, rootMargin: '800px 0px' });
+      io.observe(sent);
+      agenda._grIO = io;
+    } else {
+      agenda._grFill = whenIdle(pump, 800);
+    }
+  }
+  function loadAfterPaint(file, onload) {
+    const name = String(file || '').split('?')[0].split('/').pop();
+    if (!name) return;
+    if ([...document.scripts].some(s => (s.src || '').includes(name))) { if (onload) onload(); return; }
+    const hook = [...document.scripts].find(s => /\.js(\?|$)/.test(s.src || ''));
+    const m = hook && /\?v=([^&]+)/.exec(hook.src);
+    const stamp = m ? ('?v=' + m[1]) : '';
+    const run = () => {
+      if ([...document.scripts].some(s => (s.src || '').includes(name))) { if (onload) onload(); return; }
+      const s = document.createElement('script');
+      s.src = name + stamp;
+      if (onload) s.onload = onload;
+      document.body.appendChild(s);
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(run, 0));
+    else setTimeout(run, 0);
+  }
+  function injectJsonLd(builder) {
+    whenIdle(() => {
+      const ld = typeof builder === 'function' ? builder() : builder;
+      if (!ld || (Array.isArray(ld) && !ld.length)) return;
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    }, 2000);
+  }
+  function warmInIdle(items, indexFn) {
+    let i = 0;
+    function run(deadline) {
+      const cap = (deadline && typeof deadline.timeRemaining === 'function') ? Math.max(4, deadline.timeRemaining()) : 8;
+      const t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      while (i < items.length) {
+        indexFn(items[i++]);
+        const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        if (now - t0 > cap) break;
+      }
+      if (i < items.length) whenIdle(run, 400);
+    }
+    whenIdle(run, 800);
+  }
+
   const api = {
-    safeLinks,
+    safeLinks, whenIdle, cancelFill, fillAgenda, injectJsonLd, warmInIdle, loadAfterPaint,
     h, escRe, norm, STOPWORDS, tokens, removePhrase,
     addDays, daysBetween, dow, fmt, fmtShort, shortcutRange,
     TOWN_UNKNOWN, townOf, priceInfo, priceMatch, ageInfo,
