@@ -90,3 +90,6 @@
 
 /* Desktop mast search is 13.25rem in style.css, which clips the Sports placeholder. */
 @media (min-width:640px){header:has(.mast-search){grid-template-columns:auto minmax(0,1fr) 22rem!important}.mast-search{max-width:22rem!important;width:100%!important}}
+
+/* Selected week rail: #0078d4 on #deecf9 is 3.76:1; #005a9e is 5.91:1. */
+button.rail-btn[aria-pressed="true"],button.rail-btn[aria-pressed="true"] .rail-count{color:#005a9e}
