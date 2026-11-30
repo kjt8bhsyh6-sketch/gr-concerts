@@ -87,3 +87,6 @@
 .fdrawer-head button:hover,.fdrawer-actions button:hover{background:#eef0f6}
 .empty-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 .9rem 1rem}
 .fbar-btn:focus-visible,.popbtn:focus-visible,.seg-cat button:focus-visible,#r-chips button:focus-visible,#newcount .newtoggle:focus-visible,.ftag:focus-visible,.ftag-clear:focus-visible,.fpop button:focus-visible,.fdrawer button:focus-visible,.fdrawer select:focus-visible,.fdrawer input:focus-visible{outline:3px solid #2563eb;outline-offset:2px;position:relative;z-index:2}
+
+/* Desktop mast search is 13.25rem in style.css, which clips the Sports placeholder. */
+@media (min-width:640px){header:has(.mast-search){grid-template-columns:auto minmax(0,1fr) 22rem!important}.mast-search{max-width:22rem!important;width:100%!important}}
