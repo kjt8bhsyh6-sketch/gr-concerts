@@ -93,3 +93,9 @@
 
 /* Selected week rail: #0078d4 on #deecf9 is 3.76:1; #005a9e is 5.91:1. */
 button.rail-btn[aria-pressed="true"],button.rail-btn[aria-pressed="true"] .rail-count{color:#005a9e}
+
+/* Selected row highlight, now class-based (agenda is a region, not a listbox). */
+button.agenda-row.is-selected{background:var(--ms-sel);box-shadow:inset 3px 0 0 var(--ms)}
+button.agenda-row.is-selected:hover{background:var(--ms-sel)}
+button.agenda-row.mark-going:not(.is-selected){box-shadow:inset 3px 0 0 var(--mark-going)}
+button.agenda-row.mark-interested:not(.is-selected){box-shadow:inset 3px 0 0 var(--interested)}
