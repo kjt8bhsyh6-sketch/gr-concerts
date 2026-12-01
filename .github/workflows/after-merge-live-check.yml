@@ -1,0 +1,36 @@
+name: After-merge live check
+
+# Enabled at ship (Bill yes 2026-12-01 10:45 AM ET). Runs on every push to
+# main after a deploy lands (the script waits for the live ?v= stamp), and
+# can still be started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      open_issue:
+        description: Open a GitHub issue if the check fails (leave off for a manual dry run).
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: after-merge-live-check
+  cancel-in-progress: false
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run live check
+        env:
+          LIVE_CHECK_NOW: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          LIVE_CHECK_OPEN_ISSUE: ${{ github.event_name == 'push' && '1' || inputs.open_issue && '1' || '' }}
+        run: node scripts/live-check.mjs
