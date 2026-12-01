@@ -44,3 +44,15 @@ node test/submit-event.test.mjs
 ```
 
 Run from `worker/`. No npm packages. The older auth tests use Miniflare (`node test/auth.test.mjs` after a local `npm i --no-save miniflare@4`); that install is not required for the submit-event tests.
+
+
+## Approve queue (staging only)
+
+The private review queue is served from this staging Worker, not from GitHub Pages:
+
+- Page: `https://grh-profiles-staging.grhappenings.workers.dev/queue`
+- API: `https://grh-profiles-staging.grhappenings.workers.dev/queue/api/submissions`
+
+Cloudflare Access should be attached to that `/queue` prefix only (see `docs/APPROVE-QUEUE.md`). The Worker also requires `Cf-Access-Jwt-Assertion` and `Cf-Access-Authenticated-User-Email` and fails closed if either is missing. Until Access is confirmed and `QUEUE_LIVE_DATA=1` is set, the queue returns only seeded fictional test rows. Approve and Reject change `queue-seed:*` keys in `grh-submit-staging` only — they never write `concerts.js`.
+
+Tests: `node test/queue.test.mjs` (from `worker/`, no npm packages).

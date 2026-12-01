@@ -7,6 +7,7 @@ import { publicClick } from './click.js';
 import { publicEvents } from "./public-events.js";
 import { loadData, matchPicks, renderEmail, listProfiles, unsubSig, unsubUrl, checkLinks, venuePage } from "./alerts.js";
 import { handleSubmitEvent } from "./submit-event.js";
+import { handleQueue } from "./queue.js";
 // Production origins. github.io stays while the old GitHub Pages copy still forwards visitors (legacy, Bearer token only).
 const ORIGINS = [/^https:\/\/(www\.)?grhappenings\.com$/, /^https:\/\/([a-z0-9-]+\.)?grhappenings\.pages\.dev$/, /^https:\/\/kjt8bhsyh6-sketch\.github\.io$/];
 // Local dev: only when the Worker var DEV is "1" (wrangler dev --var DEV:1). Never set DEV in production.
@@ -233,6 +234,8 @@ async function handle(req, env) {
     const url = new URL(req.url), path = url.pathname.replace(/^\/api(?=\/|$)/, "") || "/";
     // Private event submissions. Own CORS (site + staging github.io only). Never publishes a listing.
     if (path === "/submit-event") return handleSubmitEvent(req, env);
+    // Private approve-queue (Access-gated). Page + API under /queue. Never publishes a listing.
+    if (path === "/queue" || path === "/queue/" || path.startsWith("/queue/")) return handleQueue(req, env, path);
     // Public read-only events feed (open CORS, cached 10 min); handled before the credentialed-CORS/auth paths.
     if (path === "/public/events") return publicEvents(req, env);
   if (path === "/public/click") return publicClick(req, env);
