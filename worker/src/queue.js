@@ -407,7 +407,7 @@ export function renderQueuePage(rows, notice = "") {
   </header>
 </div>
 <main>
-  <p class="shell-note">Staging only, seeded test data. Names and emails are fictional. Nothing here is wired to the live calendar. Approve stays off until the listing is verified on a live primary source. Deploy to production still needs Bill’s yes. Real submissions are hidden until Cloudflare Access is confirmed working.</p>
+  <p class="shell-note">Staging only, seeded test data. Names and emails are fictional. Nothing here is wired to the live calendar. Approve stays off until the listing is verified on a live primary source. Deploy to production still needs Bill’s yes. Real submissions from the public form are not listed. This page shows seeded test data only.</p>
   <p class="lede">Submissions from the public <code>submit.html</code> form land here for review. Each row is one event. Open the source link, confirm date, time, and venue on the primary page, then mark <strong>Verified on primary</strong> before Approve is available.</p>
   ${live}
   <h2 id="queue">Pending submissions <span class="muted" style="font-weight:600;color:var(--muted);font-size:1rem">(${c.pending})</span></h2>
