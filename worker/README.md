@@ -53,6 +53,6 @@ The private review queue is served from this staging Worker, not from GitHub Pag
 - Page: `https://grh-profiles-staging.grhappenings.workers.dev/queue`
 - API: `https://grh-profiles-staging.grhappenings.workers.dev/queue/api/submissions`
 
-Cloudflare Access should be attached to that `/queue` prefix only (see `docs/APPROVE-QUEUE.md`). The Worker also requires `Cf-Access-Jwt-Assertion` and `Cf-Access-Authenticated-User-Email` and fails closed if either is missing. Until Access is confirmed and `QUEUE_LIVE_DATA=1` is set, the queue returns only seeded fictional test rows. Approve and Reject change `queue-seed:*` keys in `grh-submit-staging` only — they never write `concerts.js`.
+The `/queue` prefix is gated by a private-link token (`QUEUE_LINK_TOKEN`, a staging-only Worker secret). The first visit uses a `?t=` query param; later visits use an HttpOnly, Secure, SameSite=Strict cookie scoped to `/queue`. The Worker compares in constant time and fails closed with 403 “This queue is private.” if the token is missing or wrong. Cloudflare Access / Zero Trust is not used. Until `QUEUE_LIVE_DATA=1` is set, the queue returns only seeded fictional test rows. Approve and Reject change `queue-seed:*` keys in `grh-submit-staging` only — they never write `concerts.js`. See `docs/APPROVE-QUEUE.md`.
 
 Tests: `node test/queue.test.mjs` (from `worker/`, no npm packages).

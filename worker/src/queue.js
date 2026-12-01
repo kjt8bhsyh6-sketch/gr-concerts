@@ -1,9 +1,9 @@
 // Staging approve-queue. Served only on grh-profiles-staging at /queue and /queue/api/*.
-// Access headers are required (fail closed). Seeded test data only until QUEUE_LIVE_DATA=1
-// is set after the Access gate is confirmed. Approve/Reject change KV status only —
-// they never write concerts.js and never deploy.
+// Gated by a private-link token (QUEUE_LINK_TOKEN Worker secret). Cloudflare Access /
+// Zero Trust is not used. Seeded test data only until QUEUE_LIVE_DATA=1 is set after
+// a later, separate decision. Approve/Reject change KV status only — they never write concerts.js and never deploy.
 //
-// Path prefix to put behind Cloudflare Access (staging hostname only):
+// Staging hostname only:
 //   https://grh-profiles-staging.grhappenings.workers.dev/queue
 //   (covers /queue, /queue/, and /queue/api/*). Do not gate /health or /submit-event.
 
@@ -76,24 +76,54 @@ const escape = (s) => String(s ?? "")
   .replace(/"/g, "&quot;")
   .replace(/'/g, "&#39;");
 
-function isJwtShape(t) {
-  const parts = String(t).split(".");
-  if (parts.length !== 3 || parts.some(p => !p)) return false;
-  return /^[A-Za-z0-9_-]+$/.test(parts.join("").replace(/\./g, "x"));
+export const QUEUE_COOKIE = "grh_q";
+const COOKIE_MAX_AGE = 7 * 24 * 60 * 60;
+
+export function timingSafeEqualStr(a, b) {
+  const left = String(a ?? "");
+  const right = String(b ?? "");
+  const enc = new TextEncoder();
+  const x = enc.encode(left);
+  const y = enc.encode(right);
+  const n = Math.max(x.length, y.length, 1);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < n; i++) {
+    const xi = i < x.length ? x[i] : 0;
+    const yi = i < y.length ? y[i] : 0;
+    diff |= xi ^ yi;
+  }
+  return diff === 0;
 }
 
-export function accessIdentity(req, env = {}) {
-  const jwt = (req.headers.get("Cf-Access-Jwt-Assertion") || "").trim();
-  const email = (req.headers.get("Cf-Access-Authenticated-User-Email") || "").trim().toLowerCase();
-  if (!jwt || !isJwtShape(jwt) || !email || !email.includes("@")) {
-    return { ok: false };
+export function readQueueCookie(req) {
+  const raw = req.headers.get("Cookie") || "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    if (k !== QUEUE_COOKIE) continue;
+    try {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    } catch {
+      return part.slice(idx + 1).trim();
+    }
   }
-  const allow = String(env.QUEUE_ALLOWED_EMAILS || "")
-    .split(",")
-    .map(s => s.trim().toLowerCase())
-    .filter(Boolean);
-  if (allow.length && !allow.includes(email)) return { ok: false };
-  return { ok: true, email };
+  return "";
+}
+
+export function queueCookieHeader(token) {
+  return `${QUEUE_COOKIE}=${encodeURIComponent(token)}; Max-Age=${COOKIE_MAX_AGE}; Path=/queue; HttpOnly; Secure; SameSite=Strict`;
+}
+
+export function authorizeQueue(req, env = {}) {
+  const expected = String(env.QUEUE_LINK_TOKEN || "");
+  if (!expected) return { ok: false };
+  const url = new URL(req.url);
+  const fromQuery = (url.searchParams.get("t") || "").trim();
+  const fromCookie = readQueueCookie(req);
+  const provided = fromQuery || fromCookie;
+  if (!provided || !timingSafeEqualStr(provided, expected)) return { ok: false };
+  return { ok: true, via: fromQuery ? "query" : "cookie", setCookie: Boolean(fromQuery) };
 }
 
 export function liveDataEnabled(env) {
@@ -107,13 +137,14 @@ function json(body, status = 200, extra = {}) {
       "Content-Type": "application/json; charset=utf-8",
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
       "X-Robots-Tag": "noindex, nofollow",
       ...extra,
     },
   });
 }
 
-function html(body, status = 200) {
+function html(body, status = 200, extra = {}) {
   return new Response(body, {
     status,
     headers: {
@@ -124,6 +155,7 @@ function html(body, status = 200) {
       "Referrer-Policy": "no-referrer",
       "X-Robots-Tag": "noindex, nofollow",
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
+      ...extra,
     },
   });
 }
@@ -132,7 +164,16 @@ function denied(asHtml) {
   if (asHtml) {
     return html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private queue</title></head><body><p>This queue is private.</p></body></html>`, 403);
   }
-  return json({ error: "Access required" }, 403);
+  return json({ error: "This queue is private." }, 403);
+}
+
+function withAuthCookie(res, auth) {
+  if (!auth?.setCookie || !auth.ok) return res;
+  const token = auth.token;
+  if (!token) return res;
+  const headers = new Headers(res.headers);
+  headers.append("Set-Cookie", queueCookieHeader(token));
+  return new Response(res.body, { status: res.status, headers });
 }
 
 function formatWhen(date, time) {
@@ -434,29 +475,43 @@ function wantsHtml(req) {
 }
 
 export async function handleQueue(req, env, path) {
-  const ident = accessIdentity(req, env);
   const isApi = path.startsWith("/queue/api/");
   const isPage = path === "/queue" || path === "/queue/";
-  if (!ident.ok) return denied(isPage || wantsHtml(req));
+  const auth = authorizeQueue(req, env);
+  if (!auth.ok) return denied(isPage || wantsHtml(req));
+  auth.token = String(env.QUEUE_LINK_TOKEN || "");
+
+  if (auth.setCookie && isPage && req.method === "GET") {
+    return new Response(null, {
+      status: 303,
+      headers: {
+        Location: "/queue",
+        "Set-Cookie": queueCookieHeader(auth.token),
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
 
   const kv = env.SUBMISSIONS;
-  if (!kv) return json({ error: "Queue storage is not available." }, 500);
+  if (!kv) return withAuthCookie(json({ error: "Queue storage is not available." }, 500), auth);
 
   // Live pending records are never returned or mutated until QUEUE_LIVE_DATA=1
-  // is set after Access is confirmed. The function exists so that switch is one flag.
+  // is set after a later, separate decision. The function exists so that switch is one flag.
   if (liveDataEnabled(env) && path === "/queue/api/live-pending") {
     const live = await listLivePending(kv);
-    return json({ error: "Live submissions are not enabled for review yet.", count: live.length, testData: false }, 403);
+    return withAuthCookie(json({ error: "Live submissions are not enabled for review yet.", count: live.length, testData: false }, 403), auth);
   }
 
   if (isPage && req.method === "GET") {
     const rows = await listSeedRows(kv);
-    return html(renderQueuePage(rows));
+    return withAuthCookie(html(renderQueuePage(rows)), auth);
   }
 
   if (path === "/queue/api/submissions" && req.method === "GET") {
     const rows = await listSeedRows(kv);
-    return json({ ok: true, testData: true, liveData: false, submissions: rows, counts: counts(rows) });
+    return withAuthCookie(json({ ok: true, testData: true, liveData: false, submissions: rows, counts: counts(rows) }), auth);
   }
 
   const act = path.match(/^\/queue\/api\/submissions\/([A-Za-z0-9_-]+)$/);
@@ -464,7 +519,7 @@ export async function handleQueue(req, env, path) {
     const id = act[1];
     if (!id.startsWith("seed-") || liveDataEnabled(env) === false) {
       // Only seed ids may be changed while live data is off.
-      if (!id.startsWith("seed-")) return json({ error: "Submission not found." }, 404);
+      if (!id.startsWith("seed-")) return withAuthCookie(json({ error: "Submission not found." }, 404), auth);
     }
     let action = "";
     const ct = req.headers.get("Content-Type") || "";
@@ -480,21 +535,25 @@ export async function handleQueue(req, env, path) {
     if (result.error) {
       if (wantsHtml(req)) {
         const rows = await listSeedRows(kv);
-        return html(renderQueuePage(rows, result.error), result.status);
+        return withAuthCookie(html(renderQueuePage(rows, result.error), result.status), auth);
       }
-      return json({ error: result.error, testData: true }, result.status);
+      return withAuthCookie(json({ error: result.error, testData: true }, result.status), auth);
     }
     if (wantsHtml(req) || ct.includes("application/x-www-form-urlencoded") || ct.includes("multipart/form-data")) {
-      return new Response(null, {
-        status: 303,
-        headers: { Location: "/queue", "Cache-Control": "no-store" },
-      });
+      const headers = {
+        Location: "/queue",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+        "X-Robots-Tag": "noindex, nofollow",
+      };
+      if (auth.setCookie) headers["Set-Cookie"] = queueCookieHeader(auth.token);
+      return new Response(null, { status: 303, headers });
     }
-    return json({ ok: true, testData: true, row: result.row });
+    return withAuthCookie(json({ ok: true, testData: true, row: result.row }), auth);
   }
 
-  if (isApi) return json({ error: "Not found." }, 404);
+  if (isApi) return withAuthCookie(json({ error: "Not found." }, 404), auth);
   return denied(true);
 }
 
-export default { handleQueue, accessIdentity, renderQueuePage, SEEDS, liveDataEnabled, applyAction };
+export default { handleQueue, authorizeQueue, timingSafeEqualStr, renderQueuePage, SEEDS, liveDataEnabled, applyAction };
