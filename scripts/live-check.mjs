@@ -117,11 +117,13 @@ async function politeGap(url, gapMs) {
   lastHostAt.set(host, Date.now());
 }
 
-async function fetchText(url, { timeoutMs, gapMs, method = 'GET', redirect = 'follow' } = {}) {
-  await politeGap(url, gapMs);
+function sameOrigin(a, b) {
+  try { return new URL(a).origin === new URL(b).origin; } catch { return false; }
+}
+
+async function fetchOnce(url, { timeoutMs, method = 'GET', redirect = 'manual' } = {}) {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), timeoutMs);
-  const started = Date.now();
   try {
     const res = await fetch(url, {
       method,
@@ -133,29 +135,55 @@ async function fetchText(url, { timeoutMs, gapMs, method = 'GET', redirect = 'fo
         'accept-language': 'en-US,en;q=0.8',
       },
     });
-    const text = method === 'HEAD' ? '' : await res.text();
-    return {
-      url,
-      finalUrl: res.url || url,
-      status: res.status,
-      ok: res.ok,
-      ms: Date.now() - started,
-      text,
-      error: null,
-    };
+    const location = res.headers.get('location');
+    const text = method === 'HEAD' || (res.status >= 300 && res.status < 400) ? '' : await res.text();
+    return { url, finalUrl: res.url || url, status: res.status, ok: res.ok, text, location, error: null };
   } catch (err) {
     const timedOut = err && (err.name === 'AbortError' || /aborted|timeout/i.test(String(err)));
-    return {
-      url,
-      finalUrl: url,
-      status: 0,
-      ok: false,
-      ms: Date.now() - started,
-      text: '',
-      error: timedOut ? 'timeout' : String(err && err.message || err),
-    };
+    return { url, finalUrl: url, status: 0, ok: false, text: '', location: null, error: timedOut ? 'timeout' : String(err && err.message || err) };
   } finally {
     clearTimeout(t);
+  }
+}
+
+// Follows redirects (including same-site 301/308 from /privacy.html to /privacy).
+// A final HTTP 200 after a same-site redirect counts as a successful page fetch.
+async function fetchText(url, { timeoutMs, gapMs, method = 'GET', maxHops = 8 } = {}) {
+  const started = Date.now();
+  const redirects = [];
+  let current = url;
+  try {
+    for (let hop = 0; hop <= maxHops; hop++) {
+      await politeGap(current, gapMs);
+      const res = await fetchOnce(current, { timeoutMs, method, redirect: 'manual' });
+      if (res.error) {
+        return { ...res, url, finalUrl: current, ms: Date.now() - started, redirects };
+      }
+      if (res.status >= 300 && res.status < 400 && res.location) {
+        const next = absUrl(current, res.location);
+        redirects.push({ from: current, status: res.status, to: next });
+        if (!next) {
+          return { url, finalUrl: current, status: res.status, ok: false, text: '', ms: Date.now() - started, redirects, error: 'redirect with unreadable Location' };
+        }
+        current = next;
+        continue;
+      }
+      return {
+        url,
+        finalUrl: current,
+        status: res.status,
+        ok: res.ok,
+        ms: Date.now() - started,
+        text: res.text,
+        error: null,
+        redirects,
+        followedSameSite: redirects.length > 0 && redirects.every(r => sameOrigin(url, r.to)),
+      };
+    }
+    return { url, finalUrl: current, status: 0, ok: false, text: '', ms: Date.now() - started, redirects, error: 'too many redirects' };
+  } catch (err) {
+    const timedOut = err && (err.name === 'AbortError' || /aborted|timeout/i.test(String(err)));
+    return { url, finalUrl: current, status: 0, ok: false, text: '', ms: Date.now() - started, redirects, error: timedOut ? 'timeout' : String(err && err.message || err) };
   }
 }
 
@@ -350,25 +378,38 @@ function addResult(results, { check, target, level, status, detail }) {
   results.push({ check, target, level, status, detail });
 }
 
+async function fetchStamp(url, { timeoutMs, gapMs }) {
+  const res = await fetchText(url + (url.includes('?') ? '&' : '?') + 'livecheck=' + Date.now(), { timeoutMs, gapMs });
+  return { res, stamp: res.text ? extractStamp(res.text) : null };
+}
+
+// Keep retrying a URL until its HTML carries the expected ?v= stamp, or the deadline passes.
+// Needed because Cloudflare can serve a new homepage while an older /privacy or /terms is still at the edge.
+async function fetchUntilStamp(url, { expected, timeoutMs, gapMs, pollMs, deadline }) {
+  let last = { res: null, stamp: null };
+  while (Date.now() <= deadline) {
+    last = await fetchStamp(url, { timeoutMs, gapMs });
+    if (!expected || last.stamp === expected) return last;
+    if (Date.now() + pollMs > deadline) break;
+    await sleep(pollMs);
+  }
+  return last;
+}
+
 async function waitForStamp({ expected, base, now, timeoutMs, pollMs, pollTimeoutMs, gapMs, results }) {
   const started = Date.now();
-  let last = { stamp: null, status: 0, error: null };
-  const fetchOnce = async () => {
-    const res = await fetchText(base + '/?livecheck=' + Date.now(), { timeoutMs, gapMs });
-    const stamp = res.text ? extractStamp(res.text) : null;
-    last = { stamp, status: res.status, error: res.error, ms: res.ms };
-    return last;
-  };
+  const deadline = started + pollTimeoutMs;
+  const homeUrl = base + '/';
   if (now) {
-    await fetchOnce();
+    const last = await fetchStamp(homeUrl, { timeoutMs, gapMs });
     addResult(results, {
       check: 'deploy-stamp',
-      target: base + '/',
+      target: homeUrl,
       level: 'info',
       status: last.stamp || 'missing',
-      detail: `--now: skipped wait. Live ?v=${last.stamp || 'missing'} (HTTP ${last.status}). Repo ?v=${expected || 'missing'}.`,
+      detail: `--now: skipped wait. Live ?v=${last.stamp || 'missing'} (HTTP ${last.res.status}). Repo ?v=${expected || 'missing'}.`,
     });
-    return last;
+    return { ...last.res, stamp: last.stamp };
   }
   if (!expected) {
     addResult(results, {
@@ -378,31 +419,53 @@ async function waitForStamp({ expected, base, now, timeoutMs, pollMs, pollTimeou
       status: 'missing',
       detail: 'Could not read a ?v= cache-bust stamp from the repo index.html.',
     });
-    return last;
+    return { stamp: null, status: 0 };
   }
-  while (Date.now() - started <= pollTimeoutMs) {
-    await fetchOnce();
-    if (last.stamp === expected) {
-      addResult(results, {
-        check: 'deploy-stamp',
-        target: base + '/',
-        level: 'pass',
-        status: last.stamp,
-        detail: `Live ?v= matches repo stamp ${expected} after ${Date.now() - started} ms.`,
-      });
-      return last;
-    }
-    if (Date.now() - started + pollMs > pollTimeoutMs) break;
-    await sleep(pollMs);
+  const home = await fetchUntilStamp(homeUrl, { expected, timeoutMs, gapMs, pollMs, deadline });
+  if (home.stamp !== expected) {
+    addResult(results, {
+      check: 'deploy-stamp',
+      target: homeUrl,
+      level: 'fail',
+      status: home.stamp || (home.res && (home.res.error || String(home.res.status))) || 'missing',
+      detail: `Timed out after ${pollTimeoutMs} ms waiting for live ?v=${expected}. Last seen: ${home.stamp || (home.res && (home.res.error || ('HTTP ' + home.res.status))) || 'missing'}.`,
+    });
+    return { ...(home.res || {}), stamp: home.stamp };
   }
   addResult(results, {
     check: 'deploy-stamp',
-    target: base + '/',
-    level: 'fail',
-    status: last.stamp || last.error || String(last.status),
-    detail: `Timed out after ${pollTimeoutMs} ms waiting for live ?v=${expected}. Last seen: ${last.stamp || last.error || 'HTTP ' + last.status}.`,
+    target: homeUrl,
+    level: 'pass',
+    status: home.stamp,
+    detail: `Live homepage ?v= matches repo stamp ${expected} after ${Date.now() - started} ms.`,
   });
-  return last;
+
+  // Homepage can go live before every other HTML file does. Wait until each
+  // checked page also serves the new stamp, so we don't score a stale /privacy.
+  const stale = [];
+  for (const page of PAGES) {
+    const url = base + page.path;
+    const got = await fetchUntilStamp(url, { expected, timeoutMs, gapMs, pollMs, deadline });
+    if (got.stamp !== expected) stale.push(`${page.path} (last ?v=${got.stamp || 'missing'})`);
+  }
+  if (stale.length) {
+    addResult(results, {
+      check: 'deploy-settle',
+      target: base,
+      level: 'warn',
+      status: 'stale-pages',
+      detail: `Homepage stamp matched, but these pages still served an older body after ${Date.now() - started} ms: ${stale.join(', ')}. Per-page checks will keep retrying.`,
+    });
+  } else {
+    addResult(results, {
+      check: 'deploy-settle',
+      target: base,
+      level: 'pass',
+      status: expected,
+      detail: `All checked pages serve ?v=${expected} after ${Date.now() - started} ms.`,
+    });
+  }
+  return { ...(home.res || {}), stamp: home.stamp };
 }
 
 function classifyTicket(res) {
@@ -419,22 +482,48 @@ function scriptMentionsJsonLd(js) {
   return /application\/ld\+json/.test(js) || /schema\.org/.test(js);
 }
 
-async function checkPages(args, results, pageDocs) {
+function redirectNote(res) {
+  if (!res.redirects || !res.redirects.length) return `${res.ms} ms`;
+  const hops = res.redirects.map(r => `${r.status} ${r.from} → ${r.to}`).join(', ');
+  return `${res.ms} ms; followed ${hops}`;
+}
+
+async function checkPages(args, results, pageDocs, expectedStamp) {
+  const deadline = Date.now() + (args.now ? Math.min(60000, args.pollTimeoutMs) : args.pollTimeoutMs);
   for (const page of PAGES) {
     const url = args.base + page.path;
-    const res = await fetchText(url, { timeoutMs: args.timeoutMs, gapMs: args.gapMs });
+    const got = await fetchUntilStamp(url, {
+      expected: expectedStamp,
+      timeoutMs: args.timeoutMs,
+      gapMs: args.gapMs,
+      pollMs: args.pollMs,
+      deadline,
+    });
+    const res = got.res;
     pageDocs.set(page.name, res);
-    if (res.status !== 200) {
+    if (!res || res.status !== 200) {
       addResult(results, {
         check: 'http-200',
         target: url,
         level: 'fail',
-        status: res.error || String(res.status),
-        detail: res.error ? res.error : `HTTP ${res.status}`,
+        status: (res && (res.error || String(res.status))) || 'missing',
+        detail: res && res.error ? res.error : `HTTP ${res ? res.status : 0}`,
       });
       continue;
     }
-    addResult(results, { check: 'http-200', target: url, level: 'pass', status: '200', detail: `${res.ms} ms` });
+    addResult(results, { check: 'http-200', target: url, level: 'pass', status: '200', detail: redirectNote(res) });
+
+    // Also confirm the .html alias (same-site 308 → extensionless 200 is a pass).
+    if (page.path !== '/') {
+      const alias = args.base + page.path + '.html';
+      const aliasRes = await fetchText(alias, { timeoutMs: args.timeoutMs, gapMs: args.gapMs });
+      const aliasOk = aliasRes.status === 200 && (!(aliasRes.redirects || []).length || aliasRes.followedSameSite);
+      if (aliasOk) {
+        addResult(results, { check: 'http-redirect', target: alias, level: 'pass', status: '200', detail: redirectNote(aliasRes) });
+      } else if (aliasRes.status >= 300 && aliasRes.status < 400) {
+        addResult(results, { check: 'http-redirect', target: alias, level: 'fail', status: String(aliasRes.status), detail: `Redirect did not land on a same-site 200. ${redirectNote(aliasRes)}` });
+      }
+    }
     const meta = parseMeta(res.text, res.finalUrl || url);
     if (!meta.title) {
       addResult(results, { check: 'title', target: url, level: 'fail', status: 'missing', detail: 'No <title>.' });
@@ -761,7 +850,7 @@ async function main() {
     gapMs: args.gapMs,
     results,
   });
-  await checkPages(args, results, pageDocs);
+  await checkPages(args, results, pageDocs, expectedStamp);
   await checkSitemap(args, results);
   const data = await checkJsonLdFromData(args, results);
   await checkTickets(args, results, data);
