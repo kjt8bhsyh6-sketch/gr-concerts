@@ -1,0 +1,1249 @@
+{
+  "generatedAt": "12/1/2026, 10:00:31 AM ET",
+  "zone": "America/Detroit",
+  "neverEditsVenuesJs": true,
+  "venuesScanned": 94,
+  "missingCount": 94,
+  "sitesFetched": 41,
+  "proposals": [
+    {
+      "venue": "Van Andel Arena",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.vanandelarena.com/",
+      "sourceUrl": "https://www.vanandelarena.com/",
+      "evidence": "canonical: https://www.vanandelarena.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Van Andel Arena",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "arena",
+        "bar"
+      ],
+      "sourceUrl": "https://www.vanandelarena.com/",
+      "evidence": "…Search Events & Tickets Event Calendar Concerts & Shows&nbsp&nbsp&gt _ Hide Grand Rapids Griffins&nbsp&nbsp&gt Hide Ads Grand Rapids Gold&nbsp&nbsp&gt Hide Ads Grand R…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "DeVos Performance Hall",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.devosperformancehall.com/",
+      "sourceUrl": "https://www.devosperformancehall.com/",
+      "evidence": "canonical: https://www.devosperformancehall.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "DeVos Performance Hall",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater"
+      ],
+      "sourceUrl": "https://www.devosperformancehall.com/",
+      "evidence": "…Search Events & Tickets Event Calendar Concerts & Shows&nbsp&nbsp&gt _ Hide Ads Broadway Grand Rapids&nbsp&nbsp&gt Broadway Grand Rapids Symphony&nbsp&nbsp&gt Symphony…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "St. Cecilia Music Center",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.scmcgr.org/",
+      "sourceUrl": "https://www.scmcgr.org/concerts",
+      "evidence": "official page origin: https://www.scmcgr.org",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "St. Cecilia Music Center",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "jazz",
+        "church",
+        "college"
+      ],
+      "sourceUrl": "https://www.scmcgr.org/concerts",
+      "evidence": "…sic Center Buy Tickets Donate School of Music Venue Rentals Buy Tickets Donate Concerts + Events School of Music Venue Rentals Support About Us Concerts + Events Sarah Jar…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Speciation Artisan Ales",
+      "field": "website",
+      "current": null,
+      "proposed": "https://speciationartisanales.com/",
+      "sourceUrl": "https://speciationartisanales.com/events",
+      "evidence": "canonical: https://speciationartisanales.com/events",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Speciation Artisan Ales",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "jazz",
+        "brewery",
+        "market",
+        "bar"
+      ],
+      "sourceUrl": "https://speciationartisanales.com/events",
+      "evidence": "…PM 21:00 Free Show Friday: Erin Monroe Plays The Civil Wars (folk/americana) Friday, December 11, 2026 9:00 PM 11:00 PM 21:00 23:00 Speciation Artisan Ales (map) Go…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Horrocks Market",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.horrocksmarket.com/",
+      "sourceUrl": "https://www.horrocksmarket.com/events",
+      "evidence": "canonical: https://www.horrocksmarket.com/events",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Horrocks Market",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "jazz",
+        "museum",
+        "market"
+      ],
+      "sourceUrl": "https://www.horrocksmarket.com/events",
+      "evidence": "…nts Weekly Specials Events Contact Free Live Music! + Food Trucks, and more! Free Live Music from outstanding local bands just about every Thursday, Friday, and Saturday…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Billy's Lounge",
+      "field": "website",
+      "current": null,
+      "proposed": "https://billyslounge.com/",
+      "sourceUrl": "https://billyslounge.com/",
+      "evidence": "canonical: https://billyslounge.com/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Billy's Lounge",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "college",
+        "bar"
+      ],
+      "sourceUrl": "https://billyslounge.com/",
+      "evidence": "…spot in the Eastown Community. With our live music, a fully stocked bar, and drink specials on a nightly basis&#8230;you can see why! Stop on by Billy&#8217;s Lounge, you…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Founders Brewing Taproom",
+      "field": "website",
+      "current": null,
+      "proposed": "https://foundersbrewing.com/",
+      "sourceUrl": "https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
+      "evidence": "canonical: https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Founders Brewing Taproom",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "brewery",
+        "amphitheater",
+        "museum"
+      ],
+      "sourceUrl": "https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
+      "evidence": "…bar carts and a lively atmosphere. With live music, DJs, and events throughout the summer, there&#8217;s always something happening before the main event. Plus, with ampl…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Mulligan's Pub",
+      "field": "website",
+      "current": null,
+      "proposed": "https://mulliganspubgr.com/",
+      "sourceUrl": "https://mulliganspubgr.com/",
+      "evidence": "canonical: https://mulliganspubgr.com/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Mulligan's Pub",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "bar"
+      ],
+      "sourceUrl": "https://mulliganspubgr.com/",
+      "evidence": "…for a day; Mulligans also has a little concert venue, where you can catch your favorite local and regional musical acts, comedy shows, and other events. SEE CALENDAR…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "SpeakEZ Lounge",
+      "field": "website",
+      "current": null,
+      "proposed": "https://speakezlounge.com/",
+      "sourceUrl": "https://speakezlounge.com/",
+      "evidence": "canonical: https://speakezlounge.com/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "SpeakEZ Lounge",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "college",
+        "bar"
+      ],
+      "sourceUrl": "https://speakezlounge.com/",
+      "evidence": "…& 8PM Tuesdays. Win SpeakEZ gift cards! Live Music In conjunction with WYCE Local Spins, we have live music on some Wednesdays & Friday at 7:30pm September thru May! Full…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Midtown GR (at Studio Park)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.themidtowngr.com/",
+      "sourceUrl": "https://www.themidtowngr.com/shows-events",
+      "evidence": "canonical: https://www.themidtowngr.com/shows-events",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Midtown GR (at Studio Park)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "theater"
+      ],
+      "sourceUrl": "https://www.themidtowngr.com/shows-events",
+      "evidence": "Live Music Performances and Events Grand Rapids | Midtown Toggle navigation Shows & Events Private Events About the Venue Contact…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Calvin University Chapel",
+      "field": "website",
+      "current": null,
+      "proposed": "https://calvin.edu/",
+      "sourceUrl": "https://calvin.edu/arts/events",
+      "evidence": "canonical: https://calvin.edu/arts/events",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Calvin University Chapel",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "jazz",
+        "college"
+      ],
+      "sourceUrl": "https://calvin.edu/arts/events",
+      "evidence": "Visual and Performing Arts Events at Calvin - Arts | Calvin University Skip to main content Info Menu Info For Students Admitted Students Parents…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Gezon Auditorium (Calvin University)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://calvin.edu/",
+      "sourceUrl": "https://calvin.edu/",
+      "evidence": "canonical: https://calvin.edu/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Gezon Auditorium (Calvin University)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "festival"
+      ],
+      "sourceUrl": "https://calvin.edu/",
+      "evidence": "…unched their tickets to NCAA postseason play, three more can do so this weekend. Image Nov 11, 2026 School of Business Veteran discovers new mission after a career…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Lab Theatre, Spoelhof University Center (Calvin University)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://calvin.edu/",
+      "sourceUrl": "https://calvin.edu/",
+      "evidence": "canonical: https://calvin.edu/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Lab Theatre, Spoelhof University Center (Calvin University)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "festival"
+      ],
+      "sourceUrl": "https://calvin.edu/",
+      "evidence": "…unched their tickets to NCAA postseason play, three more can do so this weekend. Image Nov 11, 2026 School of Business Veteran discovers new mission after a career…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "GVSU Haas Center for Performing Arts",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.gvsu.edu/",
+      "sourceUrl": "https://www.gvsu.edu/mtd/events-7",
+      "evidence": "canonical: https://www.gvsu.edu/mtd/events-7",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "GVSU Haas Center for Performing Arts",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "college"
+      ],
+      "sourceUrl": "https://www.gvsu.edu/mtd/events-7",
+      "evidence": "…and Staff Directory The Haas Center for Performing Arts Degrees Offered Faculty/Staff Forms Wellness Information for Faculty/Staff Community Engagement Music Project Job Openi…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Lowell Arts at Sound Check",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.lowellarts.org/",
+      "sourceUrl": "https://www.lowellarts.org/music-concerts",
+      "evidence": "canonical: https://www.lowellarts.org/music-concerts",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Lowell Arts at Sound Check",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "church",
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://www.lowellarts.org/music-concerts",
+      "evidence": "Music Concerts | Lowell Arts top of page Lowell Arts Experience Gallery Exhibits Theatre Performances Music Concerts Fallasburg Arts F…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "GRCC Spectrum Theater",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.grcc.edu/",
+      "sourceUrl": "https://www.grcc.edu/schools-departments/theater/spectrum-theater/spectrum-theater-calendar",
+      "evidence": "canonical: https://www.grcc.edu/schools-departments/theater/spectrum-theater/spectrum-theater-calendar",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "GRCC Spectrum Theater",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "festival"
+      ],
+      "sourceUrl": "https://www.grcc.edu/schools-departments/theater/spectrum-theater/spectrum-theater-calendar",
+      "evidence": "Spectrum Theater Calendar | Grand Rapids Community College Skip to main content Grand Rapids Community College MyGRCC Search Header Link…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "GRCC Albert P. Smith Music Center",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.grcc.edu/",
+      "sourceUrl": "https://www.grcc.edu/schools-departments/music",
+      "evidence": "canonical: https://www.grcc.edu/schools-departments/music",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "GRCC Albert P. Smith Music Center",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "jazz",
+        "college",
+        "festival"
+      ],
+      "sourceUrl": "https://www.grcc.edu/schools-departments/music",
+      "evidence": "…iversity) Pathway Degree with Music and Theater Concentration Recording Technology Performance and Event Calendar Performance and Event Calendar Related content View t…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Dog Story Theater",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.jtgr.org/",
+      "sourceUrl": "https://www.jtgr.org/season",
+      "evidence": "canonical: https://www.jtgr.org/season",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Dog Story Theater",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "festival"
+      ],
+      "sourceUrl": "https://www.jtgr.org/season",
+      "evidence": "2026-27 Season | Jewish Theatre Grand Rapids Season | Jewish Theatre Grand Skip to content Menu Tickets About » History Past Productions Photo Gallery…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "The Comedy Project",
+      "field": "website",
+      "current": null,
+      "proposed": "https://thecomedyproject.com/",
+      "sourceUrl": "https://thecomedyproject.com/shows/",
+      "evidence": "canonical: https://thecomedyproject.com/shows/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "The Comedy Project",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "comedy"
+      ],
+      "sourceUrl": "https://thecomedyproject.com/shows/",
+      "evidence": "…TRAINING CENTER Overview Improvisation Sketch Comedy Writing Stand Up Comedy Financial Assistance (Scholarships) Policies &#038; Procedures Standards of Conduct Kids Comedy…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Grand Rapids Civic Theatre",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.grct.org/",
+      "sourceUrl": "https://www.grct.org/",
+      "evidence": "canonical: https://www.grct.org/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Grand Rapids Civic Theatre",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater"
+      ],
+      "sourceUrl": "https://www.grct.org/",
+      "evidence": "Grand Rapids Civic Theatre & School of Theatre Arts Home About History &#038; People Contact On Stage COME FROM AWAY DRAGONS LOVE TACOS ANNIE A CH…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Acrisure Amphitheater",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.acrisureamphitheater.com/",
+      "sourceUrl": "https://www.acrisureamphitheater.com/",
+      "evidence": "canonical: https://www.acrisureamphitheater.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Acrisure Amphitheater",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "amphitheater",
+        "arena",
+        "market"
+      ],
+      "sourceUrl": "https://www.acrisureamphitheater.com/",
+      "evidence": "…Search Events & Tickets Event Calendar Concerts & Shows Entrances Ticket Information Seating Charts Private Events Premium Experiences Acrisure Amphitheater Venue Info…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Park Theatre (Holland)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://parktheatreholland.org/",
+      "sourceUrl": "https://parktheatreholland.org/",
+      "evidence": "canonical: https://parktheatreholland.org/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Park Theatre (Holland)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater"
+      ],
+      "sourceUrl": "https://parktheatreholland.org/",
+      "evidence": "Park Theatre | Holland, Michigan Skip to content Park Theatre Home About FAQs Get Involved Become A Member Become A Sponsor Rent The…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Knickerbocker Theatre (Hope College)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://hope.edu/",
+      "sourceUrl": "https://hope.edu/arts/great-performance-series/",
+      "evidence": "og:url: https://hope.edu/arts/great-performance-series/index.html",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Knickerbocker Theatre (Hope College)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "museum"
+      ],
+      "sourceUrl": "https://hope.edu/arts/great-performance-series/",
+      "evidence": "…Great Performance Series Hope Repertory Theatre Jack Ridl Visiting Writing Series Knickerbocker Film Series Study Arts at Hope Campus Life The Hope College campus is a…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Dimnent Memorial Chapel (Hope College)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://hope.edu/",
+      "sourceUrl": "https://hope.edu/",
+      "evidence": "og:url: https://hope.edu/index.html",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Dimnent Memorial Chapel (Hope College)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "college",
+        "museum"
+      ],
+      "sourceUrl": "https://hope.edu/",
+      "evidence": "…Great Performance Series Hope Repertory Theatre Jack Ridl Visiting Writing Series Knickerbocker Film Series Study Arts at Hope Campus Life The Hope College campus is a…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Holland Civic Center Place",
+      "field": "website",
+      "current": null,
+      "proposed": "https://hollandciviccenter.com/",
+      "sourceUrl": "https://hollandciviccenter.com/events/",
+      "evidence": "canonical: https://hollandciviccenter.com/events/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Holland Civic Center Place",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "church",
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://hollandciviccenter.com/events/",
+      "evidence": "…nect, and create lasting memories. From concerts and sporting events to weddings, expos, and public programs, we are committed to delivering exceptional experiences thr…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Saugatuck Center for the Arts",
+      "field": "website",
+      "current": null,
+      "proposed": "https://sc4a.org/",
+      "sourceUrl": "https://sc4a.org/upcoming-events/",
+      "evidence": "canonical: https://sc4a.org/upcoming-events/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Saugatuck Center for the Arts",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://sc4a.org/upcoming-events/",
+      "evidence": "…tegory Adult Programming Cabaret Comedy Concert Education Entertainment Exhibitions Film Holiday Market Kid & Family Programming Markets Mountainfilm Special Event Spe…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Saugatuck Woman's Club",
+      "field": "website",
+      "current": null,
+      "proposed": "https://lakeshorejazzconnection.org/",
+      "sourceUrl": "https://lakeshorejazzconnection.org/concerts-events",
+      "evidence": "canonical: https://lakeshorejazzconnection.org/concerts-events",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Saugatuck Woman's Club",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "jazz"
+      ],
+      "sourceUrl": "https://lakeshorejazzconnection.org/concerts-events",
+      "evidence": "Concerts/Events | Lakeshore Jazz Connection Home About Us News Concerts/Events Tickets Volunteer Donate Education Photos Contact…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Crane Orchards, 6080 124th Ave, Fennville",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.craneorchards.com/",
+      "sourceUrl": "https://www.craneorchards.com/",
+      "evidence": "canonical: https://www.craneorchards.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Coral Gables (Saugatuck)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://coralgablessaugatuck.com/",
+      "sourceUrl": "https://coralgablessaugatuck.com/entertainment/",
+      "evidence": "canonical: https://coralgablessaugatuck.com/entertainment/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Coral Gables (Saugatuck)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "bar"
+      ],
+      "sourceUrl": "https://coralgablessaugatuck.com/entertainment/",
+      "evidence": "…happening at Coral Gables. Live comedy, live music, karaoke, line dancing, and more — all on the waterfront in downtown Saugatuck. Live Comedy Professional stand-up comed…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Coral Gables, 220 Water St, Saugatuck",
+      "field": "website",
+      "current": null,
+      "proposed": "https://saugatuck.com/",
+      "sourceUrl": "https://saugatuck.com/",
+      "evidence": "canonical: https://saugatuck.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Coral Gables, 220 Water St, Saugatuck",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "theater",
+        "bar"
+      ],
+      "sourceUrl": "https://saugatuck.com/",
+      "evidence": "…n us as we explore a dynamic visual and performing arts scene brought to life through exceptional talent, passion, and boundless imagination. Eat & Drink Savor the flavors of…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Gun Lake Casino Resort",
+      "field": "website",
+      "current": null,
+      "proposed": "https://gunlakecasino.com/",
+      "sourceUrl": "https://gunlakecasino.com/entertainment/",
+      "evidence": "canonical: https://gunlakecasino.com/entertainment/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Gun Lake Casino Resort",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "casino",
+        "arena",
+        "bar"
+      ],
+      "sourceUrl": "https://gunlakecasino.com/entertainment/",
+      "evidence": "…form the resort into a state-of-the-art concert venue. The tropical scenery takes on new life as the performers take the stage, inviting you to move to the music and e…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "FireKeepers Casino Event Center",
+      "field": "website",
+      "current": null,
+      "proposed": "https://firekeeperscasino.com/",
+      "sourceUrl": "https://firekeeperscasino.com/shows/",
+      "evidence": "canonical: https://firekeeperscasino.com/shows/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "FireKeepers Casino Event Center",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "theater",
+        "casino",
+        "bar"
+      ],
+      "sourceUrl": "https://firekeeperscasino.com/shows/",
+      "evidence": "…nce. This is Creedence DNA, live and in concert. Revisiting Creedence delivers hit after hit after hit, including “Proud Mary,” “Bad Moon Rising,” “Fortunate Son,” “Gr…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Soaring Eagle Casino & Resort",
+      "field": "website",
+      "current": null,
+      "proposed": "https://soaringeaglecasino.com/",
+      "sourceUrl": "https://soaringeaglecasino.com/shows-events/",
+      "evidence": "canonical: https://soaringeaglecasino.com/shows-events/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Soaring Eagle Casino & Resort",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "theater",
+        "casino",
+        "bar"
+      ],
+      "sourceUrl": "https://soaringeaglecasino.com/shows-events/",
+      "evidence": "Concerts & Events - Soaring Eagle Skip to content Online Casino About FAQ Gift Cards Careers Request Activity Report Access Club…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Four Winds Silver Creek Event Center",
+      "field": "website",
+      "current": null,
+      "proposed": "https://fourwindscasino.com/",
+      "sourceUrl": "https://fourwindscasino.com/newbuffalo/entertainment/event-center/",
+      "evidence": "canonical: https://fourwindscasino.com/",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Four Winds Silver Creek Event Center",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "theater",
+        "casino",
+        "arena",
+        "market",
+        "bar"
+      ],
+      "sourceUrl": "https://fourwindscasino.com/newbuffalo/entertainment/event-center/",
+      "evidence": "--> Silver Creek Event Center | | Live Concerts | Michigan Events Skip to content Four Winds Casinos Four Winds Casinos | New Buffalo Hotel | Michigan Casinos Skip Nav…",
+      "officialSource": "EDITING.md",
+      "status": "pending"
+    },
+    {
+      "venue": "Studio Park Piazza, downtown",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.studioparkgr.com/",
+      "sourceUrl": "https://studioparkgr.com/",
+      "evidence": "canonical: https://www.studioparkgr.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Studio Park Piazza, downtown",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "comedy",
+        "market"
+      ],
+      "sourceUrl": "https://studioparkgr.com/",
+      "evidence": "…t's happenin' at Studio Park River City Improv Sat. December 05, 2026 | Midtown Love Under The Mistletoe Sat. December 12, 2026 | Midtown Jamie Dionne & Guests: Arts…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Lowell (S Broadway St to Main St)",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.discoverlowell.org/",
+      "sourceUrl": "https://www.discoverlowell.org/",
+      "evidence": "canonical: https://www.discoverlowell.org/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Lowell (S Broadway St to Main St)",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "museum",
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://www.discoverlowell.org/",
+      "evidence": "…Responsive Text Example Sizzlin’ Summer Concerts Responsive Text Example Farmers’ Market Responsive Text Example Lowell Area Job Fair Responsive Text Example Christmas…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "High Tea GR, 1522 Wealthy St SE",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.highteagr.com/",
+      "sourceUrl": "https://www.highteagr.com/",
+      "evidence": "canonical: https://www.highteagr.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "High Tea GR, 1522 Wealthy St SE",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "brewery"
+      ],
+      "sourceUrl": "https://www.highteagr.com/",
+      "evidence": "…ht first, along with guidance on proper brewing and how to dress your cup. The tea service offerings will follow, with instructions on the best way to enjoy each. All…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "8th Street Marketplace, 150 W 8th St, Holland",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.holland.org/",
+      "sourceUrl": "https://www.holland.org/",
+      "evidence": "canonical: https://www.holland.org/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "8th Street Marketplace, 150 W 8th St, Holland",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "festival"
+      ],
+      "sourceUrl": "https://www.holland.org/",
+      "evidence": "…\"> Attractions Area Beaches Tulip Time Festival Outdoor Adventure Dutch Experiences About Holland, Michigan &#xA0; Nestled into the wildly beautiful Lake Michigan shor…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Holland, 8th St from Columbia Ave to 150 W 8th St",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.holland.org/",
+      "sourceUrl": "https://www.holland.org/",
+      "evidence": "canonical: https://www.holland.org/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Holland, 8th St from Columbia Ave to 150 W 8th St",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "festival"
+      ],
+      "sourceUrl": "https://www.holland.org/",
+      "evidence": "…\"> Attractions Area Beaches Tulip Time Festival Outdoor Adventure Dutch Experiences About Holland, Michigan &#xA0; Nestled into the wildly beautiful Lake Michigan shor…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Holland & Tulip Time Office, 42 W 8th St, Holland",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.tuliptime.com/",
+      "sourceUrl": "https://tuliptime.com/",
+      "evidence": "og:url: https://www.tuliptime.com/__home__",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Holland & Tulip Time Office, 42 W 8th St, Holland",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://tuliptime.com/",
+      "evidence": "…! First Bloem Top 20 Tulip Time Mak­ers Market We invite you to apply for a spot at the 2027 Mak­ers Mar­ket, show­cas­ing over 200 tal­ent­ed vendors. This juried ma…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Windmill Island Gardens, 1 Lincoln Ave, Holland",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.windmillisland.com/",
+      "sourceUrl": "https://www.windmillisland.com/",
+      "evidence": "canonical: https://www.windmillisland.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Windmill Island Gardens, 1 Lincoln Ave, Holland",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "theater",
+        "museum",
+        "festival"
+      ],
+      "sourceUrl": "https://www.windmillisland.com/",
+      "evidence": "…rs. A video tour of the entire windmill plays on a loop in the Post House Visitor Center for those interested. When will there be tulips? Tulips only bloom for about…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Saugatuck, 102 Butler St, Saugatuck",
+      "field": "website",
+      "current": null,
+      "proposed": "https://saugatuck.com/",
+      "sourceUrl": "https://saugatuck.com/",
+      "evidence": "canonical: https://saugatuck.com/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Downtown Saugatuck, 102 Butler St, Saugatuck",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "comedy",
+        "theater",
+        "bar"
+      ],
+      "sourceUrl": "https://saugatuck.com/",
+      "evidence": "…n us as we explore a dynamic visual and performing arts scene brought to life through exceptional talent, passion, and boundless imagination. Eat & Drink Savor the flavors of…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Lowell Showboat, 110 Riverwalk Plaza, Lowell",
+      "field": "website",
+      "current": null,
+      "proposed": "https://www.discoverlowell.org/",
+      "sourceUrl": "https://www.discoverlowell.org/",
+      "evidence": "canonical: https://www.discoverlowell.org/",
+      "officialSource": "listing-link",
+      "status": "pending"
+    },
+    {
+      "venue": "Lowell Showboat, 110 Riverwalk Plaza, Lowell",
+      "field": "tags",
+      "current": null,
+      "proposed": [
+        "live-music",
+        "museum",
+        "market",
+        "festival"
+      ],
+      "sourceUrl": "https://www.discoverlowell.org/",
+      "evidence": "…Responsive Text Example Sizzlin’ Summer Concerts Responsive Text Example Farmers’ Market Responsive Text Example Lowell Area Job Fair Responsive Text Example Christmas…",
+      "officialSource": "listing-link",
+      "status": "pending"
+    }
+  ],
+  "skipped": [
+    {
+      "venue": "GLC Live at 20 Monroe",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Intersection",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Intersection (main room)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Stache (at The Intersection)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Elevation (at The Intersection)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Mint (at The Intersection)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Pyramid Scheme",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Big Room",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Frederik Meijer Gardens & Sculpture Park",
+      "reason": "official site not readable (HTTP 403) at https://www.meijergardens.org/"
+    },
+    {
+      "venue": "Covenant Fine Arts Center (Calvin University)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Mayflower Congregational Church",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Park Congregational Church",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Second Reformed Church (Zeeland)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Northview Performing Arts Center",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Fountain Street Church",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Wealthy Theatre",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Dr. Grins (at The B.O.B.)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "LMCU Ballpark",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Amway Stadium",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Holland Community Theatre",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Saugatuck Woman's Club, 303 Butler St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Lyon Square, 296 Lyon St NW",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "40 Monroe Center NW (outside Shinola)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Cannonsburg Ski Area, 6800 Cannonsburg Rd NE, Belmont",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "John Ball Zoo, 1300 W Fulton St, Grand Rapids",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "4516 24th St, Dorr",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Amway Grand Plaza, 187 Monroe Ave NW",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Lena Meijer Children's Garden, Frederik Meijer Gardens, 1000 E Beltline Ave NE",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "19 downtown bars, Grand Rapids",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Downtown Market, 435 Ionia Ave SW",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Downtown Grand Rapids (tree lighting at Rosa Parks Circle)",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Frederik Meijer Gardens, 1000 E Beltline Ave NE",
+      "reason": "official site not readable (HTTP 403) at https://meijergardens.org/"
+    },
+    {
+      "venue": "LMCU Ballpark, 4500 W River Dr NE, Comstock Park",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Start at Van Andel Arena, 130 W Fulton St, Grand Rapids",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "DeVos Performance Hall, 303 Monroe Ave NW, Grand Rapids",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "DeVos Place, 303 Monroe Ave NW",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "The Pyramid Scheme, 68 Commerce Ave SW",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Harmony Brewing & Wealthy St SE, 1551 Lake Dr SE, Eastown",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Wicks Park & Corner of Butler & Mason St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Felt Estate, 6597 138th Ave, Holland",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Downtown Douglas, 130 W Center St, Douglas",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Wicks Park Gazebo, 449 Water St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Beery Field, 86 Center St, Downtown Douglas",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Downtown Fennville, E Main St, Fennville",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Saugatuck Center for the Arts, 400 Culver St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Wick's Park Bar & Grille, 449 Water St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Riverside Pavilion, 48 Water St, Saugatuck",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Downtown Fennville, 100 S Maple St, Fennville",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    },
+    {
+      "venue": "Eastown Community Association office, 415 Ethel Ave SE, Eastown",
+      "reason": "no official site in EDITING.md or first-party listing links"
+    }
+  ],
+  "ua": "Mozilla/5.0 (Linux; compatible; GRHappeningsVenueEnrich/1.0; +https://grhappenings.com) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "timeoutMs": 15000,
+  "gapMs": 1200
+}
