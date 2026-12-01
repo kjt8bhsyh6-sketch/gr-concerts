@@ -1,18 +1,17 @@
 name: After-merge live check
 
-# Staging: workflow_dispatch only. The push:main trigger is present but
-# commented out; it gets enabled at ship. A merge to main must not fire
-# this workflow until Bill says yes to the deploy.
+# Enabled at ship (Bill yes 2026-12-01 10:45 AM ET). Runs on every push to
+# main after a deploy lands (the script waits for the live ?v= stamp), and
+# can still be started by hand from the Actions tab.
 on:
   workflow_dispatch:
     inputs:
       open_issue:
-        description: Open a GitHub issue if the check fails (leave off for staging).
+        description: Open a GitHub issue if the check fails (leave off for a manual dry run).
         type: boolean
         default: false
-  # push:
-  #   branches: [main]
-  # Enable the push:main trigger at ship.
+  push:
+    branches: [main]
 
 permissions:
   issues: write
