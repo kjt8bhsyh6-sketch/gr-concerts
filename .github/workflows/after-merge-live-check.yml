@@ -1,0 +1,37 @@
+name: After-merge live check
+
+# Staging: workflow_dispatch only. The push:main trigger is present but
+# commented out; it gets enabled at ship. A merge to main must not fire
+# this workflow until Bill says yes to the deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      open_issue:
+        description: Open a GitHub issue if the check fails (leave off for staging).
+        type: boolean
+        default: false
+  # push:
+  #   branches: [main]
+  # Enable the push:main trigger at ship.
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: after-merge-live-check
+  cancel-in-progress: false
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run live check
+        env:
+          LIVE_CHECK_NOW: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          LIVE_CHECK_OPEN_ISSUE: ${{ github.event_name == 'push' && '1' || inputs.open_issue && '1' || '' }}
+        run: node scripts/live-check.mjs
