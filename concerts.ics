@@ -35,32 +35,6 @@ DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.grct.org/annie/ (
 URL:https://www.grct.org/annie/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-30-bassbin-mitten-kittens-fundraiser-andromed-hskgjp@gr-concer
- ts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261130T190000
-DTEND;TZID=America/Detroit:20261130T220000
-SUMMARY:BassBin: Mitten Kittens Fundraiser – Andromeda\, Soular Spice\, K-
- Lala
-LOCATION:Billy's Lounge\, Grand Rapids\, MI
-DESCRIPTION:Electronic\, Time on venue site. Tickets/info: https://billysl
- ounge.com/ (confirm details with the venue)
-URL:https://billyslounge.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-30-comedy-outlet-mondays-open-mic-variety-show@gr-concerts
-DTSTAMP:20261111T120000Z
-DTSTART;TZID=America/Detroit:20261130T190000
-DTEND;TZID=America/Detroit:20261130T220000
-SUMMARY:Comedy Outlet Mondays – Open-mic Variety Show!
-LOCATION:The Comedy Project\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/co
- medy-outlet-mondays-open-mic-variety-show (confirm details with the venue
- )
-URL:https://www.crowdwork.com/e/comedy-outlet-mondays-open-mic-variety-sho
- w
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-01-mannheim-steamroller-christmas@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261201T190000
@@ -253,17 +227,6 @@ LOCATION:Park Theatre (Holland)\, Grand Rapids\, MI
 DESCRIPTION:Jam Band\, 6:00 PM. Tickets/info: https://parktheatreholland.o
  rg/ (confirm details with the venue)
 URL:https://parktheatreholland.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-paul-perry-live-music-ascend-lounge@gr-concerts
-DTSTAMP:20261126T120000Z
-DTSTART;TZID=America/Detroit:20261203T170000
-DTEND;TZID=America/Detroit:20261203T200000
-SUMMARY:Paul Perry (live music\, Ascend Lounge)
-LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
- .com/events/paul-perry-2/2026-12-03/ (confirm details with the venue)
-URL:https://soaringeaglecasino.com/events/paul-perry-2/2026-12-03/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-04-bassbin-piggy-mctiggers-lives@gr-concerts
@@ -789,6 +752,19 @@ DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://www.horrocksmarket
 URL:https://www.horrocksmarket.com/events
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-05-gvsu-dance-company-fall-dance-concert@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261205T190000
+DTEND;TZID=America/Detroit:20261205T220000
+SUMMARY:GVSU Dance Company: Fall Dance Concert
+LOCATION:GVSU Haas Center for Performing Arts\, Grand Rapids\, MI
+DESCRIPTION:Dance\, 7:00 PM. Tickets/info: https://www.gvsu.edu/mtd/module
+ /79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/0b1337bd-855d-45b4-96de-dbc47
+ 4a73bf9 (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/0b1337bd-855d-45b4-96de-dbc474a73bf9
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-06-gr-symphony-holiday-pops@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261206T140000
@@ -876,9 +852,9 @@ DTSTART;TZID=America/Detroit:20261206T153000
 DTEND;TZID=America/Detroit:20261206T183000
 SUMMARY:Grand Rapids Women's Chorus Winter Concert
 LOCATION:Fountain Street Church\, Grand Rapids\, MI
-DESCRIPTION:Choral\, 3:30 PM. Tickets/info: https://fountainstreet.churchc
- enter.com/calendar/event/210474709 (confirm details with the venue)
-URL:https://fountainstreet.churchcenter.com/calendar/event/210474709
+DESCRIPTION:Choral\, 3:30 PM. Tickets/info: https://grwc.org/events/ (conf
+ irm details with the venue)
+URL:https://grwc.org/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-06-story-spark-gifts-a-moth-inspired-storytel-14gj18@gr-concer
@@ -925,6 +901,19 @@ LOCATION:St. Cecilia Music Center\, Grand Rapids\, MI
 DESCRIPTION:Classical\, 4:00 PM. Tickets/info: https://www.scmcgr.org/conc
  erts/winter-concert-grand-strings-2026 (confirm details with the venue)
 URL:https://www.scmcgr.org/concerts/winter-concert-grand-strings-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-gvsu-dance-company-fall-dance-concert@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261206T140000
+DTEND;TZID=America/Detroit:20261206T170000
+SUMMARY:GVSU Dance Company: Fall Dance Concert
+LOCATION:GVSU Haas Center for Performing Arts\, Grand Rapids\, MI
+DESCRIPTION:Dance\, 2:00 PM. Tickets/info: https://www.gvsu.edu/mtd/module
+ /79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/3ab2ca65-6505-4685-b746-5a27f
+ 25f0a49 (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/3ab2ca65-6505-4685-b746-5a27f25f0a49
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-07-celtic-angels-christmas@gr-concerts
@@ -1106,6 +1095,17 @@ DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/li
 URL:https://www.crowdwork.com/e/live-tcp-tiny-breakfast-improv-comedy-show
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-10-paul-perry-live-music-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261210T170000
+DTEND;TZID=America/Detroit:20261210T200000
+SUMMARY:Paul Perry (live music\, Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
+ .com/events/paul-perry-2-2/2026-12-10/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-10/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-11-aoife-o-donovan-chris-thile@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261211T193000
@@ -1250,6 +1250,17 @@ LOCATION:Speciation Artisan Ales\, Grand Rapids\, MI
 DESCRIPTION:Folk\, 9:00 PM. Tickets/info: https://speciationartisanales.co
  m/events/erinmonroe-civilwars (confirm details with the venue)
 URL:https://speciationartisanales.com/events/erinmonroe-civilwars
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-project-90-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261211T220000
+DTEND;TZID=America/Detroit:20261212T010000
+SUMMARY:Project 90 (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/project-90/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/project-90/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-12-heyz-something-different-tour@gr-concerts
@@ -1464,6 +1475,17 @@ DESCRIPTION:Live Show\, 6:00 PM. Tickets/info: https://parktheatreholland.
  ith the venue)
 URL:https://parktheatreholland.org/event/park-theatre-foundations-25th-bir
  thday-bash/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-kevin-chamberlain-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261212T220000
+DTEND;TZID=America/Detroit:20261213T010000
+SUMMARY:Kevin Chamberlain (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/kevin-chamberlain/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/kevin-chamberlain/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-13-for-king-country-a-drummer-boy-christmas@gr-concerts
@@ -1743,6 +1765,17 @@ URL:https://www.etix.com/ticket/p/98729191/the-accidentals-and-kaboom-stud
  io-orchestra-sonus-borealis-grand-rapids-the-big-room
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-17-paul-perry-live-music-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261217T170000
+DTEND;TZID=America/Detroit:20261217T200000
+SUMMARY:Paul Perry (live music\, Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
+ .com/events/paul-perry-2-2/2026-12-17/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-17/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-18-river-city-improv-dec-18@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261218T190300
@@ -1845,6 +1878,30 @@ DESCRIPTION:Film\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p/52
  s with the venue)
 URL:https://www.etix.com/ticket/p/52686195/die-hard-wayland-gun-lake-casin
  o-resortwawye-oasis
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-free-show-friday-the-mannequins-the-bloody-1i5la9@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261218T200000
+DTEND;TZID=America/Detroit:20261218T230000
+SUMMARY:Free Show Friday: The Mannequins + The Bloody Pickups + Secret Sat
+ an (ROCK!)
+LOCATION:Speciation Artisan Ales\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 8:00 PM. Tickets/info: https://speciationartisanales.co
+ m/events/rawk-2026 (confirm details with the venue)
+URL:https://speciationartisanales.com/events/rawk-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-rachelle-rae-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261218T220000
+DTEND;TZID=America/Detroit:20261219T010000
+SUMMARY:Rachelle Rae (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/rachelle-rae/2026-12-18/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/rachelle-rae/2026-12-18/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-19-jeff-daniels@gr-concerts
@@ -2022,6 +2079,17 @@ DESCRIPTION:Tribute\, 7:00 PM. Tickets/info: https://parktheatreholland.or
 URL:https://parktheatreholland.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-19-brother-hyde-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261219T220000
+DTEND;TZID=America/Detroit:20261220T010000
+SUMMARY:Brother Hyde (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/brother-hyde/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/brother-hyde/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-20-possessed-by-paul-james-with-coleman-williams@gr-concerts
 DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20261220T190000
@@ -2068,6 +2136,17 @@ LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
 DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
  visit-connect/grand-rapids-taproom/ (confirm details with the venue)
 URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24-paul-perry-live-music-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261224T170000
+DTEND;TZID=America/Detroit:20261224T200000
+SUMMARY:Paul Perry (live music\, Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
+ .com/events/paul-perry-2-2/2026-12-24/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-24/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-26-mustard-plug-s-annual-ska-liday-show-with-g22z6v@gr-concert
@@ -2135,6 +2214,17 @@ DESCRIPTION:Film\, 7:00 PM. Tickets/info: https://www.etix.com/ticket/p/64
  (confirm details with the venue)
 URL:https://www.etix.com/ticket/p/64977373/pirate-of-the-caribbean-wayland
  -gun-lake-casino-resortwawye-oasis
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-risque-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261226T220000
+DTEND;TZID=America/Detroit:20261227T010000
+SUMMARY:Risque (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/risque/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/risque/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-pinball-disco-ft-the-dj-bob-marino-drop-ca-wr3ogo@gr-concer
@@ -2225,6 +2315,17 @@ URL:https://www.crowdwork.com/e/free-improv-jam-a-lama-ding-dong-stay-for-
  the-sing-song
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-29-hypakritz-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261229T220000
+DTEND;TZID=America/Detroit:20261230T010000
+SUMMARY:Hypakritz (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/hypakritz/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/hypakritz/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-30-spit-for-athena-man-at-arms-paucity-strang-1xddfp@gr-concer
  ts
 DTSTAMP:20261116T120000Z
@@ -2237,6 +2338,17 @@ DESCRIPTION:Live Music\, 7:00 PM. Tickets/info: https://www.ticketweb.com/
  tails with the venue)
 URL:https://www.ticketweb.com/event/spit-for-athena-man-the-pyramid-scheme
  -tickets/14434764
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-y-all-band-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261230T210000
+DTEND;TZID=America/Detroit:20261231T000000
+SUMMARY:Y'all Band (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 9:00 PM. Tickets/info: https://soaringeaglecasino
+ .com/events/yall-band/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/yall-band/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-31-new-year-s-eve-dj-pool-party-wawye-oasis@gr-concerts
@@ -2331,6 +2443,30 @@ DESCRIPTION:Dance Party\, 8:00 PM. Tickets/info: https://www.ticketweb.com
   (confirm details with the venue)
 URL:https://www.ticketweb.com/event/backwards-compatible-nye-ft-dj-the-pyr
  amid-scheme-tickets/14452114
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-holland-s-ultimate-new-year-s-eve-bash@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261231T193000
+DTEND;TZID=America/Detroit:20261231T223000
+SUMMARY:Holland's Ultimate New Year's Eve Bash
+LOCATION:Park Theatre (Holland)\, Grand Rapids\, MI
+DESCRIPTION:Holiday\, 7:30 PM. Tickets/info: https://parktheatreholland.or
+ g/event/hollands-ultimate-new-years-eve-bash/ (confirm details with the v
+ enue)
+URL:https://parktheatreholland.org/event/hollands-ultimate-new-years-eve-b
+ ash/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-rachelle-rae-ascend-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20261231T220000
+DTEND;TZID=America/Detroit:20270101T010000
+SUMMARY:Rachelle Rae (Ascend Lounge)
+LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 10:00 PM. Tickets/info: https://soaringeaglecasin
+ o.com/events/rachelle-rae/2026-12-31/ (confirm details with the venue)
+URL:https://soaringeaglecasino.com/events/rachelle-rae/2026-12-31/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-02-river-city-improv-jan-2@gr-concerts
@@ -2547,6 +2683,18 @@ LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
 DESCRIPTION:Rock\, 9:00 PM. Tickets/info: https://gunlakecasino.com/event/
  jedi-mind-trip-3/ (confirm details with the venue)
 URL:https://gunlakecasino.com/event/jedi-mind-trip-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-08-clueless-1995-dive-in-movie-131-sportsbar-lounge@gr-concert
+ s
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270108T200000
+DTEND;TZID=America/Detroit:20270108T230000
+SUMMARY:Clueless (1995) – Dive-In Movie (131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Film\, 8:00 PM. Tickets/info: https://gunlakecasino.com/event/
+ clueless-1995/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/clueless-1995/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-09-jordan-rock-with-ricarlo-williams-winston@gr-concerts
@@ -3317,6 +3465,17 @@ DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.crowdwork.com/e/ch
 URL:https://www.crowdwork.com/e/choose-your-own-improv-comedy-show
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-23-on-the-fly-party-hits-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270123T210000
+DTEND;TZID=America/Detroit:20270124T000000
+SUMMARY:On The Fly – Party Hits (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/on-the-fly-2/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/on-the-fly-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-24-alexandra-kay-the-one-woman-show@gr-concerts
 DTSTAMP:20261029T120000Z
 DTSTART;TZID=America/Detroit:20270124T200000
@@ -3486,6 +3645,17 @@ URL:https://www.ticketmaster.com/chase-matthew-lauren-alaina-all-my-grand-
  rapids-michigan-01-29-2027/event/0800656D9E1D49E3
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-29-twice-the-action-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270129T210000
+DTEND;TZID=America/Detroit:20270130T000000
+SUMMARY:Twice The Action (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 9:00 PM. Tickets/info: https://gunlakecasino.com/event/
+ twice-the-action-2/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/twice-the-action-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-30-kpop-night-k-winterland@gr-concerts
 DTSTAMP:20261021T120000Z
 DTSTART;TZID=America/Detroit:20270130T190000
@@ -3607,6 +3777,31 @@ LOCATION:The Comedy Project\, Grand Rapids\, MI
 DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.crowdwork.com/e/sq
  uawk-box-improv-comedy-show (confirm details with the venue)
 URL:https://www.crowdwork.com/e/squawk-box-improv-comedy-show
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-cyclops-the-eye-witness-tour-18@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270130T210000
+DTEND;TZID=America/Detroit:20270131T000000
+SUMMARY:Cyclops – The Eye Witness Tour (18+)
+LOCATION:Elevation (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 9:00 PM. Tickets/info: https://www.etix.com/ticke
+ t/p/33925809/cyclops-presentsthe-eye-witnesstour-grand-rapids-the-interse
+ ction-elevation (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/33925809/cyclops-presentsthe-eye-witness
+ tour-grand-rapids-the-intersection-elevation
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-30-nightsnake-whitesnake-tribute-free-131-spo-1tthbj@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270130T210000
+DTEND;TZID=America/Detroit:20270131T000000
+SUMMARY:Nightsnake – Whitesnake Tribute (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, 9:00 PM. Tickets/info: https://gunlakecasino.com/eve
+ nt/nightsnake/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/nightsnake/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-31-josh-rose-drew-nelson-acoustic-stew-music-guild@gr-concerts
@@ -4383,6 +4578,17 @@ URL:https://www.etix.com/ticket/p/45601740/barely-alive-presents-reconnect
  -tour-grand-rapids-the-intersection-elevation
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-20-latin-night-wawye-oasis@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270220T190000
+DTEND;TZID=America/Detroit:20270220T220000
+SUMMARY:Latin Night (Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Latin\, 7:00 PM. Tickets/info: https://gunlakecasino.com/event
+ /latin-night-2/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/latin-night-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-21-shovels-rope@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270221T193000
@@ -4442,6 +4648,20 @@ LOCATION:GRCC Albert P. Smith Music Center\, Grand Rapids\, MI
 DESCRIPTION:Orchestral\, 7:30 PM. Tickets/info: https://www.grcc.edu/schoo
  ls-departments/music/ensembles (confirm details with the venue)
 URL:https://www.grcc.edu/schools-departments/music/ensembles
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-25-gabriel-iglesias-the-1976-tour-rescheduled-1q44sj@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270225T200000
+DTEND;TZID=America/Detroit:20270225T230000
+SUMMARY:Gabriel Iglesias – The 1976 Tour (rescheduled from Nov 13\, 2026)
+LOCATION:Van Andel Arena\, Grand Rapids\, MI
+DESCRIPTION:Comedy\, 8:00 PM. Tickets/info: https://www.vanandelarena.com/
+ events/2027/gabriel-iglesias-rescheduled-date (confirm details with the v
+ enue)
+URL:https://www.vanandelarena.com/events/2027/gabriel-iglesias-rescheduled
+ -date
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-26-gr-symphony-celebrating-beethoven@gr-concerts
@@ -4531,6 +4751,19 @@ DESCRIPTION:Rock\, Doors 7:00 PM\, show 8:00 PM. Tickets/info: https://fir
  ekeeperscasino.com/shows/sebastian-bach-warrant/ (confirm details with th
  e venue)
 URL:https://firekeeperscasino.com/shows/sebastian-bach-warrant/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-26-josh-ross-big-bad-mood-tour@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270226T193000
+DTEND;TZID=America/Detroit:20270226T223000
+SUMMARY:Josh Ross – Big Bad Mood Tour
+LOCATION:Elevation (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Country\, 7:30 PM. Tickets/info: https://www.etix.com/ticket/p
+ /98032647/josh-ross-big-bad-mood-tour-grand-rapids-the-intersection-eleva
+ tion (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/98032647/josh-ross-big-bad-mood-tour-gra
+ nd-rapids-the-intersection-elevation
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-27-gr-symphony-celebrating-beethoven@gr-concerts
@@ -5022,6 +5255,19 @@ URL:https://www.etix.com/ticket/p/77368943/millington-plus-potionseller-gr
  and-rapids-the-intersection-the-stache
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-13-millington-plus-potionseller@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270313T190000
+DTEND;TZID=America/Detroit:20270313T220000
+SUMMARY:MILLINGTON PLUS POTIONSELLER
+LOCATION:The Stache (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 7:00 PM. Tickets/info: https://www.etix.com/ticke
+ t/p/77368943/millington-plus-potionseller-grand-rapids-the-intersection-t
+ he-stache (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/77368943/millington-plus-potionseller-gr
+ and-rapids-the-intersection-the-stache
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-14-denny-love-show-love-tour@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270314T190000
@@ -5277,6 +5523,17 @@ URL:https://www.ticketweb.com/event/the-toasters-46-the-pyramid-scheme-tic
  kets/14445884
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-24-bryce-crawford-not-your-average-jesus-tour@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270324T190000
+DTEND;TZID=America/Detroit:20270324T220000
+SUMMARY:Bryce Crawford – Not Your Average Jesus Tour
+LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
+DESCRIPTION:Live Show\, 7:00 PM. Tickets/info: https://www.devosperformanc
+ ehall.com/events/2027/bryce-crawford2 (confirm details with the venue)
+URL:https://www.devosperformancehall.com/events/2027/bryce-crawford2
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-25-finding-nemo-jr-civic-theatre-production-m-qzsbb5@gr-concer
  ts
 DTSTAMP:20261019T120000Z
@@ -5372,6 +5629,21 @@ DESCRIPTION:Classic Rock\, 8:00 PM. Tickets/info: https://www.ticketmaster
  ent/04006530987EEE65 (confirm details with the venue)
 URL:https://www.ticketmaster.com/jefferson-starship-and-john-waite-new-buf
  falo-michigan-03-27-2027/event/04006530987EEE65
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-27-wubz-shop-presents-knight-club-a-renaissan-ogyr5c@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270327T200000
+DTEND;TZID=America/Detroit:20270327T230000
+SUMMARY:Wubz Shop presents Knight Club – A Renaissance Faire Night Club Ex
+ perience ft. Gossamer + Bluejay b2b S'Moores + Jibsdubz + *DK
+LOCATION:The Pyramid Scheme\, Grand Rapids\, MI
+DESCRIPTION:Dance Party\, 8:00 PM. Tickets/info: https://www.ticketweb.com
+ /event/wubz-shop-presents-knight-club-the-pyramid-scheme-tickets/15071243
+  (confirm details with the venue)
+URL:https://www.ticketweb.com/event/wubz-shop-presents-knight-club-the-pyr
+ amid-scheme-tickets/15071243
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-01-grcc-student-honor-recital-free@gr-concerts
@@ -6233,6 +6505,19 @@ DESCRIPTION:Rock\, 7:30 PM. Tickets/info: https://www.etix.com/ticket/p/71
  ation (confirm details with the venue)
 URL:https://www.etix.com/ticket/p/71473899/sim-hooman-after-all-world-tour
  -grand-rapids-the-intersection-elevation
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-02-revival-the-creedence-clearwater-story@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270502T190000
+DTEND;TZID=America/Detroit:20270502T220000
+SUMMARY:Revival: The Creedence Clearwater Story
+LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, Showtimes on venue site. Tickets/info: https://www.d
+ evosperformancehall.com/events/2027/revival-the-creedence-clearwater-stor
+ y (confirm details with the venue)
+URL:https://www.devosperformancehall.com/events/2027/revival-the-creedence
+ -clearwater-story
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-05-world-famous-popovich-comedy-pet-theater@gr-concerts

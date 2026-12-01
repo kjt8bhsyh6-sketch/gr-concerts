@@ -823,4 +823,646 @@ DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
  the venue)
 URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
 END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-01-west-michigan-whitecaps-vs-lake-county-captains@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270501T160000
+DTEND;TZID=America/Detroit:20270501T190000
+SUMMARY:West Michigan Whitecaps vs. Lake County Captains
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 4:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-02-west-michigan-whitecaps-vs-lake-county-captains@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270502T140000
+DTEND;TZID=America/Detroit:20270502T170000
+SUMMARY:West Michigan Whitecaps vs. Lake County Captains
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270504T183500
+DTEND;TZID=America/Detroit:20270504T213500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-05-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270505T183500
+DTEND;TZID=America/Detroit:20270505T213500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-06-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270506T110000
+DTEND;TZID=America/Detroit:20270506T140000
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 11:00 AM. Tickets/info: https://www
+ .milb.com/west-michigan/tickets/single-game-tickets (confirm details with
+  the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-07-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270507T183500
+DTEND;TZID=America/Detroit:20270507T213500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-08-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270508T190500
+DTEND;TZID=America/Detroit:20270508T220500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-09-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270509T140000
+DTEND;TZID=America/Detroit:20270509T170000
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-25-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270525T180500
+DTEND;TZID=America/Detroit:20270525T210500
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-26-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270526T110000
+DTEND;TZID=America/Detroit:20270526T140000
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 11:00 AM. Tickets/info: https://www
+ .milb.com/west-michigan/tickets/single-game-tickets (confirm details with
+  the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-27-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270527T183500
+DTEND;TZID=America/Detroit:20270527T213500
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-28-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270528T183500
+DTEND;TZID=America/Detroit:20270528T213500
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-29-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270529T190500
+DTEND;TZID=America/Detroit:20270529T220500
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-30-west-michigan-whitecaps-vs-dayton-dragons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270530T180500
+DTEND;TZID=America/Detroit:20270530T210500
+SUMMARY:West Michigan Whitecaps vs. Dayton Dragons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-08-west-michigan-whitecaps-vs-wisconsin-timbe-f5h60n@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270608T183500
+DTEND;TZID=America/Detroit:20270608T213500
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-09-west-michigan-whitecaps-vs-wisconsin-timbe-1whbsp@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270609T183500
+DTEND;TZID=America/Detroit:20270609T213500
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-10-west-michigan-whitecaps-vs-wisconsin-timbe-1asqba@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270610T183500
+DTEND;TZID=America/Detroit:20270610T213500
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-11-west-michigan-whitecaps-vs-wisconsin-timbe-1349hw@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270611T183500
+DTEND;TZID=America/Detroit:20270611T213500
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-12-west-michigan-whitecaps-vs-wisconsin-timbe-1fut3z@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270612T190500
+DTEND;TZID=America/Detroit:20270612T220500
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-13-west-michigan-whitecaps-vs-wisconsin-timbe-330q47@gr-concer
+ ts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270613T140000
+DTEND;TZID=America/Detroit:20270613T170000
+SUMMARY:West Michigan Whitecaps vs. Wisconsin Timber Rattlers
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-22-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270622T183500
+DTEND;TZID=America/Detroit:20270622T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-23-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270623T183500
+DTEND;TZID=America/Detroit:20270623T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-24-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270624T183500
+DTEND;TZID=America/Detroit:20270624T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-25-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270625T183500
+DTEND;TZID=America/Detroit:20270625T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-26-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270626T190500
+DTEND;TZID=America/Detroit:20270626T220500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-27-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270627T140000
+DTEND;TZID=America/Detroit:20270627T170000
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-16-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270716T190500
+DTEND;TZID=America/Detroit:20270716T220500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-17-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270717T190500
+DTEND;TZID=America/Detroit:20270717T220500
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-18-west-michigan-whitecaps-vs-lansing-lugnuts@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270718T140000
+DTEND;TZID=America/Detroit:20270718T170000
+SUMMARY:West Michigan Whitecaps vs. Lansing Lugnuts
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-20-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270720T183500
+DTEND;TZID=America/Detroit:20270720T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-21-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270721T120500
+DTEND;TZID=America/Detroit:20270721T150500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 12:05 PM. Tickets/info: https://www
+ .milb.com/west-michigan/tickets/single-game-tickets (confirm details with
+  the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-22-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270722T183500
+DTEND;TZID=America/Detroit:20270722T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-23-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270723T190500
+DTEND;TZID=America/Detroit:20270723T220500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-24-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270724T190500
+DTEND;TZID=America/Detroit:20270724T220500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-25-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270725T140000
+DTEND;TZID=America/Detroit:20270725T170000
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-03-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270803T183500
+DTEND;TZID=America/Detroit:20270803T213500
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-04-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270804T183500
+DTEND;TZID=America/Detroit:20270804T213500
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-05-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270805T183500
+DTEND;TZID=America/Detroit:20270805T213500
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-06-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270806T183500
+DTEND;TZID=America/Detroit:20270806T213500
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-07-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270807T190500
+DTEND;TZID=America/Detroit:20270807T220500
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-08-west-michigan-whitecaps-vs-cedar-rapids-kernels@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270808T140000
+DTEND;TZID=America/Detroit:20270808T170000
+SUMMARY:West Michigan Whitecaps vs. Cedar Rapids Kernels
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-17-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270817T183500
+DTEND;TZID=America/Detroit:20270817T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-18-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270818T183500
+DTEND;TZID=America/Detroit:20270818T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-19-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270819T183500
+DTEND;TZID=America/Detroit:20270819T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-20-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270820T183500
+DTEND;TZID=America/Detroit:20270820T213500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-21-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270821T190500
+DTEND;TZID=America/Detroit:20270821T220500
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-22-west-michigan-whitecaps-vs-great-lakes-loons@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270822T140000
+DTEND;TZID=America/Detroit:20270822T170000
+SUMMARY:West Michigan Whitecaps vs. Great Lakes Loons
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-31-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270831T183500
+DTEND;TZID=America/Detroit:20270831T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-01-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270901T183500
+DTEND;TZID=America/Detroit:20270901T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-02-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270902T183500
+DTEND;TZID=America/Detroit:20270902T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-03-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270903T183500
+DTEND;TZID=America/Detroit:20270903T213500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 6:35 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-04-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270904T190500
+DTEND;TZID=America/Detroit:20270904T220500
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 7:05 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-05-west-michigan-whitecaps-vs-fort-wayne-tincaps@gr-concerts
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/Detroit:20270905T140000
+DTEND;TZID=America/Detroit:20270905T170000
+SUMMARY:West Michigan Whitecaps vs. Fort Wayne TinCaps
+LOCATION:LMCU Ballpark\, Grand Rapids\, MI
+DESCRIPTION:Baseball (MiLB\, High-A)\, 2:00 PM. Tickets/info: https://www.
+ milb.com/west-michigan/tickets/single-game-tickets (confirm details with 
+ the venue)
+URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
+END:VEVENT
 END:VCALENDAR
