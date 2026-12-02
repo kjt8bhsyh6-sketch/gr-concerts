@@ -35,41 +35,6 @@ DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.grct.org/annie/ (
 URL:https://www.grct.org/annie/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01-mannheim-steamroller-christmas@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261201T190000
-DTEND;TZID=America/Detroit:20261201T220000
-SUMMARY:Mannheim Steamroller Christmas
-LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 7:00 PM. Tickets/info: https://www.ticketmaster.com/
- mannheim-steamroller-christmas-grand-rapids-michigan-12-01-2026/event/080
- 064E984E02F83 (confirm details with the venue)
-URL:https://www.ticketmaster.com/mannheim-steamroller-christmas-grand-rapi
- ds-michigan-12-01-2026/event/080064E984E02F83
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-01-founders-open-mic-hosted-by-big-jake-bootstrap@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261201T183000
-DTEND;TZID=America/Detroit:20261201T213000
-SUMMARY:Founders Open Mic – hosted by Big Jake Bootstrap
-LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
- visit-connect/grand-rapids-taproom/ (confirm details with the venue)
-URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-01-grcc-jazz-night@gr-concerts
-DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20261201T193000
-DTEND;TZID=America/Detroit:20261201T223000
-SUMMARY:GRCC Jazz Night
-LOCATION:GRCC Albert P. Smith Music Center\, Grand Rapids\, MI
-DESCRIPTION:Jazz\, 7:30 PM. Tickets/info: https://www.grcc.edu/events/grcc
- -music-presents-jazz-night-1 (confirm details with the venue)
-URL:https://www.grcc.edu/events/grcc-music-presents-jazz-night-1
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-02-tom-arnold-live-stand-up-comedy@gr-concerts
 DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20261202T190000
@@ -914,6 +879,21 @@ DESCRIPTION:Dance\, 2:00 PM. Tickets/info: https://www.gvsu.edu/mtd/module
  25f0a49 (confirm details with the venue)
 URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
  vent/3ab2ca65-6505-4685-b746-5a27f25f0a49
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-06-gvsu-early-music-ensemble-concert-sherman-16ncwj@gr-concert
+ s
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20261206T150000
+DTEND;TZID=America/Detroit:20261206T180000
+SUMMARY:GVSU Early Music Ensemble Concert (Sherman Van Solkema Recital Hal
+ l)
+LOCATION:GVSU Haas Center for Performing Arts\, Grand Rapids\, MI
+DESCRIPTION:Classical\, 3:00 PM. Tickets/info: https://www.gvsu.edu/mtd/mo
+ dule/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/477d484f-47ae-4b16-bce4-8
+ 9a763aa4841 (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/477d484f-47ae-4b16-bce4-89a763aa4841
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-07-celtic-angels-christmas@gr-concerts
@@ -3489,6 +3469,17 @@ URL:https://www.etix.com/ticket/p/92374492/alexandra-kay-the-one-woman-sho
  w-grand-rapids-the-intersection
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-26-founders-open-mic-hosted-by-big-jake-bootstrap@gr-concerts
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270126T183000
+DTEND;TZID=America/Detroit:20270126T213000
+SUMMARY:Founders Open Mic – hosted by Big Jake Bootstrap
+LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
+DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
+ visit-connect/grand-rapids-taproom/ (confirm details with the venue)
+URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-26-free-improv-jam-a-lama-ding-dong-stay-for-1xyy4h@gr-concert
  s
 DTSTAMP:20261120T120000Z
@@ -5191,6 +5182,20 @@ URL:https://www.ticketweb.com/event/grace-and-mamrie-present-this-the-weal
  thy-theatre-tickets/14356164
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-12-electric-feels-indie-rock-electronic-dance-party@gr-concert
+ s
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270312T213000
+DTEND;TZID=America/Detroit:20270313T003000
+SUMMARY:Electric Feels: Indie Rock + Electronic Dance Party
+LOCATION:The Intersection\, Grand Rapids\, MI
+DESCRIPTION:Dance Party\, 9:30 PM. Tickets/info: https://www.etix.com/tick
+ et/p/67615427/electric-feelsindie-rock-electronic-dance-party-grand-rapid
+ s-the-intersection (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/67615427/electric-feelsindie-rock-electr
+ onic-dance-party-grand-rapids-the-intersection
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-12-pecos-the-rooftops-support-tba@gr-concerts
 DTSTAMP:20261116T120000Z
 DTSTART;TZID=America/Detroit:20270312T193000
@@ -6479,6 +6484,21 @@ DESCRIPTION:Classical\, 7:00 PM. Tickets/info: https://calvin.edu/events/n
 URL:https://calvin.edu/events/new-music-calvin-1808953200
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-29-cavetown-running-with-scissors-north-ameri-1gugd1@gr-concer
+ ts
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270429T200000
+DTEND;TZID=America/Detroit:20270429T230000
+SUMMARY:Cavetown – Running With Scissors North America Tour Pt. 2 (with De
+ v Lemons)
+LOCATION:The Intersection\, Grand Rapids\, MI
+DESCRIPTION:Indie\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p/4
+ 2000626/cavetown-running-with-scissors-north-america-tour-pt2-grand-rapid
+ s-the-intersection (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/42000626/cavetown-running-with-scissors-
+ north-america-tour-pt2-grand-rapids-the-intersection
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-30-opera-grand-rapids-carmen-apr-30-may-1@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270430T190000
@@ -6518,6 +6538,21 @@ DESCRIPTION:Tribute\, Showtimes on venue site. Tickets/info: https://www.d
  y (confirm details with the venue)
 URL:https://www.devosperformancehall.com/events/2027/revival-the-creedence
  -clearwater-story
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-snot-nonpoint-breaking-balls-tour-2027-wit-5zcd8m@gr-concer
+ ts
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270504T190000
+DTEND;TZID=America/Detroit:20270504T220000
+SUMMARY:Snot + Nonpoint – Breaking Balls Tour 2027 (with Lions at The Gate
+  and Magdalene Rose)
+LOCATION:Elevation (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Metal\, 7:00 PM. Tickets/info: https://www.etix.com/ticket/p/7
+ 6292879/snot-nonpoint-breaking-balls-tour-2027-grand-rapids-the-intersect
+ ion-elevation (confirm details with the venue)
+URL:https://www.etix.com/ticket/p/76292879/snot-nonpoint-breaking-balls-to
+ ur-2027-grand-rapids-the-intersection-elevation
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-05-world-famous-popovich-comedy-pet-theater@gr-concerts
@@ -6609,6 +6644,17 @@ URL:https://www.ticketweb.com/event/clap-your-hands-say-yeah-the-pyramid-s
  cheme-tickets/14392794
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-13-watchhouse-duo@gr-concerts
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270513T193000
+DTEND;TZID=America/Detroit:20270513T223000
+SUMMARY:Watchhouse (Duo)
+LOCATION:St. Cecilia Music Center\, Grand Rapids\, MI
+DESCRIPTION:Americana\, 7:30 PM. Tickets/info: https://www.scmcgr.org/conc
+ erts/watchhouse-duo-2027 (confirm details with the venue)
+URL:https://www.scmcgr.org/concerts/watchhouse-duo-2027
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-14-gr-symphony-the-music-of-billy-joel-the-pi-t05fc4@gr-concer
  ts
 DTSTAMP:20261023T120000Z
@@ -6636,6 +6682,19 @@ LOCATION:St. Cecilia Music Center\, Grand Rapids\, MI
 DESCRIPTION:Choral\, 7:00 PM. Tickets/info: https://gryouthchorus.org/even
  t/all-chorus-spring-concert/ (confirm details with the venue)
 URL:https://gryouthchorus.org/event/all-chorus-spring-concert/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-14-kc-and-the-sunshine-band@gr-concerts
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=America/Detroit:20270514T210000
+DTEND;TZID=America/Detroit:20270515T000000
+SUMMARY:KC and the Sunshine Band
+LOCATION:Four Winds Silver Creek Event Center\, Grand Rapids\, MI
+DESCRIPTION:Soul / Funk\, 9:00 PM. Tickets/info: https://www.ticketmaster.
+ com/kc-the-sunshine-band-new-buffalo-michigan-05-14-2027/event/0400657991
+ E83104 (confirm details with the venue)
+URL:https://www.ticketmaster.com/kc-the-sunshine-band-new-buffalo-michigan
+ -05-14-2027/event/0400657991E83104
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-15-gr-symphony-the-music-of-billy-joel-the-pi-1lq9mo@gr-concer

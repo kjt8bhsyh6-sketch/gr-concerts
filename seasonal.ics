@@ -150,21 +150,6 @@ URL:https://www.meijergardens.org/events/santas-magical-reindeer-meet-and-
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01-downtown-holland-parade-of-lights-with-sinterklaa@gr-season
- al
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Downtown Holland Parade of Lights (with Sinterklaas)
-LOCATION:Downtown Holland\, 8th St from Columbia Ave to 150 W 8th St\, Gra
- nd Rapids\, MI
-DESCRIPTION:Holiday Parade. Tue Dec 1 · starts 6:30 PM · 80+ illuminated f
- loats & Sinterklaas arrival. Info: https://www.holland.org/parade-of-ligh
- ts/ (confirm details with the organizer)
-URL:https://www.holland.org/parade-of-lights/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-01-dutch-winterfest-sinterklaas-shuffle-in-holland@gr-seasonal
 DTSTAMP:20261023T120000Z
 DTSTART;VALUE=DATE:20261201
