@@ -5,7 +5,7 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 2, 2026";
+const LAST_UPDATED = "Dec 3, 2026";
 const CONCERTS = [
   { week:"this", artist:"Annie (Civic Theatre production, Nov 20–Dec 20)", venue:"Grand Rapids Civic Theatre", date:"2026-11-20", time:"7:30 PM", genre:"Musical", link:"https://www.grct.org/annie/", added:"2026-10-19" },
   { week:"this", artist:"BassBin: Piggy Mctiggers Lives", venue:"Billy's Lounge", date:"2026-12-04", time:"Time on venue site", genre:"Electronic", link:"https://billyslounge.com/", added:"2026-11-26" },
@@ -297,7 +297,6 @@ const CONCERTS = [
   { week:"later", artist:"Phoebe in Winter (Actors' Theatre, May 6–15)", venue:"GRCC Spectrum Theater", date:"2027-05-06", time:"7:30 PM", genre:"Theater", link:"https://actorstheatregrandrapids.org/programming/coming-soon/phoebe-in-winter/", added:"2026-10-23" },
   { week:"later", artist:"Pizza Bagels (Jewish Theatre Grand Rapids, Jun 10–20)", venue:"GRCC Spectrum Theater", date:"2027-06-10", time:"7:30 PM", genre:"Theater", link:"https://www.jtgr.org/2026-2027/pizza-bagels", added:"2026-10-23" },
   { week:"later", artist:"Short Circuit (Jewish Theatre Grand Rapids, Apr 15–May 2)", venue:"Dog Story Theater", date:"2027-04-15", time:"7:30 PM", genre:"Theater", link:"https://www.jtgr.org/2026-2027/short-circuit", added:"2026-10-23" },
-  { week:"this", artist:"Tom Arnold – Live Stand-Up Comedy", venue:"Park Theatre (Holland)", date:"2026-12-02", time:"7:00 PM", genre:"Comedy", link:"https://parktheatreholland.org/event/comedy-legend-tom-arnold-live-at-park-theatre/", added:"2026-10-23" },
   { week:"this", artist:"Spafford wsg Act Casual", venue:"Park Theatre (Holland)", date:"2026-12-03", time:"6:00 PM", genre:"Jam Band", link:"https://parktheatreholland.org/", added:"2026-10-23" },
   { week:"this", artist:"Winter Jazz by Holland Concert Jazz Orchestra (Dutch Winterfest)", venue:"Park Theatre (Holland)", date:"2026-12-04", time:"7:00 PM", genre:"Jazz", link:"https://www.tuliptime.com/events/holland-concert-jazz-orchestra", added:"2026-10-23" },
   { week:"this", artist:"MEGA 80's – Holland's Ultimate 80's Party", venue:"Park Theatre (Holland)", date:"2026-12-05", time:"7:00 PM", genre:"80s Tribute", link:"https://parktheatreholland.org/", added:"2026-10-23" },
@@ -404,7 +403,6 @@ const CONCERTS = [
   { week:"later", artist:"Joe List", venue:"Wealthy Theatre", date:"2027-03-05", time:"7:00 PM", genre:"Comedy", link:"https://www.ticketweb.com/event/joe-list-the-wealthy-theatre-tickets/14404524", added:"2026-10-30" },
   { week:"later", artist:"Tray Wellington", venue:"Tip Top Deluxe Bar & Grill", date:"2027-01-28", time:"7:00 PM", genre:"Bluegrass", link:"https://www.ticketweb.com/event/tray-wellington-tip-top-deluxe-bar-tickets/14407194", added:"2026-10-31" },
   { week:"later", artist:"Gyasi", venue:"The Stache (at The Intersection)", date:"2027-04-03", time:"8:00 PM", genre:"Rock", link:"https://www.etix.com/ticket/p/61939875/gyasi-grand-rapids-the-intersection-the-stache", added:"2026-10-31" },
-  { week:"this", artist:"Ted Vigil's Rocky Mountain Christmas", venue:"Holland Civic Center Place", date:"2026-12-02", time:"7:30 PM", genre:"Folk", link:"https://hollandciviccenter.com/event/ted-vigils-rocky-mountain-christmas/", added:"2026-11-02" },
   { week:"next", artist:"Celtic Angels Christmas", venue:"Holland Civic Center Place", date:"2026-12-07", time:"7:30 PM", genre:"Celtic", link:"https://hollandciviccenter.com/event/celtic-angels-christmas/", added:"2026-11-02" },
   { week:"later", artist:"Dailey & Vincent: Candy Canes & Coal", venue:"Holland Civic Center Place", date:"2026-12-17", time:"7:30 PM", genre:"Bluegrass", link:"https://hollandciviccenter.com/event/dailey-vincent-candy-canes-coal/", added:"2026-11-02" },
   { week:"next", artist:"Firebird Sweet", venue:"Tip Top Deluxe Bar & Grill", date:"2026-12-11", time:"8:00 PM", genre:"Live Music", link:"https://www.ticketweb.com/event/firebird-sweet-tip-top-deluxe-bar-tickets/14412114", added:"2026-11-02" },
@@ -563,4 +561,6 @@ const CONCERTS = [
   { week:"later", artist:"Bryce Crawford – Not Your Average Jesus Tour", venue:"DeVos Performance Hall", date:"2027-03-24", time:"7:00 PM", genre:"Live Show", link:"https://www.devosperformancehall.com/events/2027/bryce-crawford2", added:"2026-12-01" },
   { week:"later", artist:"Wubz Shop presents Knight Club – A Renaissance Faire Night Club Experience ft. Gossamer + Bluejay b2b S'Moores + Jibsdubz + *DK", venue:"The Pyramid Scheme", date:"2027-03-27", time:"8:00 PM", genre:"Dance Party", link:"https://www.ticketweb.com/event/wubz-shop-presents-knight-club-the-pyramid-scheme-tickets/15071243", added:"2026-12-01" },
   { week:"later", artist:"Revival: The Creedence Clearwater Story", venue:"DeVos Performance Hall", date:"2027-05-02", time:"Showtimes on venue site", genre:"Tribute", link:"https://www.devosperformancehall.com/events/2027/revival-the-creedence-clearwater-story", added:"2026-12-01" },
+  { week:"next", artist:"GVSU University Arts Chorale Holiday Concert", venue:"GVSU Cook Dewitt Center", date:"2026-12-07", time:"7:30 PM", genre:"Choral", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/572f92d3-68f1-4dd1-8140-8386aff74fbf", added:"2026-12-03" },
+  { week:"later", artist:"Brian McKnight (Wawyé Oasis)", venue:"Gun Lake Casino Resort", date:"2027-02-12", time:"8:00 PM", genre:"R&B", link:"https://gunlakecasino.com/event/brian-mcknight/", added:"2026-12-03" },
 ];

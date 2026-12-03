@@ -32,6 +32,7 @@ const VENUES = {
   "Second Reformed Church (Zeeland)": "Second Reformed Church, 225 E Central Ave, Zeeland, MI 49464",
   "Northview Performing Arts Center": "4451 Hunsberger Ave NE, Grand Rapids, MI 49525",
   "GVSU Haas Center for Performing Arts": "Haas Center for Performing Arts, 1 Campus Dr, Allendale, MI 49401",
+  "GVSU Cook Dewitt Center": "Cook-Dewitt Center, North Campus Drive, Allendale, MI 49401",
   "Fountain Street Church": "24 Fountain St NE, Grand Rapids, MI 49503",
   "Lowell Arts at Sound Check": "Sound Check, 621 E Main St, Lowell, MI 49331",
   "GRCC Spectrum Theater": "Spectrum Theater, 160 Fountain St NE, Grand Rapids, MI 49503",

@@ -35,19 +35,6 @@ DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.grct.org/annie/ (
 URL:https://www.grct.org/annie/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-02-tom-arnold-live-stand-up-comedy@gr-concerts
-DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20261202T190000
-DTEND;TZID=America/Detroit:20261202T220000
-SUMMARY:Tom Arnold – Live Stand-Up Comedy
-LOCATION:Park Theatre (Holland)\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://parktheatreholland.org
- /event/comedy-legend-tom-arnold-live-at-park-theatre/ (confirm details wi
- th the venue)
-URL:https://parktheatreholland.org/event/comedy-legend-tom-arnold-live-at-
- park-theatre/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-02-just-in-the-nick-of-time-holland-community-imf633@gr-concer
  ts
 DTSTAMP:20261023T120000Z
@@ -59,19 +46,6 @@ LOCATION:Holland Community Theatre\, Grand Rapids\, MI
 DESCRIPTION:Theater\, 7:00 PM. Tickets/info: https://www.tuliptime.com/eve
  nts/holland-community-theatre (confirm details with the venue)
 URL:https://www.tuliptime.com/events/holland-community-theatre
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-02-ted-vigil-s-rocky-mountain-christmas@gr-concerts
-DTSTAMP:20261102T120000Z
-DTSTART;TZID=America/Detroit:20261202T193000
-DTEND;TZID=America/Detroit:20261202T223000
-SUMMARY:Ted Vigil's Rocky Mountain Christmas
-LOCATION:Holland Civic Center Place\, Grand Rapids\, MI
-DESCRIPTION:Folk\, 7:30 PM. Tickets/info: https://hollandciviccenter.com/e
- vent/ted-vigils-rocky-mountain-christmas/ (confirm details with the venue
- )
-URL:https://hollandciviccenter.com/event/ted-vigils-rocky-mountain-christm
- as/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-03-christmas-together-with-amy-grant-michael-w-smith@gr-concer
@@ -905,6 +879,19 @@ LOCATION:Holland Civic Center Place\, Grand Rapids\, MI
 DESCRIPTION:Celtic\, 7:30 PM. Tickets/info: https://hollandciviccenter.com
  /event/celtic-angels-christmas/ (confirm details with the venue)
 URL:https://hollandciviccenter.com/event/celtic-angels-christmas/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07-gvsu-university-arts-chorale-holiday-concert@gr-concerts
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/Detroit:20261207T193000
+DTEND;TZID=America/Detroit:20261207T223000
+SUMMARY:GVSU University Arts Chorale Holiday Concert
+LOCATION:GVSU Cook Dewitt Center\, Grand Rapids\, MI
+DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.gvsu.edu/mtd/modul
+ e/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/572f92d3-68f1-4dd1-8140-8386
+ aff74fbf (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/572f92d3-68f1-4dd1-8140-8386aff74fbf
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-08-jeff-daniels@gr-concerts
@@ -4288,6 +4275,17 @@ LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
 DESCRIPTION:Country\, 8:00 PM. Tickets/info: https://soaringeaglecasino.co
  m/events/lee-brice/ (confirm details with the venue)
 URL:https://soaringeaglecasino.com/events/lee-brice/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-12-brian-mcknight-wawye-oasis@gr-concerts
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/Detroit:20270212T200000
+DTEND;TZID=America/Detroit:20270212T230000
+SUMMARY:Brian McKnight (Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:R&B\, 8:00 PM. Tickets/info: https://gunlakecasino.com/event/b
+ rian-mcknight/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/brian-mcknight/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-13-2000-s-rave-party-like-it-s-2003@gr-concerts
