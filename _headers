@@ -13,3 +13,14 @@
 
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Short cache for the this-week feed (bumped by rewriting the files on a data update).
+/feed.json
+  Cache-Control: public, max-age=300, must-revalidate
+  Content-Type: application/json; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/feed.xml
+  Cache-Control: public, max-age=300, must-revalidate
+  Content-Type: application/rss+xml; charset=utf-8
+  X-Content-Type-Options: nosniff

@@ -22,6 +22,12 @@ These all work on their own. The page builds them from `concerts.js`:
 ## Weekly email (draft only — nothing is sent automatically)
 Run `node scripts/weekly-email.js weekly-email.md` to get a markdown draft (Just announced / This week / Seasonal). Paste it into a new Buttondown email, check it, and send it yourself. Buttondown free covers 100 subscribers. Automatic RSS-to-email would cost $9/month, so it isn't used.
 
+## This-week events feed (staging only)
+
+`feed.json` and `feed.xml` are a first-party this-week digest for the newsletter (and later any subscriber tool). Build them with `node scripts/build-feed.mjs` after the same-day listing check. Details: `docs/EVENTS-FEED.md`.
+
+Do not deploy these files to grhappenings.com until Bill says yes. Buttondown RSS-to-email is a paid add-on; keep pasting the weekly-email draft by hand.
+
 ## Turning on "Submit an event" (free)
 1. Create a Google Form (forms.google.com) with fields: Event name, Venue, Date, Time, Link, Your email.
 2. Click **Send**, then the link icon, and copy the link.
