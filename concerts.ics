@@ -35,33 +35,6 @@ DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.grct.org/annie/ (
 URL:https://www.grct.org/annie/
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-02-just-in-the-nick-of-time-holland-community-imf633@gr-concer
- ts
-DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20261202T190000
-DTEND;TZID=America/Detroit:20261202T220000
-SUMMARY:Just in the Nick of Time (Holland Community Theatre\, Dec 2–3\, Du
- tch Winterfest)
-LOCATION:Holland Community Theatre\, Grand Rapids\, MI
-DESCRIPTION:Theater\, 7:00 PM. Tickets/info: https://www.tuliptime.com/eve
- nts/holland-community-theatre (confirm details with the venue)
-URL:https://www.tuliptime.com/events/holland-community-theatre
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-christmas-together-with-amy-grant-michael-w-smith@gr-concer
- ts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261203T190000
-DTEND;TZID=America/Detroit:20261203T220000
-SUMMARY:Christmas Together with Amy Grant & Michael W. Smith
-LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Christian\, 7:00 PM. Tickets/info: https://www.ticketmaster.co
- m/christmas-together-with-amy-grant-michael-grand-rapids-michigan-12-03-2
- 026/event/08006495B09788E8 (confirm details with the venue)
-URL:https://www.ticketmaster.com/christmas-together-with-amy-grant-michael
- -grand-rapids-michigan-12-03-2026/event/08006495B09788E8
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-03-brian-simpson-dec-3-5@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261203T190000
@@ -74,78 +47,6 @@ DESCRIPTION:Comedy\, Showtimes on venue site. Tickets/info: https://www.th
 URL:https://www.thebob.com/drgrins/comedian/index.html?id=1463
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-03-candlelight-mozart-vs-beethoven-dec-3@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261203T183000
-DTEND;TZID=America/Detroit:20261203T213000
-SUMMARY:Candlelight: Mozart vs Beethoven (Dec 3)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Classical\, 6:30 PM. Tickets/info: https://grcmc.org/event/can
- dlelight-mozart-vs-beethoven/1803 (confirm details with the venue)
-URL:https://grcmc.org/event/candlelight-mozart-vs-beethoven/1803
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-ahee-bassquest-tour-phase-3@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261203T200000
-DTEND;TZID=America/Detroit:20261203T230000
-SUMMARY:AHEE – BassQuest Tour Phase 3
-LOCATION:Elevation (at The Intersection)\, Grand Rapids\, MI
-DESCRIPTION:Electronic\, 8:00 PM. Tickets/info: https://www.etix.com/ticke
- t/p/74628376/ahee-bassquest-tour-phase-3-grand-rapids-the-intersection-el
- evation (confirm details with the venue)
-URL:https://www.etix.com/ticket/p/74628376/ahee-bassquest-tour-phase-3-gra
- nd-rapids-the-intersection-elevation
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-candlelight-queen-vs-the-beatles-dec-3@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261203T204500
-DTEND;TZID=America/Detroit:20261203T234500
-SUMMARY:Candlelight: Queen vs. The Beatles (Dec 3)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Classical\, 8:45 PM. Tickets/info: https://grcmc.org/theatre/e
- vent/candlelight-tribute-to-queen-and-the-beatles/1805 (confirm details w
- ith the venue)
-URL:https://grcmc.org/theatre/event/candlelight-tribute-to-queen-and-the-b
- eatles/1805
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-radiator-hospital-with-jes-kramer-rev-no-fun@gr-concerts
-DTSTAMP:20261020T120000Z
-DTSTART;TZID=America/Detroit:20261203T190000
-DTEND;TZID=America/Detroit:20261203T220000
-SUMMARY:Radiator Hospital (with Jes Kramer\, Rev No Fun)
-LOCATION:The Pyramid Scheme\, Grand Rapids\, MI
-DESCRIPTION:Indie Rock\, 7:00 PM. Tickets/info: https://www.ticketweb.com/
- event/radiator-hospital-jes-kramer-the-pyramid-scheme-tickets/14343934 (c
- onfirm details with the venue)
-URL:https://www.ticketweb.com/event/radiator-hospital-jes-kramer-the-pyram
- id-scheme-tickets/14343934
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-the-6-pak@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261203T170000
-DTEND;TZID=America/Detroit:20261203T200000
-SUMMARY:The 6 Pak
-LOCATION:Horrocks Market\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://www.horrocksmarket
- .com/events (confirm details with the venue)
-URL:https://www.horrocksmarket.com/events
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-open-mic-with-adam-free-21@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261203T210000
-DTEND;TZID=America/Detroit:20261204T000000
-SUMMARY:Open Mic with Adam (free\, 21+)
-LOCATION:Mulligan's Pub\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 9:00 PM. Tickets/info: https://mulliganspubgr.com/ 
- (confirm details with the venue)
-URL:https://mulliganspubgr.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-03-parade-jewish-theatre-grand-rapids-dec-3-13@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20261203T193000
@@ -155,17 +56,6 @@ LOCATION:GRCC Spectrum Theater\, Grand Rapids\, MI
 DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.jtgr.org/2026-202
  7/parade (confirm details with the venue)
 URL:https://www.jtgr.org/2026-2027/parade
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-03-spafford-wsg-act-casual@gr-concerts
-DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20261203T180000
-DTEND;TZID=America/Detroit:20261203T210000
-SUMMARY:Spafford wsg Act Casual
-LOCATION:Park Theatre (Holland)\, Grand Rapids\, MI
-DESCRIPTION:Jam Band\, 6:00 PM. Tickets/info: https://parktheatreholland.o
- rg/ (confirm details with the venue)
-URL:https://parktheatreholland.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-04-bassbin-piggy-mctiggers-lives@gr-concerts
@@ -914,6 +804,20 @@ LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
 DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
  visit-connect/grand-rapids-taproom/ (confirm details with the venue)
 URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-gvsu-anima-vocal-ensemble-and-varsity-glee-6fqmyg@gr-concer
+ ts
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/Detroit:20261208T193000
+DTEND;TZID=America/Detroit:20261208T223000
+SUMMARY:GVSU Anima Vocal Ensemble and Varsity Glee Club Holiday Concert
+LOCATION:GVSU Cook Dewitt Center\, Grand Rapids\, MI
+DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.gvsu.edu/mtd/modul
+ e/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/3d607b1a-ffce-4d93-af64-aa09
+ 2156c1ae (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/3d607b1a-ffce-4d93-af64-aa092156c1ae
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-09-the-mitten-pickers@gr-concerts
@@ -3856,6 +3760,19 @@ LOCATION:Van Andel Arena\, Grand Rapids\, MI
 DESCRIPTION:Christian\, 7:00 PM. Tickets/info: https://www.vanandelarena.c
  om/events/2027/winter-jam (confirm details with the venue)
 URL:https://www.vanandelarena.com/events/2027/winter-jam
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-04-lil-man-j-the-underdawg-tour-2027@gr-concerts
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/Detroit:20270204T193000
+DTEND;TZID=America/Detroit:20270204T223000
+SUMMARY:Lil Man J – The Underdawg Tour 2027
+LOCATION:The Stache (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Country\, 7:30 PM. Tickets/info: https://sectionlive.com/event
+ /lil-man-j-the-underdawg-tour-2027/the-stache/grand-rapids-michigan/ (con
+ firm details with the venue)
+URL:https://sectionlive.com/event/lil-man-j-the-underdawg-tour-2027/the-st
+ ache/grand-rapids-michigan/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-05-as-i-lay-dying@gr-concerts
