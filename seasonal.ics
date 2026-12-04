@@ -197,22 +197,6 @@ URL:https://www.highteagr.com/events/victorian-christmas-winter-themed-men
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-03-uptown-shop-hop-eastown-holiday-tree-lighting-wit@gr-season
- al
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Uptown Shop Hop & Eastown Holiday Tree Lighting with Santa
-LOCATION:Harmony Brewing & Wealthy St SE\, 1551 Lake Dr SE\, Eastown\, Gra
- nd Rapids\, MI
-DESCRIPTION:Santa Visit. Thu Dec 3 · Uptown Shop Hop & free Jolly Trolleys
-  3–9:30 PM\; Eastown Tree Lighting\, Santa photos & free hot cocoa 5–8 PM
-  (lighting 7 PM). Info: https://uptowngr.com/shop-hop/ (confirm details w
- ith the organizer)
-URL:https://uptowngr.com/shop-hop/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-04-magic-at-the-mill-at-windmill-island-gardens@gr-seasonal
 DTSTAMP:20261023T120000Z
 DTSTART;VALUE=DATE:20261204

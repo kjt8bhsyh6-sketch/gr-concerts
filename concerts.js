@@ -5,18 +5,11 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 3, 2026";
+const LAST_UPDATED = "Dec 4, 2026";
 const CONCERTS = [
   { week:"this", artist:"Annie (Civic Theatre production, Nov 20–Dec 20)", venue:"Grand Rapids Civic Theatre", date:"2026-11-20", time:"7:30 PM", genre:"Musical", link:"https://www.grct.org/annie/", added:"2026-10-19" },
   { week:"this", artist:"BassBin: Piggy Mctiggers Lives", venue:"Billy's Lounge", date:"2026-12-04", time:"Time on venue site", genre:"Electronic", link:"https://billyslounge.com/", added:"2026-11-26" },
-  { week:"this", artist:"Christmas Together with Amy Grant & Michael W. Smith", venue:"Van Andel Arena", date:"2026-12-03", time:"7:00 PM", genre:"Christian", link:"https://www.ticketmaster.com/christmas-together-with-amy-grant-michael-grand-rapids-michigan-12-03-2026/event/08006495B09788E8", added:"2026-10-19" },
   { week:"this", artist:"Brian Simpson (Dec 3–5)", venue:"Dr. Grins (at The B.O.B.)", date:"2026-12-03", time:"Showtimes on venue site", genre:"Comedy", link:"https://www.thebob.com/drgrins/comedian/index.html?id=1463", added:"2026-10-19" },
-  { week:"this", artist:"Candlelight: Mozart vs Beethoven (Dec 3)", venue:"Wealthy Theatre", date:"2026-12-03", time:"6:30 PM", genre:"Classical", link:"https://grcmc.org/event/candlelight-mozart-vs-beethoven/1803", added:"2026-10-19" },
-  { week:"this", artist:"AHEE – BassQuest Tour Phase 3", venue:"Elevation (at The Intersection)", date:"2026-12-03", time:"8:00 PM", genre:"Electronic", link:"https://www.etix.com/ticket/p/74628376/ahee-bassquest-tour-phase-3-grand-rapids-the-intersection-elevation", added:"2026-10-19" },
-  { week:"this", artist:"Candlelight: Queen vs. The Beatles (Dec 3)", venue:"Wealthy Theatre", date:"2026-12-03", time:"8:45 PM", genre:"Classical", link:"https://grcmc.org/theatre/event/candlelight-tribute-to-queen-and-the-beatles/1805", added:"2026-10-19" },
-  { week:"this", artist:"Radiator Hospital (with Jes Kramer, Rev No Fun)", venue:"The Pyramid Scheme", date:"2026-12-03", time:"7:00 PM", genre:"Indie Rock", link:"https://www.ticketweb.com/event/radiator-hospital-jes-kramer-the-pyramid-scheme-tickets/14343934", added:"2026-10-20" },
-  { week:"this", artist:"The 6 Pak", venue:"Horrocks Market", date:"2026-12-03", time:"5:00 PM", genre:"Live Music", link:"https://www.horrocksmarket.com/events", added:"2026-11-19" },
-  { week:"this", artist:"Open Mic with Adam (free, 21+)", venue:"Mulligan's Pub", date:"2026-12-03", time:"9:00 PM", genre:"Open Mic", link:"https://mulliganspubgr.com/", added:"2026-11-19" },
   { week:"this", artist:"GR Symphony Holiday Pops", venue:"DeVos Performance Hall", date:"2026-12-04", time:"7:30 PM", genre:"Orchestral", link:"https://www.devosperformancehall.com/events/2026/the-gr-symphony-presents-holiday-pops", added:"2026-10-19" },
   { week:"this", artist:"WWE Friday Night SmackDown", venue:"Van Andel Arena", date:"2026-12-04", time:"7:30 PM", genre:"Wrestling", link:"https://www.ticketmaster.com/wwe-friday-night-smackdown-grand-rapids-michigan-12-04-2026/event/08006513ADC36F77", added:"2026-10-19" },
   { week:"this", artist:"Trillium Ballet: The Nutcracker", venue:"Wealthy Theatre", date:"2026-12-04", time:"7:00 PM", genre:"Dance", link:"https://grcmc.org/event/trillium-ballet-presents-the-nutcracker/1793", added:"2026-10-19" },
@@ -297,7 +290,6 @@ const CONCERTS = [
   { week:"later", artist:"Phoebe in Winter (Actors' Theatre, May 6–15)", venue:"GRCC Spectrum Theater", date:"2027-05-06", time:"7:30 PM", genre:"Theater", link:"https://actorstheatregrandrapids.org/programming/coming-soon/phoebe-in-winter/", added:"2026-10-23" },
   { week:"later", artist:"Pizza Bagels (Jewish Theatre Grand Rapids, Jun 10–20)", venue:"GRCC Spectrum Theater", date:"2027-06-10", time:"7:30 PM", genre:"Theater", link:"https://www.jtgr.org/2026-2027/pizza-bagels", added:"2026-10-23" },
   { week:"later", artist:"Short Circuit (Jewish Theatre Grand Rapids, Apr 15–May 2)", venue:"Dog Story Theater", date:"2027-04-15", time:"7:30 PM", genre:"Theater", link:"https://www.jtgr.org/2026-2027/short-circuit", added:"2026-10-23" },
-  { week:"this", artist:"Spafford wsg Act Casual", venue:"Park Theatre (Holland)", date:"2026-12-03", time:"6:00 PM", genre:"Jam Band", link:"https://parktheatreholland.org/", added:"2026-10-23" },
   { week:"this", artist:"Winter Jazz by Holland Concert Jazz Orchestra (Dutch Winterfest)", venue:"Park Theatre (Holland)", date:"2026-12-04", time:"7:00 PM", genre:"Jazz", link:"https://www.tuliptime.com/events/holland-concert-jazz-orchestra", added:"2026-10-23" },
   { week:"this", artist:"MEGA 80's – Holland's Ultimate 80's Party", venue:"Park Theatre (Holland)", date:"2026-12-05", time:"7:00 PM", genre:"80s Tribute", link:"https://parktheatreholland.org/", added:"2026-10-23" },
   { week:"this", artist:"Story Spark: Gifts – A Moth-Inspired Storytelling Event", venue:"Park Theatre (Holland)", date:"2026-12-06", time:"4:30 PM", genre:"Live Show", link:"https://parktheatreholland.org/", added:"2026-10-23" },
@@ -316,7 +308,6 @@ const CONCERTS = [
   { week:"later", artist:"Journey Tribute: The RockShow (SOLD OUT, Legends Series)", venue:"Park Theatre (Holland)", date:"2027-04-17", time:"7:00 PM", genre:"Tribute", link:"https://parktheatreholland.org/", added:"2026-10-23" },
   { week:"later", artist:"Led Zeppelin Tribute: Kashmir (SOLD OUT, Legends Series)", venue:"Park Theatre (Holland)", date:"2027-04-24", time:"7:00 PM", genre:"Tribute", link:"https://parktheatreholland.org/", added:"2026-10-23" },
   { week:"later", artist:"Powerman 5000 w/ Aesthetic Perfection + A Killer's Confession (SOLD OUT)", venue:"Park Theatre (Holland)", date:"2027-04-25", time:"7:00 PM", genre:"Metal", link:"https://parktheatreholland.org/", added:"2026-10-23" },
-  { week:"this", artist:"Just in the Nick of Time (Holland Community Theatre, Dec 2–3, Dutch Winterfest)", venue:"Holland Community Theatre", date:"2026-12-02", time:"7:00 PM", genre:"Theater", link:"https://www.tuliptime.com/events/holland-community-theatre", added:"2026-10-23" },
   { week:"this", artist:"Hope College Christmas Vespers (Dec 5 at 4:30 PM & Dec 6 at 3:00 PM)", venue:"Dimnent Memorial Chapel (Hope College)", date:"2026-12-05", time:"4:30 PM", genre:"Holiday", link:"https://calendar.hope.edu/event/christmas-vespers-3072", added:"2026-10-23" },
   { week:"this", artist:"Michigan-IO Holiday Show (Dutch Winterfest)", venue:"Jack H. Miller Center for Musical Arts", date:"2026-12-05", time:"7:00 PM", genre:"Folk", link:"https://www.tuliptime.com/events/michigan-io", added:"2026-10-23" },
   { week:"later", artist:"Camerata Nordica Octet (Great Performance Series)", venue:"Jack H. Miller Center for Musical Arts", date:"2027-01-21", time:"7:30 PM", genre:"Classical", link:"https://calendar.hope.edu/event/camerata-nordica-octet", added:"2026-10-23" },
@@ -563,4 +554,6 @@ const CONCERTS = [
   { week:"later", artist:"Revival: The Creedence Clearwater Story", venue:"DeVos Performance Hall", date:"2027-05-02", time:"Showtimes on venue site", genre:"Tribute", link:"https://www.devosperformancehall.com/events/2027/revival-the-creedence-clearwater-story", added:"2026-12-01" },
   { week:"next", artist:"GVSU University Arts Chorale Holiday Concert", venue:"GVSU Cook Dewitt Center", date:"2026-12-07", time:"7:30 PM", genre:"Choral", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/572f92d3-68f1-4dd1-8140-8386aff74fbf", added:"2026-12-03" },
   { week:"later", artist:"Brian McKnight (Wawyé Oasis)", venue:"Gun Lake Casino Resort", date:"2027-02-12", time:"8:00 PM", genre:"R&B", link:"https://gunlakecasino.com/event/brian-mcknight/", added:"2026-12-03" },
+  { week:"next", artist:"GVSU Anima Vocal Ensemble and Varsity Glee Club Holiday Concert", venue:"GVSU Cook Dewitt Center", date:"2026-12-08", time:"7:30 PM", genre:"Choral", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/3d607b1a-ffce-4d93-af64-aa092156c1ae", added:"2026-12-04" },
+  { week:"later", artist:"Lil Man J – The Underdawg Tour 2027", venue:"The Stache (at The Intersection)", date:"2027-02-04", time:"7:30 PM", genre:"Country", link:"https://sectionlive.com/event/lil-man-j-the-underdawg-tour-2027/the-stache/grand-rapids-michigan/", added:"2026-12-04" },
 ];
