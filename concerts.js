@@ -5,7 +5,7 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 4, 2026";
+const LAST_UPDATED = "Dec 5, 2026";
 const CONCERTS = [
   { week:"this", artist:"Annie (Civic Theatre production, Nov 20–Dec 20)", venue:"Grand Rapids Civic Theatre", date:"2026-11-20", time:"7:30 PM", genre:"Musical", link:"https://www.grct.org/annie/", added:"2026-10-19" },
   { week:"this", artist:"BassBin: Piggy Mctiggers Lives", venue:"Billy's Lounge", date:"2026-12-04", time:"Time on venue site", genre:"Electronic", link:"https://billyslounge.com/", added:"2026-11-26" },
@@ -263,8 +263,8 @@ const CONCERTS = [
   { week:"later", artist:"Pop Scholars Improv Comedy (Feb 20)", venue:"Midtown GR (at Studio Park)", date:"2027-02-20", time:"7:00 PM", genre:"Comedy", link:"https://www.themidtowngr.com/shows-events/detail/Pop-Scholars-Improv-Comedy", added:"2026-10-23" },
   { week:"later", artist:"The Insiders: A Tribute to Tom Petty", venue:"Midtown GR (at Studio Park)", date:"2027-02-26", time:"7:00 PM", genre:"Tribute", link:"https://www.themidtowngr.com/shows-events/detail/The-Insiders-A-Tribute-to-Tom-Petty", added:"2026-10-23" },
   { week:"later", artist:"The Insiders: A Traveling Wilburys Tribute", venue:"Midtown GR (at Studio Park)", date:"2027-02-27", time:"7:00 PM", genre:"Tribute", link:"https://www.themidtowngr.com/shows-events/detail/The-Insiders-A-Traveling-Wilburys-Tribute", added:"2026-10-23" },
-  { week:"this", artist:"Handel's Messiah (Calvin, 107th season)", venue:"Calvin University Chapel", date:"2026-12-04", time:"7:30 PM", genre:"Choral", link:"https://calvin.edu/events/messiah-1796430600", added:"2026-10-23" },
-  { week:"this", artist:"Handel's Messiah (Calvin, 107th season)", venue:"Calvin University Chapel", date:"2026-12-05", time:"3:00 PM", genre:"Choral", link:"https://calvin.edu/events/messiah-1796500800", added:"2026-10-23" },
+  { week:"this", artist:"Handel's Messiah (Calvin, 107th season)", venue:"Covenant Fine Arts Center Auditorium", date:"2026-12-04", time:"7:30 PM", genre:"Choral", link:"https://calvin.edu/events/messiah-1796430600", added:"2026-10-23" },
+  { week:"this", artist:"Handel's Messiah (Calvin, 107th season)", venue:"Covenant Fine Arts Center Auditorium", date:"2026-12-05", time:"3:00 PM", genre:"Choral", link:"https://calvin.edu/events/messiah-1796500800", added:"2026-10-23" },
   { week:"next", artist:"Calvin Alumni Choir Christmas Concert", venue:"Calvin University Chapel", date:"2026-12-11", time:"7:30 PM", genre:"Choral", link:"https://calvin.edu/events/calvin-alumni-choir-concert-1797035400", added:"2026-10-23" },
   { week:"next", artist:"Calvin Wind Ensemble: Sleigh Ride Around the World (family Christmas show)", venue:"Calvin University Chapel", date:"2026-12-12", time:"10:00 AM", genre:"Holiday", link:"https://calvin.edu/events/wind-ensemble-sleigh-ride-around-world-1797087600", added:"2026-10-23" },
   { week:"later", artist:"Calvin Wind Ensemble Concert (Feb 20)", venue:"Calvin University Chapel", date:"2027-02-20", time:"7:30 PM", genre:"Classical", link:"https://calvin.edu/events/wind-ensemble-concert-1803169800", added:"2026-10-23" },
