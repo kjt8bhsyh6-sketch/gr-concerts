@@ -1225,13 +1225,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-12-girl-s-choral-academy-christmas-concert@gr-concerts
 DTSTAMP:20261027T120000Z
-DTSTART;TZID=America/Detroit:20261212T120000
-DTEND;TZID=America/Detroit:20261212T150000
-SUMMARY:Girl's Choral Academy Christmas Concert
-LOCATION:Fountain Street Church\, Grand Rapids\, MI
-DESCRIPTION:Choral\, 12:00 PM. Tickets/info: https://fountainstreet.church
- center.com/calendar/event/241034801 (confirm details with the venue)
-URL:https://fountainstreet.churchcenter.com/calendar/event/241034801
+DTSTART;TZID=America/Detroit:20261212T130000
+DTEND;TZID=America/Detroit:20261212T170000
+SUMMARY:GCA Holiday Concert
+LOCATION:GCA Headquarters\, Grand Rapids\, MI
+DESCRIPTION:Choral\, 1:00 PM. Tickets/info: https://www.girlschoralacademy
+ .org/event-details/gca-holiday-concert (confirm details with the venue)
+URL:https://www.girlschoralacademy.org/event-details/gca-holiday-concert
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-12-aaron-lewis-and-the-stateliners@gr-concerts
