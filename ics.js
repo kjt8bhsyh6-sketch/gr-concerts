@@ -88,9 +88,10 @@
     const m = /^\$?(\d+(?:\.\d{1,2})?)$/.exec(s);
     return m ? +m[1] : null;
   }
-  // Recommended Event fields we can fill from a listing. offers is included only with a
-  // price, and only when the listing already has a structured price or explicit free
-  // admission (price / free / admission). concerts.js, sports.js and seasonal.js have none.
+  // Recommended Event fields we can fill from a listing. offers.url is the listing's
+  // existing ticket or event page URL. price / priceCurrency are added only from a
+  // structured price, free:true, or admission field — never invented. availability is
+  // omitted unless a dedicated listing field exists (none today; do not assume InStock).
   function eventLd(c, bio) {
     const link = c.link && /^https?:\/\//i.test(c.link) ? c.link : '';
     const out = { endDate: iso(parts(c, 3)), description: eventDescription(c, bio), image: BRAND_IMAGE };
@@ -98,10 +99,10 @@
       : c && c.free === true ? 0
       : c && Object.prototype.hasOwnProperty.call(c, 'admission') ? offerPrice(c.admission)
       : null;
-    if (price != null) {
-      const offers = { '@type': 'Offer', price, priceCurrency: 'USD' };
-      if (link) { offers.url = link; offers.availability = 'https://schema.org/InStock'; }
-      if (/^\d{4}-\d{2}-\d{2}$/.test(c.added || '')) offers.validFrom = c.added;
+    if (link || price != null) {
+      const offers = { '@type': 'Offer' };
+      if (link) offers.url = link;
+      if (price != null) { offers.price = price; offers.priceCurrency = 'USD'; }
       out.offers = offers;
     }
     if (c.venue) {
