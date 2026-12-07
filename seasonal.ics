@@ -134,36 +134,6 @@ URL:https://www.meijergardens.org/christmas-holiday-traditions/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-11-28-santa-s-magical-reindeer-meet-and-greet-at-meijer@gr-season
- al
-DTSTAMP:20261112T120000Z
-DTSTART;VALUE=DATE:20261128
-DTEND;VALUE=DATE:20261206
-SUMMARY:Santa’s Magical Reindeer Meet and Greet at Meijer Gardens
-LOCATION:Michigan's Farm Garden\, Frederik Meijer Gardens\, 1000 E Beltlin
- e Ave NE\, Grand Rapids\, MI
-DESCRIPTION:Santa Visit. Sat Nov 28 & Sat Dec 5 · see event page for times
- . Info: https://www.meijergardens.org/events/santas-magical-reindeer-meet
- -and-greet/ (confirm details with the organizer)
-URL:https://www.meijergardens.org/events/santas-magical-reindeer-meet-and-
- greet/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-01-dutch-winterfest-sinterklaas-shuffle-in-holland@gr-seasonal
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261206
-SUMMARY:Dutch Winterfest & Sinterklaas Shuffle in Holland
-LOCATION:Downtown Holland & Tulip Time Office\, 42 W 8th St\, Holland\, Gr
- and Rapids\, MI
-DESCRIPTION:Holiday Festival. Dec 1–5 · Delft Downtown\, Dutch Skate\, Hol
- iday Huis Tour & Sinterklaas Shuffle (Dec 4–5). Info: https://www.tulipti
- me.com/dutch-winterfest (confirm details with the organizer)
-URL:https://www.tuliptime.com/dutch-winterfest
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-01-cultural-sounds-of-the-season-with-santa-at-meije@gr-season
  al
 DTSTAMP:20261102T120000Z
@@ -210,79 +180,6 @@ DESCRIPTION:Holiday Lights. Fri–Sat Dec 4–5\, 11–12\, 18–19 · 5–9 PM 
  w.windmillisland.com/magic-at-the-mill (confirm details with the organize
  r)
 URL:https://www.windmillisland.com/magic-at-the-mill
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-04-fennville-holiday-parade-tree-lighting@gr-seasonal
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:Fennville Holiday Parade & Tree Lighting
-LOCATION:Downtown Fennville\, E Main St\, Fennville\, Grand Rapids\, MI
-DESCRIPTION:Holiday Parade. Fri Dec 4 · starts 6 PM. Info: https://saugatu
- ck.com/event/fennville-holiday-parade-and-tree-lighting/ (confirm details
-  with the organizer)
-URL:https://saugatuck.com/event/fennville-holiday-parade-and-tree-lighting
- /
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-05-lowell-christmas-festivities-night-time-santa-par@gr-season
- al
-DTSTAMP:20261022T120000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Lowell Christmas Festivities & Night-Time Santa Parade
-LOCATION:Downtown Lowell (S Broadway St to Main St)\, Grand Rapids\, MI
-DESCRIPTION:Holiday Parade. Sat Dec 5 · Santa on the Showboat 2–4 PM\; par
- ade 6 PM. Info: https://www.discoverlowell.org/christmas-festivities/ (co
- nfirm details with the organizer)
-URL:https://www.discoverlowell.org/christmas-festivities/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-05-sca-outdoor-holiday-market-saugatuck-center-for-t@gr-season
- al
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:SCA Outdoor Holiday Market (Saugatuck Center for the Arts)
-LOCATION:Saugatuck Center for the Arts\, 400 Culver St\, Saugatuck\, Grand
-  Rapids\, MI
-DESCRIPTION:Holiday Market. Sat Dec 5 · 9 AM–3 PM · artisan market\, craft
-  cocktails & music under the pavilion. Info: https://sc4a.org/markets/ (c
- onfirm details with the organizer)
-URL:https://sc4a.org/markets/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-05-saugatuck-whootville-christmas-parade@gr-seasonal
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Saugatuck Whootville Christmas Parade
-LOCATION:Downtown Saugatuck\, 102 Butler St\, Saugatuck\, Grand Rapids\, M
- I
-DESCRIPTION:Holiday Parade. Sat Dec 5 · 11 AM–12 PM (lineup 10:15 AM at Ma
- son & Griffith). Info: https://saugatuck.com/event/saugatuck-whootville-c
- hristmas-parade/ (confirm details with the organizer)
-URL:https://saugatuck.com/event/saugatuck-whootville-christmas-parade/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-05-fennville-holiday-celebration-christmas-market-wi@gr-season
- al
-DTSTAMP:20261023T120000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Fennville Holiday Celebration & Christmas Market (with Santa & Rei
- ndeer)
-LOCATION:Downtown Fennville\, 100 S Maple St\, Fennville\, Grand Rapids\, 
- MI
-DESCRIPTION:Santa Visit. Sat Dec 5 · Christmas Market 10 AM\; Holiday Cele
- bration\, live reindeer & Santa 11 AM–7 PM. Info: https://saugatuck.com/e
- vent/fennville-holiday-celebration/ (confirm details with the organizer)
-URL:https://saugatuck.com/event/fennville-holiday-celebration/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

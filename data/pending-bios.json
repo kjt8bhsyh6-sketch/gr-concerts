@@ -1,77 +1,7 @@
 {
-  "generated": "2026-12-04",
-  "count": 189,
+  "generated": "2026-12-07",
+  "count": 173,
   "pending": [
-    {
-      "artist": "BassBin: Piggy Mctiggers Lives",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Billy's Lounge",
-      "link": "https://billyslounge.com/",
-      "added": "2026-11-26"
-    },
-    {
-      "artist": "The Merry Men",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "The Wretched Hive, Winter After, Second Fate (free, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Mulligan's Pub",
-      "link": "https://mulliganspubgr.com/",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Voices in Hope: A Church Choir Festival",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Fountain Street Church",
-      "link": "https://fountainstreet.churchcenter.com/calendar/event/228611624",
-      "added": "2026-10-22"
-    },
-    {
-      "artist": "Free Show Friday: T.H.V. & Swandrive (experimental, no cover, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Speciation Artisan Ales",
-      "link": "https://speciationartisanales.com/events/thv-swandrive",
-      "added": "2026-11-12"
-    },
-    {
-      "artist": "Family Tradition (Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-04"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/family-tradition/",
-      "added": "2026-11-26"
-    },
-    {
-      "artist": "No Skull, Angel of Mars, The Vonwerewolves (free, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "Mulligan's Pub",
-      "link": "https://mulliganspubgr.com/",
-      "added": "2026-11-19"
-    },
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
       "week": "this",
@@ -83,98 +13,8 @@
       "added": "2026-10-22"
     },
     {
-      "artist": "River City Improv (Dec 5)",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "Midtown GR (at Studio Park)",
-      "link": "https://www.themidtowngr.com/shows-events/detail/River-City-Improv",
-      "added": "2026-10-23"
-    },
-    {
-      "artist": "Vespa and Together Again",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "link": "https://www.ticketweb.com/event/vespa-and-together-again-tip-top-deluxe-bar-tickets/14403644",
-      "added": "2026-10-28"
-    },
-    {
-      "artist": "The 1985 – Totally 80’s Mixtape Live!",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "The Big Room",
-      "link": "https://www.eventbrite.com/e/the-1985-totally-80s-mixtape-live-the-big-room-grand-rapids-mi-tickets-2000062874899",
-      "added": "2026-11-11"
-    },
-    {
-      "artist": "Gasoline Alley (Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/gasoline-alley/",
-      "added": "2026-11-26"
-    },
-    {
-      "artist": "Sweet Dee & Drew Howard",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-23"
-    },
-    {
-      "artist": "J Oscar Bittinger: A Winter's Tune – Acoustic Stew Music Guild",
-      "week": "this",
-      "dates": [
-        "2026-12-06"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/j-oscar-bittinger-presents-a-winter-s-tune-acoustic-stew-music-guild/1744",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "Daisy Grenade – Still Has So Much 2 Say",
-      "week": "this",
-      "dates": [
-        "2026-12-06"
-      ],
-      "venue": "The Stache (at The Intersection)",
-      "link": "https://www.etix.com/ticket/p/71609285/daisy-grenade-grand-rapids-the-intersection-the-stache",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "TRSH – Gone Fishin' Tour (with Adjust The Sails, Dear Maryanne, Dear Cincinnati)",
-      "week": "this",
-      "dates": [
-        "2026-12-06"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/trsh-gone-fishin-the-pyramid-scheme-tickets/14270694",
-      "added": "2026-10-20"
-    },
-    {
-      "artist": "Kentwood Orchestra Students PLAY-A-THON",
-      "week": "this",
-      "dates": [
-        "2026-12-06"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-23"
-    },
-    {
       "artist": "The Mitten Pickers",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-09"
       ],
@@ -184,7 +24,7 @@
     },
     {
       "artist": "Lily Bomb + Zero Sun + Two Dollar Bills",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-09"
       ],
@@ -194,7 +34,7 @@
     },
     {
       "artist": "Candlelight: Christmas Carols on Strings (Dec 10)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-10"
       ],
@@ -204,7 +44,7 @@
     },
     {
       "artist": "Candlelight: Christmas Classics (Dec 10)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-10"
       ],
@@ -214,7 +54,7 @@
     },
     {
       "artist": "Genna & Jesse",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-10"
       ],
@@ -224,7 +64,7 @@
     },
     {
       "artist": "Paul Perry (live music, Ascend Lounge)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-10",
         "2026-12-17",
@@ -236,7 +76,7 @@
     },
     {
       "artist": "Deep Dark & Dangerous with Truth",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -246,7 +86,7 @@
     },
     {
       "artist": "Midwest Skies presents the 4th Annual Ugly Sweater Party ft. Hexing + On Vacation + American Cheese",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -256,7 +96,7 @@
     },
     {
       "artist": "Horrocks Holiday Jamboree",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -266,7 +106,7 @@
     },
     {
       "artist": "2026 Winter Sketch Comedy Show (Dec 11–Jan 23)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -276,7 +116,7 @@
     },
     {
       "artist": "Calvin Alumni Choir Christmas Concert",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -286,7 +126,7 @@
     },
     {
       "artist": "Firebird Sweet",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -296,7 +136,7 @@
     },
     {
       "artist": "Free Show Friday: Erin Monroe Plays The Civil Wars (folk/americana, no cover, 21+)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -306,7 +146,7 @@
     },
     {
       "artist": "Project 90 (Ascend Lounge)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-11"
       ],
@@ -316,7 +156,7 @@
     },
     {
       "artist": "HEYZ – Something Different Tour",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -326,7 +166,7 @@
     },
     {
       "artist": "The Soultry Collective",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -336,7 +176,7 @@
     },
     {
       "artist": "Michigan Mandolin Orchestra Christmas Concert",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -346,7 +186,7 @@
     },
     {
       "artist": "Calvin Wind Ensemble: Sleigh Ride Around the World (family Christmas show)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -356,7 +196,7 @@
     },
     {
       "artist": "Round Creek String Band, with Red Thyme",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -366,7 +206,7 @@
     },
     {
       "artist": "Bingo Loco Presents Name That Song",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -375,18 +215,18 @@
       "added": "2026-10-27"
     },
     {
-      "artist": "Girl's Choral Academy Christmas Concert",
-      "week": "next",
+      "artist": "GCA Holiday Concert",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
-      "venue": "Fountain Street Church",
-      "link": "https://fountainstreet.churchcenter.com/calendar/event/241034801",
+      "venue": "GCA Headquarters",
+      "link": "https://www.girlschoralacademy.org/event-details/gca-holiday-concert",
       "added": "2026-10-27"
     },
     {
       "artist": "Pretoria + Low Phase + Faintly Macabre",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -396,7 +236,7 @@
     },
     {
       "artist": "Adam Burke & Seth Davis",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -406,7 +246,7 @@
     },
     {
       "artist": "Space Bar",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -416,7 +256,7 @@
     },
     {
       "artist": "Park Theatre Foundation's 25th Birthday Bash (pay what you can)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -426,7 +266,7 @@
     },
     {
       "artist": "Kevin Chamberlain (Ascend Lounge)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-12"
       ],
@@ -436,7 +276,7 @@
     },
     {
       "artist": "Kill The Mood + The Half Notes + Redbelly",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-13"
       ],
@@ -446,7 +286,7 @@
     },
     {
       "artist": "Red Rose Music Lab Students",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-13"
       ],
@@ -456,7 +296,7 @@
     },
     {
       "artist": "Candlelight: Christmas Classics (Dec 17)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -466,7 +306,7 @@
     },
     {
       "artist": "High Score Comedy: Round 12",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -476,7 +316,7 @@
     },
     {
       "artist": "Candlelight: Christmas Carols on Strings (Dec 17)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -486,7 +326,7 @@
     },
     {
       "artist": "Yacht Rocket",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -496,7 +336,7 @@
     },
     {
       "artist": "Live @TCP: The Dispatch (And friends!) - Comedy Show-RPPR",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -506,7 +346,7 @@
     },
     {
       "artist": "Live @TCP: Role Play, Play, Roll! (After The Dispatch) (Nov 19, Dec 17)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-17"
       ],
@@ -516,7 +356,7 @@
     },
     {
       "artist": "River City Improv (Dec 18)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -526,7 +366,7 @@
     },
     {
       "artist": "The American Hotel System's 2nd Annual Hometown Hotel Holiday ft. Megan Stark + Low Light",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -536,7 +376,7 @@
     },
     {
       "artist": "Asamu Johnson & the Associates",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -546,7 +386,7 @@
     },
     {
       "artist": "Crazy Hearse – Neil Young Tribute",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -556,7 +396,7 @@
     },
     {
       "artist": "The Bootstrap Boys Winter Solstice Party wsg Rowdy Fingers & the Ready Boys",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -566,7 +406,7 @@
     },
     {
       "artist": "Free Show Friday: The Mannequins + The Bloody Pickups + Secret Satan (ROCK!)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18"
       ],
@@ -576,7 +416,7 @@
     },
     {
       "artist": "Rachelle Rae (Ascend Lounge)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-18",
         "2026-12-31"
@@ -587,7 +427,7 @@
     },
     {
       "artist": "Conflict For A Cause (with Annex Void, From This Point On, The Harbor Divide)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -597,7 +437,7 @@
     },
     {
       "artist": "Allendale Jazz Orchestra",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -607,7 +447,7 @@
     },
     {
       "artist": "Chris Casello Trio",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -617,7 +457,7 @@
     },
     {
       "artist": "Bradley Sinclair and The Corey Sound (6 & 9 PM shows)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -627,7 +467,7 @@
     },
     {
       "artist": "Emo Nite",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -637,7 +477,7 @@
     },
     {
       "artist": "Michael McDaniel & Pat Sievert",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -647,7 +487,7 @@
     },
     {
       "artist": "Rage Against the Tool: Rage Against the Machine + TOOL Tributes (Down Rodeo & IONS)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
@@ -657,7 +497,7 @@
     },
     {
       "artist": "Brother Hyde (Ascend Lounge)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-19"
       ],
