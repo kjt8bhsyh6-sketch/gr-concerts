@@ -57,30 +57,6 @@ DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.crowdwork.com/e/je
 URL:https://www.crowdwork.com/e/jellybean-station-improv-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-07-celtic-angels-christmas@gr-concerts
-DTSTAMP:20261102T120000Z
-DTSTART;TZID=America/Detroit:20261207T193000
-DTEND;TZID=America/Detroit:20261207T223000
-SUMMARY:Celtic Angels Christmas
-LOCATION:Holland Civic Center Place\, Grand Rapids\, MI
-DESCRIPTION:Celtic\, 7:30 PM. Tickets/info: https://hollandciviccenter.com
- /event/celtic-angels-christmas/ (confirm details with the venue)
-URL:https://hollandciviccenter.com/event/celtic-angels-christmas/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-07-gvsu-university-arts-chorale-holiday-concert@gr-concerts
-DTSTAMP:20261203T120000Z
-DTSTART;TZID=America/Detroit:20261207T193000
-DTEND;TZID=America/Detroit:20261207T223000
-SUMMARY:GVSU University Arts Chorale Holiday Concert
-LOCATION:GVSU Cook Dewitt Center\, Grand Rapids\, MI
-DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.gvsu.edu/mtd/modul
- e/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/572f92d3-68f1-4dd1-8140-8386
- aff74fbf (confirm details with the venue)
-URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
- vent/572f92d3-68f1-4dd1-8140-8386aff74fbf
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-08-jeff-daniels@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261208T193000
@@ -2052,6 +2028,21 @@ URL:https://www.ticketmaster.com/six-touring-grand-rapids-michigan-01-13-2
  027/event/080064FDC7A6A74A
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-13-guest-artist-residency-dr-nathan-cheung-pi-fvr3xr@gr-concer
+ ts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270113T193000
+DTEND;TZID=America/Detroit:20270113T223000
+SUMMARY:Guest Artist Residency: Dr. Nathan Cheung\, piano – Solo Recital (
+ Sherman Van Solkema Recital Hall)
+LOCATION:GVSU Haas Center for Performing Arts\, Grand Rapids\, MI
+DESCRIPTION:Classical\, 7:30 PM. Tickets/info: https://www.gvsu.edu/mtd/mo
+ dule/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/36484df9-c8ef-4d82-b592-e
+ 3e3cff99877 (confirm details with the venue)
+URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
+ vent/36484df9-c8ef-4d82-b592-e3e3cff99877
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-14-broadway-grand-rapids-six@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270114T193000
@@ -3138,6 +3129,17 @@ DESCRIPTION:Tribute\, 8:00 PM. Tickets/info: https://gunlakecasino.com/eve
 URL:https://gunlakecasino.com/event/secondhand_news/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-05-brena-party-hits-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270205T210000
+DTEND;TZID=America/Detroit:20270206T000000
+SUMMARY:Brena – Party Hits (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/brena-7/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/brena-7/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-06-pop-scholars-improv-comedy-feb-6@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20270206T200000
@@ -3551,6 +3553,17 @@ URL:https://www.ticketmaster.com/chubby-checker-new-buffalo-michigan-02-13
  -2027/event/040065388D855946
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-13-double-wide-ride-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270213T210000
+DTEND;TZID=America/Detroit:20270214T000000
+SUMMARY:Double Wide Ride (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Country\, 9:00 PM. Tickets/info: https://gunlakecasino.com/eve
+ nt/double-wide-ride/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/double-wide-ride/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-14-tate-butts-the-something-to-believe-in-tour@gr-concerts
 DTSTAMP:20261112T120000Z
 DTSTART;TZID=America/Detroit:20270214T183000
@@ -3706,6 +3719,17 @@ LOCATION:St. Cecilia Music Center\, Grand Rapids\, MI
 DESCRIPTION:Classical\, 7:30 PM. Tickets/info: https://www.grcc.edu/school
  s-departments/music/ensembles (confirm details with the venue)
 URL:https://www.grcc.edu/schools-departments/music/ensembles
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-the-rock-show-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270219T210000
+DTEND;TZID=America/Detroit:20270220T000000
+SUMMARY:The Rock Show (131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 9:00 PM. Tickets/info: https://gunlakecasino.com/event/
+ the-rock-show-4/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-rock-show-4/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-20-buffalo-traffic-jam-pictures-of-you-tour@gr-concerts
@@ -3969,6 +3993,17 @@ URL:https://www.etix.com/ticket/p/98032647/josh-ross-big-bad-mood-tour-gra
  nd-rapids-the-intersection-elevation
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-26-p-s-dump-your-boyfriend-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270226T210000
+DTEND;TZID=America/Detroit:20270227T000000
+SUMMARY:P.S. Dump Your Boyfriend (131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/ps_dump_your_boyfriend/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/ps_dump_your_boyfriend/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-27-gr-symphony-celebrating-beethoven@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270227T190000
@@ -4148,14 +4183,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-04-calvin-orchestra-concerto-tour-concert@gr-concerts
 DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20270304T190000
-DTEND;TZID=America/Detroit:20270304T220000
+DTSTART;TZID=America/Detroit:20270304T193000
+DTEND;TZID=America/Detroit:20270304T223000
 SUMMARY:Calvin Orchestra Concerto Tour Concert
-LOCATION:Calvin University Chapel\, Grand Rapids\, MI
-DESCRIPTION:Orchestral\, 7:00 PM. Tickets/info: https://calvin.edu/events/
- orchestra-concerto-tour-concert-1804204800 (confirm details with the venu
- e)
-URL:https://calvin.edu/events/orchestra-concerto-tour-concert-1804204800
+LOCATION:Covenant Fine Arts Center (Calvin University)\, Grand Rapids\, MI
+DESCRIPTION:Orchestral\, 7:30 PM. Tickets/info: https://calvin.edu/events/
+ orchestra-concerto-concert-calvin-community-symphony-1804206600 (confirm 
+ details with the venue)
+URL:https://calvin.edu/events/orchestra-concerto-concert-calvin-community-
+ symphony-1804206600
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-05-gr-symphony-coffee-with-marcelo-mary-beth-168re4@gr-concert
@@ -4314,6 +4350,17 @@ LOCATION:Midtown GR (at Studio Park)\, Grand Rapids\, MI
 DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.themidtowngr.com/s
  hows-events/detail/River-City-Improv (confirm details with the venue)
 URL:https://www.themidtowngr.com/shows-events/detail/River-City-Improv
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-brena-party-hits-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270306T210000
+DTEND;TZID=America/Detroit:20270307T000000
+SUMMARY:Brena – Party Hits (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/brena/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/brena/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-07-tobymac-hits-deep-tour-2027-with-jeremy-ca-nt4z77@gr-concer
@@ -4971,6 +5018,19 @@ DESCRIPTION:Rock\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p/61
  th the venue)
 URL:https://www.etix.com/ticket/p/61939875/gyasi-grand-rapids-the-intersec
  tion-the-stache
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-03-gin-blossoms@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270403T210000
+DTEND;TZID=America/Detroit:20270404T000000
+SUMMARY:Gin Blossoms
+LOCATION:Four Winds Silver Creek Event Center\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 9:00 PM. Tickets/info: https://www.ticketmaster.com/gin
+ -blossoms-new-buffalo-michigan-04-03-2027/event/04006581B09548F1 (confirm
+  details with the venue)
+URL:https://www.ticketmaster.com/gin-blossoms-new-buffalo-michigan-04-03-2
+ 027/event/04006581B09548F1
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-06-vlad-holiday-wilson-ave@gr-concerts
@@ -6088,6 +6148,19 @@ LOCATION:Grand Rapids Civic Theatre\, Grand Rapids\, MI
 DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.grct.org/lesmiser
  ables/ (confirm details with the venue)
 URL:https://www.grct.org/lesmiserables/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-04-jewel-an-evening-with-jewel@gr-concerts
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/Detroit:20270604T210000
+DTEND;TZID=America/Detroit:20270605T000000
+SUMMARY:Jewel – An Evening with Jewel
+LOCATION:Four Winds Silver Creek Event Center\, Grand Rapids\, MI
+DESCRIPTION:Folk\, 9:00 PM. Tickets/info: https://www.ticketmaster.com/jew
+ el-an-evening-with-jewel-new-buffalo-michigan-06-04-2027/event/040065818D
+ 642B28 (confirm details with the venue)
+URL:https://www.ticketmaster.com/jewel-an-evening-with-jewel-new-buffalo-m
+ ichigan-06-04-2027/event/040065818D642B28
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-10-pizza-bagels-jewish-theatre-grand-rapids-j-nx8pr@gr-concert

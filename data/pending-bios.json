@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07",
-  "count": 173,
+  "generated": "2026-12-08",
+  "count": 174,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -1096,6 +1096,17 @@
       "added": "2026-10-22"
     },
     {
+      "artist": "Brena – Party Hits (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-02-05",
+        "2027-03-06"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/brena-7/",
+      "added": "2026-12-08"
+    },
+    {
       "artist": "Smells Like Nirvana (with Dead Original)",
       "week": "later",
       "dates": [
@@ -1381,8 +1392,8 @@
       "dates": [
         "2027-03-04"
       ],
-      "venue": "Calvin University Chapel",
-      "link": "https://calvin.edu/events/orchestra-concerto-tour-concert-1804204800",
+      "venue": "Covenant Fine Arts Center (Calvin University)",
+      "link": "https://calvin.edu/events/orchestra-concerto-concert-calvin-community-symphony-1804206600",
       "added": "2026-10-23"
     },
     {
