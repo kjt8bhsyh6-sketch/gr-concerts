@@ -151,3 +151,11 @@ All three pages (Concerts, Sports, Seasonal) share one picker in `date-range.js`
   - **Brevo (legacy, not in use)**: used only if `BREVO_API_KEY` is set and neither the Gmail relay nor Mailjet secrets are.
   - **PREVIEW (no secrets)**: link is shown on screen and logged, not emailed. Insecure — do not merge to main while in preview mode.
   - Deliverability note: without our own domain there's no DKIM/SPF alignment for mail.grokbot.com, so some messages may land in spam. A ~$10–12/yr domain (e.g. .com at Cloudflare Registrar at-cost) would let us authenticate the domain and also unlock Resend (3,000/mo free), MailerSend, SMTP2GO, Postmark, or Cloudflare Email Service.
+
+## v1.3 redesign: which scripts build the pages (test site, PR #38)
+
+On this branch `index.html`, `sports.html` and `seasonal.html` are built by `grh-render.js` (draws the page from the data files) and `grh-ui.js` (filters, tabs, menus). Only the week or date window being shown is drawn; the rest is built when you open it or press Show more. Editing listings in `concerts.js`, `sports.js` and `seasonal.js` works the same as before. The older `app.js`, `sports-app.js`, `seasonal-app.js` and `pane.js` are still in the repo, no longer loaded by these three pages. Deleting them needs Bill's yes.
+
+**Summary lines (`summaries.js`).** The one-line summary under a title is found by the title with case, accents, punctuation, dashes and extra spaces ignored, so "Wicked – Live!" and "wicked live" find the same line. A different wording does not match; the page then falls back to the genre or pattern line, never a guess. When a title changes in `concerts.js`, change the matching key in `summaries.js` too.
+
+**Tests.** `node --test scripts/test-*.js` runs all of them, including `test-grh-render.js` and `test-grh-ui.js` for the new page scripts.

@@ -2316,3 +2316,9 @@
       .command-zone.m-sheet .date-inputs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
       .command-zone.m-sheet .date-inputs .field-stack, .command-zone.m-sheet .date-inputs input { min-width: 0; width: 100%; box-sizing: border-box; }
     }
+
+/* No-JS fallback (listings are built by script) */
+.noscript-box { padding: 24px 0; max-width: 40rem; }
+.noscript-box ul { padding-left: 1.2rem; }
+.noscript-box li { margin: 0 0 10px; }
+.noscript-box a { display: inline-block; min-height: 44px; line-height: 44px; }

@@ -10,8 +10,13 @@
   var page = D.page;
   var esc = D.h;
   var TODAY = D.today;
-  var view = document.querySelector('.view');
-  if (!view) return;
+
+  // Escape a value for use inside a quoted CSS attribute selector (hash links and ids come from the URL).
+  function cssEsc(v) {
+    var s = String(v == null ? '' : v);
+    if (window.CSS && typeof CSS.escape === 'function') return CSS.escape(s);
+    return s.replace(/[^a-zA-Z0-9_\u00a0-\uffff-]/g, '\\$&');
+  }
 
   // ---- Toast ----
   var toastTimer = null;
@@ -35,12 +40,66 @@
   }
   var STOPWORDS = /^(a|an|the|at|in|on|of|for|to|tonight|today)$/;
   function queryTokens(raw) {
-    var q = norm(raw);
+  var q = norm(raw);
     if (!q) return [];
     var parts = q.split(' ').filter(Boolean);
     var filtered = parts.filter(function (w) { return !STOPWORDS.test(w); });
     return filtered.length ? filtered : parts;
   }
+
+  // ---- Pure filter / count / date-window logic (no DOM; exported for tests as window.GRH_LOGIC) ----
+  // f = { key: 'venue'|'team'|'type'|'', val, genre, onlyNew, mine }
+  function rowMatchesBase(it, f, toks) {
+    if (toks.length) {
+      var blob = it._ns || (it._ns = norm(it.search));
+      for (var i = 0; i < toks.length; i++) if (blob.indexOf(toks[i]) === -1) return false;
+    }
+    if (f.key && f.val && it[f.key] !== f.val) return false;
+    if (f.genre) {
+      var eg = it.genre || '';
+      var g = f.genre;
+      if (eg !== g && !((g === 'Classical' || g === 'Orchestral') && (eg === 'Classical' || eg === 'Orchestral'))) return false;
+    }
+    if (f.onlyNew && !it.isNew) return false;
+    if (f.mine) {
+      if (!(window.Marks && Marks.match(it.id, f.mine))) return false;
+    }
+    return true;
+  }
+  function rowInRange(it, rg) {
+    if (!rg) return true;
+    if (it.kind === 'note') return false; // off-season notes have no date
+    var start = it.date ? (it.kind === 'seasonal' ? it.sort : it.date) : '';
+    if (!start) return false;
+    var end = it.endDate || start;
+    return start <= rg.to && end >= rg.from;
+  }
+  function tally(rows, f, toks, rg) {
+    var counts = { this: 0, next: 0, later: 0 };
+    var rangeTotal = 0;
+    rows.forEach(function (it) {
+      var okBase = rowMatchesBase(it, f, toks);
+      if (!okBase) return;
+      if (page === 'seasonal') {
+        (it.weeks || []).forEach(function (w) { if (w in counts) counts[w]++; });
+      } else if (it.wk in counts) {
+        counts[it.wk]++;
+      }
+      if (rowInRange(it, rg)) rangeTotal++;
+    });
+    return { counts: counts, rangeTotal: rangeTotal };
+  }
+  function panelList(rows, key, f, toks, rg) {
+    return rows.filter(function (it) {
+      if (!rowMatchesBase(it, f, toks) || !rowInRange(it, rg)) return false;
+      if (page === 'seasonal') return key === 'all' || (it.weeks || []).indexOf(key) !== -1;
+      return it.wk === key;
+    });
+  }
+  var LOGIC = window.GRH_LOGIC = { norm: norm, queryTokens: queryTokens, rowMatchesBase: rowMatchesBase, rowInRange: rowInRange, tally: tally, panelList: panelList, cssEsc: cssEsc };
+
+  var view = document.querySelector('.view');
+  if (!view) return;
 
   function fmtShort(d) {
     var p = String(d).split('-').map(Number);
@@ -107,7 +166,7 @@
     ].concat(st, [
       'LOCATION:' + icsEsc(item.venue + ', Grand Rapids, MI'),
       'DESCRIPTION:' + icsEsc(desc)
-    ], item.ticket.href && item.ticket.href !== '#' ? ['URL:' + item.ticket.href] : [], [
+    ], item.ticket.href && item.ticket.href !== '#' ? ['URL:' + String(item.ticket.href).replace(/[\r\n]/g, '')] : [], [
       'END:VEVENT', 'END:VCALENDAR'
     ]);
     return lines.map(fold).join('\r\n') + '\r\n';
@@ -152,14 +211,16 @@
   }
   function syncPickUI(id) {
     var cur = markState(id);
-    document.querySelectorAll('button[data-pick][data-id="' + id + '"]').forEach(function (btn) {
+    document.querySelectorAll('button[data-pick][data-id="' + cssEsc(id) + '"]').forEach(function (btn) {
       var kind = btn.dataset.pick;
       var on = cur === kind;
       btn.setAttribute('aria-pressed', String(on));
       btn.classList.toggle('on', on);
       btn.textContent = markLabel(kind, on);
+      // the accessible name starts with the visible words (WCAG 2.5.3)
+      btn.setAttribute('aria-label', markLabel(kind, on) + ': ' + (btn.dataset.title || ''));
     });
-    document.querySelectorAll('.show-item[data-id="' + id + '"]').forEach(function (item) {
+    document.querySelectorAll('.show-item[data-id="' + cssEsc(id) + '"]').forEach(function (item) {
       item.classList.toggle('mark-going', cur === 'going');
       item.classList.toggle('mark-interested', cur === 'interested');
       var slot = item.querySelector('.pick-slot');
@@ -189,19 +250,19 @@
       html += '<button type="button" class="menu-item" data-toggle-liner="' + lid + '" aria-label="' + detLabel + ' for ' + a + '">' + detLabel + '</button><div class="menu-divider"></div>';
     }
     if (!isNote) {
-      html += '<button type="button" class="menu-item b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="Mark ' + a + ' as Going">' + markLabel('going', cur === 'going') + '</button>' +
-        '<button type="button" class="menu-item b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="Mark ' + a + ' as Interested">' + markLabel('interested', cur === 'interested') + '</button>';
+      html += '<button type="button" class="menu-item b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + esc(markLabel('going', cur === 'going')) + ': ' + a + '">' + markLabel('going', cur === 'going') + '</button>' +
+        '<button type="button" class="menu-item b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + esc(markLabel('interested', cur === 'interested')) + ': ' + a + '">' + markLabel('interested', cur === 'interested') + '</button>';
     }
     html += '<button type="button" class="menu-item b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + '">Share</button>';
     if (!isNote) {
       html += '<div class="menu-divider"></div>' +
-        '<button type="button" class="menu-item b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add ' + a + ' to Apple Calendar">Add to Apple Calendar</button>' +
-        '<a class="menu-item b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add ' + a + ' to Google Calendar">Add to Google Calendar</a>';
+        '<button type="button" class="menu-item b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add to Apple Calendar: ' + a + '">Add to Apple Calendar</button>' +
+        '<a class="menu-item b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar: ' + a + '">Add to Google Calendar</a>';
     }
     if (item.venue) {
       html += '<div class="menu-divider"></div>' +
-        '<a class="menu-item" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Map (Google) for ' + esc(item.venue) + ' (' + a + ')">Maps (Google)</a>' +
-        '<a class="menu-item" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Map (Apple) for ' + esc(item.venue) + ' (' + a + ')">Maps (Apple)</a>';
+        '<a class="menu-item" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Google): ' + esc(item.venue) + ' (' + a + ')">Maps (Google)</a>' +
+        '<a class="menu-item" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Apple): ' + esc(item.venue) + ' (' + a + ')">Maps (Apple)</a>';
     }
     pop.innerHTML = html;
     pop.dataset.filled = '1';
@@ -228,8 +289,8 @@
     var placeHTML = '';
     if (item.venue) {
       var maps = '<div class="maps-row">' +
-        '<a class="btn-quiet" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Map (Google) for ' + esc(item.venue) + ' (' + a + ')">Maps (Google)</a>' +
-        '<a class="btn-quiet" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Map (Apple) for ' + esc(item.venue) + ' (' + a + ')">Maps (Apple)</a>' +
+        '<a class="btn-quiet" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Google): ' + esc(item.venue) + ' (' + a + ')">Maps (Google)</a>' +
+        '<a class="btn-quiet" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Apple): ' + esc(item.venue) + ' (' + a + ')">Maps (Apple)</a>' +
         '</div>';
       placeHTML = '<div><span class="fact-label">' + (item.kind === 'seasonal' ? 'Location' : 'Venue') + '</span><p class="fact-value">' + esc(item.venue) + '</p>' + maps + '</div>';
     }
@@ -245,15 +306,17 @@
 
     var tl = esc(item.ticketLabel || 'Tickets');
     var relAttr = item.ticket.affiliate ? 'noopener sponsored' : 'noopener';
-    var acts = '<a class="btn-primary primary" href="' + esc(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + tl + ' for ' + a + ' (detail)">' + tl + '</a>';
+    var acts = item.ticket.ok
+      ? '<a class="btn-primary primary" href="' + esc(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + tl + ' for ' + a + ' (detail)">' + tl + '</a>'
+      : '';
     if (!isNote) {
-      acts += '<button type="button" class="btn-going b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="Mark ' + a + ' as Going (detail)">' + markLabel('going', cur === 'going') + '</button>' +
-        '<button type="button" class="btn-interested b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="Mark ' + a + ' as Interested (detail)">' + markLabel('interested', cur === 'interested') + '</button>';
+      acts += '<button type="button" class="btn-going b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + esc(markLabel('going', cur === 'going')) + ': ' + a + ' (detail)">' + markLabel('going', cur === 'going') + '</button>' +
+        '<button type="button" class="btn-interested b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + esc(markLabel('interested', cur === 'interested')) + ': ' + a + ' (detail)">' + markLabel('interested', cur === 'interested') + '</button>';
     }
     acts += '<button type="button" class="btn-quiet b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + ' (detail)">Share</button>';
     if (!isNote) {
-      acts += '<button type="button" class="btn-quiet b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add ' + a + ' to Apple Calendar (detail)">Add to Apple Calendar</button>' +
-        '<a class="btn-quiet b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add ' + a + ' to Google Calendar (detail)">Add to Google Calendar</a>';
+      acts += '<button type="button" class="btn-quiet b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add to Apple Calendar: ' + a + ' (detail)">Add to Apple Calendar</button>' +
+        '<a class="btn-quiet b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar: ' + a + ' (detail)">Add to Google Calendar</a>';
     }
     acts += D.ftcHTML(item.ticket, 'liner-ftc');
 
@@ -290,28 +353,26 @@
   var newChk = view.querySelector('[data-filter="new"]');
   var clearBtn = view.querySelector('[data-clear]');
   var resultCount = view.querySelector('.result-count');
+  var liveCount = view.querySelector('#result-live');
+  var lastLive = '';
   var filterEmpty = view.querySelector('[data-filter-empty]');
   var tabs = Array.prototype.slice.call(view.querySelectorAll('.time-tab'));
-  var panels = Array.prototype.slice.call(view.querySelectorAll('.week-panel'));
+  var panelEls = {};
+  Array.prototype.forEach.call(view.querySelectorAll('.week-panel'), function (pn) { panelEls[pn.dataset.weekPanel] = pn; });
+  var ROWS = D.rows;
+  var pstate = {};
   var rFrom = view.querySelector('#r-from');
   var rTo = view.querySelector('#r-to');
   var rangeChips = Array.prototype.slice.call(view.querySelectorAll('[data-range-from]'));
   var goBtn = view.querySelector('[data-range-go]');
   var backBtn = view.querySelector('[data-range-back]');
   var activeBadge = view.querySelector('[data-filter-active]');
-  var batches = Array.prototype.slice.call(view.querySelectorAll('[data-batch]'));
   var quickTiles = Array.prototype.slice.call(view.querySelectorAll('[data-quick-from]'));
   var weekTiles = Array.prototype.slice.call(view.querySelectorAll('[data-tile-week]'));
   var gchips = Array.prototype.slice.call(view.querySelectorAll('.gchip'));
   var chipTarget = page === 'concerts' ? genre : f1;
   var datesPop = view.querySelector('.dates-pop');
   var datesBtn = view.querySelector('.dates-pop-btn');
-
-  batches.forEach(function (b) { b._revealed = 0; b._expanded = false; });
-
-  // Cache normalized search strings on each row
-  var allRows = Array.prototype.slice.call(view.querySelectorAll('.show-item'));
-  allRows.forEach(function (el) { el._normSearch = norm(el.dataset.search || ''); });
 
   function anyFilterOn() {
     return Boolean(
@@ -323,42 +384,52 @@
     );
   }
 
-  function matchesBase(el, toks) {
-    if (toks.length) {
-      var blob = el._normSearch || '';
-      for (var i = 0; i < toks.length; i++) {
-        if (blob.indexOf(toks[i]) === -1) return false;
-      }
-    }
-    if (f1 && f1.value) {
-      var key = f1.dataset.filter;
-      if (el.dataset[key] !== f1.value) return false;
-    }
-    if (genre && genre.value) {
-      var g = genre.value;
-      var eg = el.dataset.genre || '';
-      if (eg !== g && !((g === 'Classical' || g === 'Orchestral') && (eg === 'Classical' || eg === 'Orchestral'))) {
-        return false;
-      }
-    }
-    if (newChk && newChk.checked && el.dataset.new !== 'true') return false;
-    if (mine && mine.value) {
-      if (window.Marks) {
-        if (!Marks.match(el.dataset.id, mine.value)) return false;
-      } else {
-        return false;
-      }
-    }
-    return true;
+  function filterState() {
+    return {
+      key: f1 ? f1.dataset.filter : '',
+      val: f1 ? f1.value : '',
+      genre: genre ? genre.value : '',
+      onlyNew: Boolean(newChk && newChk.checked),
+      mine: mine ? mine.value : ''
+    };
   }
 
-  function matchesRange(el, rg) {
-    if (!rg) return true;
-    if (el.dataset.kind === 'note') return false; // off-season notes have no date
-    var start = el.dataset.date || el.dataset.sort || '';
-    var end = el.dataset.end || start;
-    if (!start) return false;
-    return start <= rg.to && end >= rg.from;
+  // ---- On-demand panels: only the window being shown is built; later day groups come in chunks ----
+  function showPanel(key, list, filtered) {
+    var el = panelEls[key];
+    if (!el) return;
+    el.hidden = false;
+    var sig = (filtered ? 'f' : 'n') + '|' + list.length + '|' + list.map(function (it) { return it.id; }).join(',');
+    var st = pstate[key];
+    if (st && st.sig === sig) return;
+    var r = D.renderPanel(key, list, { filtered: filtered });
+    el.innerHTML = r.html;
+    pstate[key] = { sig: sig, chunks: r.chunks, revealed: 0, total: r.total };
+  }
+  function clearPanel(key) {
+    var el = panelEls[key];
+    if (!el) return;
+    el.hidden = true;
+    if (pstate[key]) { el.innerHTML = ''; delete pstate[key]; }
+  }
+  function revealNext(key, focus) {
+    var st = pstate[key], el = panelEls[key];
+    if (!st || !el || st.revealed >= st.chunks.length) return false;
+    var ch = st.chunks[st.revealed++];
+    var batch = el.querySelector('[data-batch]');
+    if (!batch) return false;
+    batch.insertAdjacentHTML('beforeend', ch.html);
+    var btn = el.querySelector('[data-show-more]');
+    var meta = btn && btn.querySelector('.show-more-meta');
+    if (meta) meta.textContent = '(' + ch.through + ' of ' + st.total + ' shown)';
+    var row = el.querySelector('.show-more-row');
+    var added = batch.lastElementChild;
+    if (st.revealed >= st.chunks.length && row && row.parentNode) row.parentNode.removeChild(row);
+    if (focus && added) {
+      var first = added.querySelector('.show-item .show-title-btn');
+      if (first) first.focus({ preventScroll: true });
+    }
+    return true;
   }
 
   function syncQuickAndTiles() {
@@ -385,60 +456,16 @@
 
   function update() {
     var toks = q ? queryTokens(q.value) : [];
-    var counts = { this: 0, next: 0, later: 0 };
-    var rangeTotal = 0;
-
-    allRows.forEach(function (el) {
-      var okBase = matchesBase(el, toks);
-      var ok = okBase && matchesRange(el, V.range);
-      el.hidden = !ok;
-      var panel = el.closest('.week-panel');
-      var pw = panel ? panel.dataset.weekPanel : '';
-      if (page === 'seasonal') {
-        if (okBase && (pw === 'this' || pw === 'next' || pw === 'later')) counts[pw]++;
-        if (ok && pw === 'all') rangeTotal++;
-      } else {
-        if (okBase && (pw === 'this' || pw === 'next' || pw === 'later')) counts[pw]++;
-        if (ok) rangeTotal++;
-      }
-    });
-
+    var f = filterState();
+    var t = LOGIC.tally(ROWS, f, toks, V.range);
+    var counts = t.counts;
+    var rangeTotal = t.rangeTotal;
     var filtered = anyFilterOn() || Boolean(V.range);
-    batches.forEach(function (b) {
-      var chunks = Array.prototype.slice.call(b.querySelectorAll('.batch-chunk'));
-      var shownThrough = 0;
-      chunks.forEach(function (ch, i) {
-        var show = b._expanded || filtered || i < b._revealed;
-        ch.hidden = !show;
-        if (show) shownThrough = parseInt(ch.dataset.through, 10) || 0;
-      });
-      var allOut = b._revealed >= chunks.length;
-      b.hidden = !(b._revealed > 0 || b._expanded || filtered);
-      var panel = b.closest('.week-panel');
-      var row = panel && panel.querySelector('.show-more-row');
-      var btn = panel && panel.querySelector('[data-show-more]');
-      if (row) row.hidden = allOut || b._expanded || filtered || Boolean(V.range) || V.active !== panel.dataset.weekPanel;
-      var meta = btn && btn.querySelector('.show-more-meta');
-      if (meta && !btn.dataset.baseShown) {
-        var m = meta.textContent.match(/\((\d+) of/);
-        btn.dataset.baseShown = m ? m[1] : '';
-      }
-      var shownN = shownThrough || (btn && parseInt(btn.dataset.baseShown, 10)) || 0;
-      if (meta && shownN) meta.textContent = '(' + shownN + ' of ' + btn.dataset.total + ' shown)';
-    });
 
-    // Day/season group visibility and counts
-    view.querySelectorAll('.day-group').forEach(function (dg) {
-      var vis = dg.querySelectorAll('.show-item:not([hidden])').length;
-      var inBatch = Boolean(dg.closest('[data-batch]'));
-      var ch = dg.closest('.batch-chunk');
-      var hiddenByBatch = inBatch && ch && ch.hidden && !filtered;
-      dg.hidden = vis === 0 || hiddenByBatch;
-      var c = dg.querySelector('.day-count');
-      if (c) {
-        var n = c.dataset.noun || V.noun1;
-        c.textContent = vis + ' ' + (vis === 1 ? n : n + 's');
-      }
+    D.panelKeys.forEach(function (key) {
+      var visible = V.range ? (page === 'seasonal' ? key === 'all' : key !== 'all') : key === V.active;
+      if (visible) showPanel(key, LOGIC.panelList(ROWS, key, f, toks, V.range), filtered);
+      else clearPanel(key);
     });
 
     // Week tabs: update counts, hide zero tabs (unless currently active under filters)
@@ -451,32 +478,25 @@
       tab.hidden = cnt === 0 && (w !== V.active || !filtered);
     });
 
-    // Week panels
-    panels.forEach(function (pn) {
-      if (V.range) {
-        pn.hidden = page === 'seasonal' ? pn.dataset.weekPanel !== 'all' : false;
-      } else {
-        pn.hidden = pn.dataset.weekPanel !== V.active;
-      }
-    });
-
     var anyF = anyFilterOn();
     var activeCount = V.range ? rangeTotal : (counts[V.active] || 0);
     if (filterEmpty) filterEmpty.hidden = !((anyF || V.range) && activeCount === 0);
 
     var labels = { this: 'This Week', next: 'Next Week', later: 'Later' };
-    if (resultCount) {
-      if (V.range) {
-        resultCount.textContent = 'Showing ' + rangeTotal + ' ' + (rangeTotal === 1 ? V.noun1 : V.noun) +
-          (V.range.from === V.range.to
-            ? ' on ' + fmtShort(V.range.from)
-            : (V.range.to >= '2099-01-01'
-              ? ' from ' + fmtShort(V.range.from) + ' on'
-              : ' from ' + fmtShort(V.range.from) + ' to ' + fmtShort(V.range.to)));
-      } else {
-        resultCount.textContent = 'Showing ' + activeCount + ' ' + (activeCount === 1 ? V.noun1 : V.noun) + ' · ' + labels[V.active];
-      }
+    var msg;
+    if (V.range) {
+      msg = 'Showing ' + rangeTotal + ' ' + (rangeTotal === 1 ? V.noun1 : V.noun) +
+        (V.range.from === V.range.to
+          ? ' on ' + fmtShort(V.range.from)
+          : (V.range.to >= '2099-01-01'
+            ? ' from ' + fmtShort(V.range.from) + ' on'
+            : ' from ' + fmtShort(V.range.from) + ' to ' + fmtShort(V.range.to)));
+    } else {
+      msg = 'Showing ' + activeCount + ' ' + (activeCount === 1 ? V.noun1 : V.noun) + ' · ' + labels[V.active];
     }
+    if (resultCount) resultCount.textContent = msg;
+    // Spoken copy sits outside the chapter bar (hidden on phones and at high zoom); only changes are announced.
+    if (liveCount && msg !== lastLive) { lastLive = msg; liveCount.textContent = msg; }
 
     if (activeBadge) {
       var nOn = (q && q.value.trim() ? 1 : 0) + (f1 && f1.value ? 1 : 0) + (genre && genre.value ? 1 : 0) +
@@ -515,7 +535,13 @@
     });
   });
 
-  [q, f1, genre, mine, newChk].forEach(function (el) {
+  var qTimer = 0;
+  if (q) {
+    // typing is debounced so a long search does not rebuild the list on every key
+    q.addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(update, 140); });
+    q.addEventListener('change', function () { clearTimeout(qTimer); update(); });
+  }
+  [f1, genre, mine, newChk].forEach(function (el) {
     if (!el) return;
     el.addEventListener('input', update);
     el.addEventListener('change', update);
@@ -589,18 +615,11 @@
     });
   });
 
-  view.querySelectorAll('[data-show-more]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var panel = btn.closest('.week-panel');
-      var b = panel && panel.querySelector('[data-batch]');
-      if (!b) return;
-      var chunks = Array.prototype.slice.call(b.querySelectorAll('.batch-chunk'));
-      var next = chunks[b._revealed];
-      if (next) b._revealed++;
-      update();
-      var first = next && next.querySelector('.show-item .show-title-btn');
-      if (first) first.focus({ preventScroll: true });
-    });
+  view.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-show-more]');
+    if (!btn) return;
+    var panel = btn.closest('.week-panel');
+    if (panel) revealNext(panel.dataset.weekPanel, true);
   });
 
   // ---- Liner toggle, Marks, Share, ICS, GCal, Just Announced jump ----
@@ -619,36 +638,38 @@
     if (open) note.scrollIntoView({ block: 'nearest' });
   }
 
+  // Close a More menu; keyboard focus goes back to its summary button so it is not lost to the top of the page.
+  function closeMenu(det, refocus) {
+    if (!det || !det.open) return;
+    var had = det.contains(document.activeElement);
+    det.open = false;
+    if (refocus || had) {
+      var sm = det.querySelector('summary');
+      if (sm) sm.focus({ preventScroll: true });
+    }
+  }
+
   // Deep-link / profile pick / Just Announced opener (exposes GRPane.openId for profiles.js)
   function openId(id) {
-    if (!id) return false;
-    var row = view.querySelector('.show-item[data-id="' + id + '"]');
-    if (!row) return false;
-    var panel = row.closest('.week-panel');
-    var pw = panel ? panel.dataset.weekPanel : '';
+    if (!id || !Object.prototype.hasOwnProperty.call(D.itemsById, id)) return false;
+    var item = D.itemsById[id];
     if (V.range) {
       V.range = null;
       if (rFrom && rFrom.defaultValue) rFrom.value = rFrom.defaultValue;
       if (rTo && rTo.defaultValue) rTo.value = rTo.defaultValue;
     }
-    if (pw && pw !== 'all' && pw !== V.active) {
-      V.active = pw;
-    }
-    // If row is hidden by active filters, clear filters so the requested listing is reachable
-    if (row.hidden && anyFilterOn() && clearBtn) clearBtn.click();
-    // If inside a collapsed Show more batch, expand up to its chunk
-    var chunk = row.closest('.batch-chunk');
-    if (chunk) {
-      var b = chunk.closest('[data-batch]');
-      if (b) {
-        var chunks = Array.prototype.slice.call(b.querySelectorAll('.batch-chunk'));
-        var idx = chunks.indexOf(chunk);
-        if (idx >= b._revealed) b._revealed = idx + 1;
-      }
-    }
+    var key = page === 'seasonal'
+      ? ((item.weeks || []).indexOf(V.active) !== -1 ? V.active : (item.weeks || [])[0])
+      : item.wk;
+    if (!key) return false;
+    V.active = key;
+    // If the listing is filtered out, clear filters so the requested listing is reachable
+    if (anyFilterOn() && !LOGIC.rowMatchesBase(item, filterState(), q ? queryTokens(q.value) : []) && clearBtn) clearBtn.click();
     update();
-    // Re-query visible copy on seasonal
-    var targetRow = view.querySelector('.week-panel:not([hidden]) .show-item[data-id="' + id + '"]') || row;
+    var sel = '.week-panel:not([hidden]) .show-item[data-id="' + cssEsc(id) + '"]';
+    var targetRow = view.querySelector(sel);
+    while (!targetRow && revealNext(key, false)) targetRow = view.querySelector(sel);
+    if (!targetRow) return false;
     var lid = targetRow.dataset.liner;
     if (lid) toggleLiner(lid, true);
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -696,7 +717,7 @@
     var toggleBtn = t.closest('[data-toggle-liner]');
     if (toggleBtn) {
       var menu = toggleBtn.closest('details');
-      if (menu) menu.open = false;
+      closeMenu(menu, true);
       toggleLiner(toggleBtn.dataset.toggleLiner);
       return;
     }
@@ -720,7 +741,7 @@
     var shareBtn = t.closest('[data-share]');
     if (shareBtn) {
       var openMenu = shareBtn.closest('details');
-      if (openMenu) openMenu.open = false;
+      closeMenu(openMenu, true);
       var sid = shareBtn.dataset.share;
       var item = D.itemsById[sid];
       var url = D.siteUrl + '#' + sid;
@@ -743,7 +764,7 @@
     var icsBtn = t.closest('[data-ics]');
     if (icsBtn) {
       var menuIcs = icsBtn.closest('details');
-      if (menuIcs) menuIcs.open = false;
+      closeMenu(menuIcs, true);
       var it = D.itemsById[icsBtn.dataset.ics];
       if (it) downloadIcs(it);
       return;
@@ -763,7 +784,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      document.querySelectorAll('.more-menu[open]').forEach(function (det) { det.open = false; });
+      document.querySelectorAll('.more-menu[open]').forEach(function (det) { closeMenu(det, false); });
       if (datesPop && datesPop.open && !window.matchMedia('(max-width: 600px)').matches) {
         datesPop.open = false;
         if (datesBtn) datesBtn.focus();
@@ -942,7 +963,7 @@
       var disc = cz.querySelector('.filter-disclosure');
       var head = document.createElement('div');
       head.className = 'sheet-head';
-      head.innerHTML = '<h2 id="' + view.id + '-sheet-title">Filters</h2><button type="button" class="sheet-close" aria-label="Close filters">✕ Close</button>';
+      head.innerHTML = '<h2 id="' + view.id + '-sheet-title">Filters</h2><button type="button" class="sheet-close" aria-label="Close filters"><span aria-hidden="true">✕</span> Close</button>';
       disc.insertBefore(head, disc.firstChild);
 
       var panel = cz.querySelector('.filter-panel');
@@ -1245,6 +1266,7 @@
 
   function handleHash() {
     var raw = (location.hash || '').replace(/^#/, '');
+    try { raw = decodeURIComponent(raw); } catch (err) { /* keep the raw text; openId only accepts known ids */ }
     if (raw && /^(show|game|ev|note)-/.test(raw)) openId(raw);
   }
   handleHash();

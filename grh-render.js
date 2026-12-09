@@ -27,20 +27,22 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
+  // http(s) only, and no whitespace or control characters (a CR/LF in a URL could inject lines into an .ics file).
+  var URL_OK = /^https?:\/\/[^\s\u0000-\u001f\u007f]+$/i;
   function safeUrl(u) {
     var s = String(u == null ? '' : u).trim();
-    return /^https?:\/\//i.test(s) ? s : '#';
+    return URL_OK.test(s) ? s : '#';
   }
   function safeSource(u) {
     var s = String(u == null ? '' : u).trim();
-    return /^https?:\/\//i.test(s) ? s : '';
+    return URL_OK.test(s) ? s : '';
   }
   function sanitizeList(arr) {
     if (!arr || !arr.forEach) return;
     arr.forEach(function (x) {
       if (!x) return;
       ['link', 'affiliate'].forEach(function (k) {
-        if (x[k] && !/^https?:\/\//i.test(String(x[k]))) x[k] = '#';
+        if (x[k] && safeUrl(x[k]) === '#') x[k] = '#';
       });
     });
   }
@@ -190,9 +192,10 @@
   }
   function ticketInfo(title, link, affiliate) {
     var sym = isGRSymphony(title);
-    var aff = !sym && affiliate && /^https?:\/\//i.test(String(affiliate)) ? String(affiliate).trim() : '';
+    var aff = !sym && affiliate && safeUrl(affiliate) !== '#' ? safeUrl(affiliate) : '';
     var href = aff || safeUrl(link);
-    return { href: href, affiliate: Boolean(aff) };
+    // ok is false when there is no usable link: the page then shows no Tickets button instead of one that points at '#'.
+    return { href: href, affiliate: Boolean(aff), ok: href !== '#' };
   }
 
   // ---- Summary lookup (SUMMARIES global) ----
@@ -213,12 +216,25 @@
     }
     return false;
   }
+  // Keys in summaries.js match on a normalized form (case, accents, punctuation, dashes and spacing ignored),
+  // so a retitle that only changes those still finds its line. A different wording falls back to the pattern/genre line.
+  var SUM_IDX = {};
+  function sumGet(group, key) {
+    var m = SUM[group];
+    if (!m || key == null) return '';
+    if (Object.prototype.hasOwnProperty.call(m, key)) return m[key];
+    if (!SUM_IDX[group]) {
+      SUM_IDX[group] = {};
+      Object.keys(m).forEach(function (k) { var nk = normWords(k); if (nk && !SUM_IDX[group][nk]) SUM_IDX[group][nk] = m[k]; });
+    }
+    return SUM_IDX[group][normWords(key)] || '';
+  }
   function lookupSummary(kind, title, genreOrTeam, isSeasonalConcert) {
     var text = '';
     var fallback = false;
     if (kind === 'concert') {
-      if (SUM.concerts && SUM.concerts[title]) {
-        text = SUM.concerts[title];
+      if (sumGet('concerts', title)) {
+        text = sumGet('concerts', title);
       } else {
         fallback = true;
         if (SUM.patterns) {
@@ -228,20 +244,19 @@
             } catch (e) {}
           }
         }
-        if (!text && genreOrTeam && SUM.genres && SUM.genres[genreOrTeam]) {
-          text = SUM.genres[genreOrTeam];
+        if (!text && genreOrTeam && sumGet('genres', genreOrTeam)) {
+          text = sumGet('genres', genreOrTeam);
         }
       }
     } else if (kind === 'sport') {
-      if (SUM.teams && SUM.teams[genreOrTeam]) text = SUM.teams[genreOrTeam];
+      text = sumGet('teams', genreOrTeam);
     } else if (kind === 'note') {
-      if (SUM.notes && SUM.notes[genreOrTeam]) text = SUM.notes[genreOrTeam];
-      else if (SUM.teams && SUM.teams[genreOrTeam]) text = SUM.teams[genreOrTeam];
+      text = sumGet('notes', genreOrTeam) || sumGet('teams', genreOrTeam);
     } else if (kind === 'seasonal') {
-      if (SUM.seasonal && SUM.seasonal[title]) {
-        text = SUM.seasonal[title];
-      } else if (isSeasonalConcert && SUM.concerts && SUM.concerts[title]) {
-        text = SUM.concerts[title];
+      if (sumGet('seasonal', title)) {
+        text = sumGet('seasonal', title);
+      } else if (isSeasonalConcert && sumGet('concerts', title)) {
+        text = sumGet('concerts', title);
       } else {
         fallback = true;
         if (SUM.patterns) {
@@ -251,8 +266,8 @@
             } catch (e) {}
           }
         }
-        if (!text && isSeasonalConcert && genreOrTeam && SUM.genres && SUM.genres[genreOrTeam]) {
-          text = SUM.genres[genreOrTeam];
+        if (!text && isSeasonalConcert && genreOrTeam && sumGet('genres', genreOrTeam)) {
+          text = sumGet('genres', genreOrTeam);
         }
       }
     }
@@ -948,8 +963,10 @@
     return (
       '<div class="chapter-bar">' +
         '<nav class="time-tabs" aria-label="When (' + h(CFG.noun) + ')">' + tabs + '</nav>' +
-        '<p class="result-count" id="result-count" aria-live="polite" aria-atomic="true"></p>' +
-      '</div>'
+        '<p class="result-count" id="result-count"></p>' +
+      '</div>' +
+      // The spoken copy lives outside .chapter-bar, which is hidden on phones and at 320 px zoom (a hidden live region says nothing).
+      '<p class="sr-only" id="result-live" role="status" aria-live="polite" aria-atomic="true"></p>'
     );
   }
 
@@ -1080,8 +1097,7 @@
       item.team ? 'data-team="' + h(item.team) + '"' : '',
       item.type ? 'data-type="' + h(item.type) + '"' : '',
       item.season ? 'data-season="' + h(item.season) + '"' : '',
-      'data-new="' + (item.isNew ? 'true' : 'false') + '"',
-      'data-search="' + h(item.search) + '"'
+      'data-new="' + (item.isNew ? 'true' : 'false') + '"'
     ].filter(Boolean).join(' ');
 
     var timeCol = '';
@@ -1128,7 +1144,7 @@
             summaryHTML +
           '</div>' +
           '<div class="' + actionsCls + '">' +
-            '<a class="btn-primary primary" href="' + h(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + ticketAria + '">' + h(item.ticketLabel) + '</a>' +
+            (item.ticket.ok ? '<a class="btn-primary primary" href="' + h(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + ticketAria + '">' + h(item.ticketLabel) + '</a>' : '') +
             renderMoreMenu(item, lid, detailLabel) +
             ftcHTML(item.ticket, 'ftc-note') +
           '</div>' +
@@ -1178,135 +1194,111 @@
     return { order: order, map: map };
   }
 
-  function renderConcertLedger() {
-    var panels = ['this', 'next', 'later'].map(function (wk) {
-      var list = MODEL.items.filter(function (c) { return c.wk === wk; });
-      var isDef = wk === MODEL.defaultWeek;
-      if (!list.length) {
-        var msg = wk === 'this' ? 'No shows this week.' : (wk === 'next' ? 'No shows next week.' : 'Nothing listed later yet.');
-        return '<div class="week-panel" id="c-panel-' + wk + '" data-week-panel="' + wk + '"' + (isDef ? '' : ' hidden') + '>' +
-          '<div class="empty-box"><p>' + msg + '</p></div></div>';
-      }
-      var grp = groupByDay(list);
-      var keys = grp.order;
-      var cum = 0, cutIdx = 0;
+  // ---- Week panels: rendered on demand, only for the time window being shown ----
+  // grh-ui.js calls renderPanel(key, list, opts) with the rows that match the current filters for that window.
+  // The first batch of day groups is returned in html; later day groups come back as chunks that the UI adds
+  // when "Show more" is pressed, so the page never builds all listings at once.
+  var PANEL_PREFIX = page === 'concerts' ? 'c' : (page === 'sports' ? 'sp' : 'se');
+  var PANEL_KEYS = page === 'seasonal' ? ['this', 'next', 'later', 'all'] : ['this', 'next', 'later'];
+  function panelId(key) { return PANEL_PREFIX + '-panel-' + key; }
+  function panelShells() {
+    return PANEL_KEYS.map(function (k) {
+      return '<div class="week-panel" id="' + panelId(k) + '" data-week-panel="' + k + '" hidden></div>';
+    }).join('');
+  }
+  function emptyPanelHTML(key) {
+    var msg;
+    if (page === 'concerts') msg = key === 'this' ? 'No shows this week.' : (key === 'next' ? 'No shows next week.' : 'Nothing listed later yet.');
+    else if (page === 'sports') msg = key === 'this' ? 'No home games this week.' : (key === 'next' ? 'No home games next week.' : 'No home games later yet.');
+    else msg = 'No seasonal events ' + (key === 'this' ? 'this week.' : (key === 'next' ? 'next week.' : 'later yet.'));
+    return '<div class="empty-box"><p>' + msg + '</p></div>';
+  }
+
+  function dayLedger(list, key, noun, firstMin, notes) {
+    var grp = groupByDay(list);
+    var keys = grp.order;
+    var firstKeys = keys, restKeys = [];
+    if (firstMin && keys.length) {
+      var cum = 0;
       for (var i = 0; i < keys.length; i++) {
         cum += grp.map[keys[i]].length;
-        cutIdx = i;
-        if (cum >= 16) break;
-      }
-      var firstKeys = keys.slice(0, cutIdx + 1);
-      var restKeys = keys.slice(cutIdx + 1);
-      var firstN = firstKeys.reduce(function (s, k) { return s + grp.map[k].length; }, 0);
-
-      function dayBlock(k, hide) {
-        var rows = grp.map[k].map(function (c) { return renderRow(c, wk); }).join('');
-        return '<div class="day-group" data-day="' + h(k) + '"' + (hide ? ' hidden' : '') + '>' +
-          renderDayHeader(k, grp.map[k].length, 'show') + rows + '</div>';
-      }
-
-      var blocks = firstKeys.map(function (k) { return dayBlock(k, false); }).join('');
-      var moreHTML = '';
-      if (restKeys.length) {
-        var running = firstN;
-        var chunks = restKeys.map(function (k) {
-          running += grp.map[k].length;
-          return '<div class="batch-chunk" data-through="' + running + '" hidden>' + dayBlock(k, true) + '</div>';
-        }).join('');
-        moreHTML =
-          '<div class="more-batch" data-batch hidden>' + chunks + '</div>' +
-          '<div class="show-more-row">' +
-            '<button type="button" class="btn-show-more" data-show-more data-total="' + list.length + '">Show more shows <span class="show-more-meta">(' + firstN + ' of ' + list.length + ' shown)</span></button>' +
-          '</div>';
-      }
-      return '<div class="week-panel" id="c-panel-' + wk + '" data-week-panel="' + wk + '"' + (isDef ? '' : ' hidden') + '>' +
-        blocks + moreHTML + '</div>';
-    });
-    return panels.join('');
-  }
-
-  function renderSportsLedger() {
-    var panels = ['this', 'next', 'later'].map(function (wk) {
-      var list = MODEL.items.filter(function (g) { return g.wk === wk; });
-      var isDef = wk === MODEL.defaultWeek;
-      var grp = groupByDay(list);
-      var keys = grp.order;
-      var firstKeys = keys, restKeys = [];
-      if (wk === 'later' && keys.length) {
-        var cum = 0;
-        for (var i = 0; i < keys.length; i++) {
-          cum += grp.map[keys[i]].length;
-          if (cum >= 12) {
-            firstKeys = keys.slice(0, i + 1);
-            restKeys = keys.slice(i + 1);
-            break;
-          }
+        if (cum >= firstMin) {
+          firstKeys = keys.slice(0, i + 1);
+          restKeys = keys.slice(i + 1);
+          break;
         }
       }
-      function dayBlock(k, hide) {
-        var rows = grp.map[k].map(function (g) { return renderRow(g, wk); }).join('');
-        return '<div class="day-group" data-day="' + h(k) + '"' + (hide ? ' hidden' : '') + '>' +
-          renderDayHeader(k, grp.map[k].length, 'game') + rows + '</div>';
-      }
-      var blocks = firstKeys.map(function (k) { return dayBlock(k, false); }).join('');
-      var moreHTML = '';
-      if (restKeys.length) {
-        var firstN = firstKeys.reduce(function (s, k) { return s + grp.map[k].length; }, 0);
-        var total = list.length + (wk === 'later' ? MODEL.notes.length : 0);
-        var running = firstN;
-        var chunks = restKeys.map(function (k) {
-          running += grp.map[k].length;
-          return '<div class="batch-chunk" data-through="' + running + '" hidden>' + dayBlock(k, false) + '</div>';
-        }).join('');
-        moreHTML =
-          '<div class="more-batch" data-batch hidden>' + chunks + '</div>' +
-          '<div class="show-more-row">' +
-            '<button type="button" class="btn-show-more" data-show-more data-total="' + total + '">Show more games <span class="show-more-meta">(' + firstN + ' of ' + total + ' shown)</span></button>' +
-          '</div>';
-      }
-      var trailing = '';
-      if (wk === 'later' && MODEL.notes.length) {
-        trailing = '<div class="day-group" data-day="off">' +
-          renderDayHeader('off', MODEL.notes.length, 'team') +
-          MODEL.notes.map(function (n) { return renderRow(n, 'later'); }).join('') +
-          '</div>';
-      }
-      if (!blocks && !moreHTML && !trailing) {
-        var msg = wk === 'this' ? 'No home games this week.' : (wk === 'next' ? 'No home games next week.' : 'No home games later yet.');
-        blocks = '<div class="empty-box"><p>' + msg + '</p></div>';
-      }
-      return '<div class="week-panel" id="sp-panel-' + wk + '" data-week-panel="' + wk + '"' + (isDef ? '' : ' hidden') + '>' +
-        blocks + moreHTML + trailing + '</div>';
-    });
-    return panels.join('');
+    }
+    function dayBlock(k) {
+      var rows = grp.map[k].map(function (c) { return renderRow(c, key); }).join('');
+      return '<div class="day-group" data-day="' + h(k) + '">' + renderDayHeader(k, grp.map[k].length, noun) + rows + '</div>';
+    }
+    var noteN = notes ? notes.length : 0;
+    var total = list.length + noteN;
+    var firstN = firstKeys.reduce(function (n, k) { return n + grp.map[k].length; }, 0) + noteN;
+    var html = firstKeys.map(dayBlock).join('');
+    var chunks = [];
+    if (restKeys.length) {
+      // later day groups come in chunks of about 24 listings per "Show more" press
+      var running = firstN, buf = '', bufN = 0, bufIds = [];
+      var flush = function () {
+        if (!bufN) return;
+        chunks.push({ html: '<div class="batch-chunk">' + buf + '</div>', through: running, ids: bufIds });
+        buf = ''; bufN = 0; bufIds = [];
+      };
+      restKeys.forEach(function (k) {
+        running += grp.map[k].length;
+        buf += dayBlock(k);
+        bufN += grp.map[k].length;
+        grp.map[k].forEach(function (it) { bufIds.push(it.id); });
+        if (bufN >= 24) flush();
+      });
+      flush();
+      html += '<div class="more-batch" data-batch></div>' +
+        '<div class="show-more-row">' +
+          '<button type="button" class="btn-show-more" data-show-more data-total="' + total + '">Show more ' + noun + 's <span class="show-more-meta">(' + firstN + ' of ' + total + ' shown)</span></button>' +
+        '</div>';
+    }
+    if (noteN) {
+      html += '<div class="day-group" data-day="off">' + renderDayHeader('off', noteN, 'team') +
+        notes.map(function (n) { return renderRow(n, key); }).join('') + '</div>';
+    }
+    return { html: html, chunks: chunks, total: total, firstN: firstN };
   }
 
-  function renderSeasonalLedger() {
-    function seasonBlocks(list, wkKey) {
-      return SEASON_ORDER.map(function (sk) {
-        var lab = SEASON_LABEL[sk];
-        var rows = list.filter(function (e) { return e.seasonKey === sk; });
-        if (!rows.length) return '';
-        return (
-          '<div class="day-group season-group" data-season="' + h(lab) + '">' +
-            '<div class="day-header season-header">' +
-              '<div class="day-header-left"><div class="day-meta"><h2 class="day-weekday">' + h(lab) + '</h2></div></div>' +
-              '<span class="day-count" data-noun="event">' + rows.length + ' ' + (rows.length === 1 ? 'event' : 'events') + '</span>' +
-            '</div>' +
-            rows.map(function (e) { return renderRow(e, wkKey); }).join('') +
-          '</div>'
-        );
-      }).join('');
+  function seasonBlocks(list, key) {
+    return SEASON_ORDER.map(function (sk) {
+      var lab = SEASON_LABEL[sk];
+      var rows = list.filter(function (e) { return e.seasonKey === sk; });
+      if (!rows.length) return '';
+      return (
+        '<div class="day-group season-group" data-season="' + h(lab) + '">' +
+          '<div class="day-header season-header">' +
+            '<div class="day-header-left"><div class="day-meta"><h2 class="day-weekday">' + h(lab) + '</h2></div></div>' +
+            '<span class="day-count" data-noun="event">' + rows.length + ' ' + (rows.length === 1 ? 'event' : 'events') + '</span>' +
+          '</div>' +
+          rows.map(function (e) { return renderRow(e, key); }).join('') +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  // opts: { filtered: bool }. Returns { html, chunks, total, firstN }.
+  function renderPanel(key, list, opts) {
+    var filtered = Boolean(opts && opts.filtered);
+    if (!list.length) {
+      return { html: filtered || key === 'all' ? '' : emptyPanelHTML(key), chunks: [], total: 0, firstN: 0 };
     }
-    var panels = ['this', 'next', 'later'].map(function (wk) {
-      var list = MODEL.items.filter(function (e) { return e.weeks.indexOf(wk) !== -1; });
-      var isDef = wk === MODEL.defaultWeek;
-      var body = list.length ? seasonBlocks(list, wk) : '<div class="empty-box"><p>No seasonal events ' + (wk === 'this' ? 'this week.' : (wk === 'next' ? 'next week.' : 'later yet.')) + '</p></div>';
-      return '<div class="week-panel" id="se-panel-' + wk + '" data-week-panel="' + wk + '"' + (isDef ? '' : ' hidden') + '>' + body + '</div>';
-    });
-    // Deduplicated panel for Pick dates / range tiles
-    panels.push('<div class="week-panel" id="se-panel-all" data-week-panel="all" hidden>' + seasonBlocks(MODEL.items, 'all') + '</div>');
-    return panels.join('');
+    if (page === 'concerts') {
+      return dayLedger(list, key, 'show', filtered ? 40 : 16, null);
+    }
+    if (page === 'sports') {
+      var games = list.filter(function (x) { return x.kind !== 'note'; });
+      var notes = list.filter(function (x) { return x.kind === 'note'; });
+      return dayLedger(games, key, 'game', key === 'later' ? (filtered ? 40 : 12) : 0, notes);
+    }
+    var html = seasonBlocks(list, key);
+    return { html: html, chunks: [], total: list.length, firstN: list.length };
   }
 
   function renderFooterExtras() {
@@ -1348,8 +1340,8 @@
             '<h3>' + h(CFG.calHeading) + '</h3>' +
             '<p>' + h(CFG.calCopy) + '</p>' +
             '<div class="cal-buttons">' +
-              '<a id="sub-webcal" class="btn-primary" href="' + h(webcal) + '" aria-label="Subscribe to ' + h(CFG.noun) + ' in Apple or Outlook calendar">Apple / Outlook</a>' +
-              '<a id="sub-google" class="btn-quiet" href="' + h(gcalSub) + '" target="_blank" rel="noopener" aria-label="Subscribe to ' + h(CFG.noun) + ' in Google Calendar">Google Calendar</a>' +
+              '<a id="sub-webcal" class="btn-primary" href="' + h(webcal) + '" aria-label="Apple / Outlook: subscribe to ' + h(CFG.noun) + ' in your calendar">Apple / Outlook</a>' +
+              '<a id="sub-google" class="btn-quiet" href="' + h(gcalSub) + '" target="_blank" rel="noopener" aria-label="Google Calendar: subscribe to ' + h(CFG.noun) + '">Google Calendar</a>' +
             '</div>' +
             '<p>Or paste this address into your calendar app:<br><code id="sub-url" class="cal-code">' + h(feed) + '</code></p>' +
             (CFG.calNote ? '<p>' + h(CFG.calNote) + '</p>' : '') +
@@ -1361,6 +1353,13 @@
     );
   }
 
+  // A listing with no usable link must not publish url '#' (top level, offers or organizer) in its structured data.
+  function dropBadUrl(o) {
+    if (!o || typeof o !== 'object') return o;
+    if (o.url === '#') delete o.url;
+    Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') dropBadUrl(o[k]); });
+    return o;
+  }
   function injectEventJsonLd() {
     if (typeof GRICS === 'undefined' || typeof GRICS.eventLd !== 'function') return;
     var ld = null;
@@ -1371,7 +1370,7 @@
         var c = it.raw;
         var addr = { '@type': 'PostalAddress', addressLocality: 'Grand Rapids', addressRegion: 'MI', addressCountry: 'US' };
         if (V[c.venue]) addr.streetAddress = V[c.venue];
-        return Object.assign({
+        return dropBadUrl(Object.assign({
           '@context': 'https://schema.org',
           '@type': /^(Theater|Comedy|Musical|Live Show|Family Show)$/.test(c.genre) ? 'Event' : 'MusicEvent',
           name: c.artist,
@@ -1381,13 +1380,13 @@
           location: { '@type': 'Place', name: c.venue, address: addr },
           performer: { '@type': 'PerformingGroup', name: c.artist },
           url: safeUrl(c.link)
-        }, GRICS.eventLd(c, BIO[c.artist] && BIO[c.artist].text));
+        }, GRICS.eventLd(c, BIO[c.artist] && BIO[c.artist].text)));
       });
     } else if (page === 'sports') {
       var SBIO = (typeof SPORTS_BIOS !== 'undefined' && SPORTS_BIOS) || {};
       ld = MODEL.items.map(function (it) {
         var g = it.raw;
-        return Object.assign({
+        return dropBadUrl(Object.assign({
           '@context': 'https://schema.org',
           '@type': 'SportsEvent',
           name: g.artist,
@@ -1402,7 +1401,7 @@
             address: { '@type': 'PostalAddress', addressLocality: 'Grand Rapids', addressRegion: 'MI', addressCountry: 'US' }
           },
           url: safeUrl(g.link)
-        }, GRICS.eventLd(g, SBIO[it.team] && SBIO[it.team].text));
+        }, GRICS.eventLd(g, SBIO[it.team] && SBIO[it.team].text)));
       });
     }
     if (ld && ld.length) {
@@ -1454,9 +1453,7 @@
 
   var root = document.getElementById('app-root');
   if (root) {
-    var ledgerBody = page === 'concerts'
-      ? renderConcertLedger()
-      : (page === 'sports' ? renderSportsLedger() : renderSeasonalLedger());
+    var ledgerBody = panelShells();
 
     root.innerHTML =
       '<div class="view" id="' + h(CFG.viewId) + '" data-view="' + h(page) + '" data-noun="' + h(CFG.noun) + '">' +
@@ -1501,6 +1498,10 @@
     subtitle: CFG.subtitle,
     heroWord: CFG.heroWord,
     itemsById: MODEL.itemsById,
+    rows: MODEL.items.concat(MODEL.notes),
+    renderPanel: renderPanel,
+    panelId: panelId,
+    panelKeys: PANEL_KEYS,
     weekCounts: MODEL.weekCounts,
     weeks: WEEKS,
     h: h,
