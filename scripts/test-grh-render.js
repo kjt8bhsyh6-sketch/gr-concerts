@@ -260,3 +260,29 @@ test('Just Announced summary shows star SVG, N new badge, no emoji, and aria-exp
   assert.match(eightHtml, /<span class="ja-badge just-count">8 new<\/span>/);
   assert.doesNotMatch(eightHtml, /🆕/);
 });
+
+test('pressed Going/Interested change the visible label and icon, and aria-pressed stays', () => {
+  const r = loadPage({ page: 'concerts', concerts: [concert({ artist: 'The Band' })] });
+  r.ctx.Marks = { state: () => 'going', cardClass: () => '' };
+  const on = r.data.renderPanel('this', r.data.rows, {}).html;
+  assert.match(on, /data-pick="going"[^>]*aria-pressed="true"[^>]*aria-label="Going \u2713: The Band"[^>]*><svg class="qa-ico" aria-hidden="true"><use href="#grh-qa-star-fill"\/><\/svg><span class="qa-label">Going \u2713<\/span>/);
+  assert.match(on, /data-pick="interested"[^>]*aria-pressed="false"[^>]*aria-label="Interested: The Band"[^>]*><svg class="qa-ico" aria-hidden="true"><use href="#grh-qa-heart"\/><\/svg><span class="qa-label">Interested<\/span>/);
+  r.ctx.Marks = { state: () => 'interested', cardClass: () => '' };
+  const oi = r.data.renderPanel('this', r.data.rows, {}).html;
+  assert.match(oi, /data-pick="interested"[^>]*aria-pressed="true"[^>]*aria-label="Interested \u2713: The Band"[^>]*><svg class="qa-ico" aria-hidden="true"><use href="#grh-qa-heart-fill"\/><\/svg><span class="qa-label">Interested \u2713<\/span>/);
+  assert.match(oi, /<span class="qa-label">Going<\/span>/);
+});
+
+test('action-row icons come from one inline symbol sprite per page, not repeated inline SVGs', () => {
+  for (const page of ['concerts', 'sports', 'seasonal']) {
+    const r = loadPage({ page, concerts: [concert({})] });
+    const root = r.els.root.innerHTML;
+    assert.equal((root.match(/class="grh-sprite"/g) || []).length, 1, page + ' has one sprite');
+    for (const id of ['info', 'star', 'heart', 'share', 'cal', 'map', 'chev', 'star-fill', 'heart-fill']) {
+      assert.equal((root.match(new RegExp('id="grh-qa-' + id + '"', 'g')) || []).length, 1, page + ' sprite defines ' + id);
+    }
+    const panel = r.data.renderPanel('this', r.data.rows, {}).html;
+    assert.doesNotMatch(panel, /<svg[^>]*>(?:(?!<\/svg>)[\s\S])*<(?:path|circle|rect)\b/, page + ' rows carry no inline icon shapes');
+    for (const m of panel.matchAll(/<use href="#(grh-qa-[a-z-]+)"/g)) assert.ok(root.includes('id="' + m[1] + '"'), 'use target exists: ' + m[1]);
+  }
+});
