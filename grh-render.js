@@ -928,6 +928,8 @@
     );
   }
 
+  var JA_SPARK_SVG = '<svg class="ja-spark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.5l2.2 5.6 5.8.4-4.5 3.7 1.5 5.6L12 14.7l-5 3.1 1.5-5.6L4 8.5l5.8-.4z"/></svg>';
+
   function renderJustAnnounced() {
     if (page !== 'concerts' || !MODEL.recent.length) return '';
     var lis = MODEL.recent.map(function (it) {
@@ -940,8 +942,13 @@
     }).join('');
     var n = MODEL.recent.length;
     return (
-      '<details class="just-box" id="just">' +
-        '<summary><span aria-hidden="true">🆕</span> Just Announced <span class="just-count">' + n + ' latest ' + (n === 1 ? 'addition' : 'additions') + '</span></summary>' +
+      '<details class="just-box ja-a" id="just">' +
+        '<summary aria-expanded="false">' +
+          JA_SPARK_SVG +
+          ' <span class="ja-title">Just Announced</span> ' +
+          '<span class="ja-badge just-count">' + n + ' new</span> ' +
+          '<span class="ja-cta"><span class="ja-cta-closed">See what\'s new <span aria-hidden="true">›</span></span><span class="ja-cta-open">Hide list <span aria-hidden="true">▴</span></span></span>' +
+        '</summary>' +
         '<ol class="just-list">' + lis + '</ol>' +
       '</details>'
     );
@@ -974,6 +981,8 @@
     var counts = {};
     var allLabel = page === 'concerts' ? 'All genres' : (page === 'sports' ? 'All teams' : 'All types');
     var groupLabel = page === 'concerts' ? 'Genre' : (page === 'sports' ? 'Team' : 'Type');
+    var pluralNoun = page === 'concerts' ? 'genres' : (page === 'sports' ? 'teams' : 'types');
+    var stripId = 'chip-strip-' + page;
     var total = 0;
 
     if (page === 'concerts') {
@@ -997,10 +1006,21 @@
     });
 
     return (
-      '<div class="chip-strip-wrap">' +
-        '<div class="chip-strip" role="group" aria-label="' + h(groupLabel) + ' shortcuts (' + h(CFG.noun) + ')">' +
-          btns.join('') +
+      '<div class="cs-block">' +
+        '<div class="cs-row at-start">' +
+          '<button type="button" class="cs-arrow cs-prev" disabled aria-disabled="true" aria-label="Show earlier ' + h(pluralNoun) + '" aria-controls="' + h(stripId) + '">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>' +
+          '</button>' +
+          '<div class="chip-strip-wrap">' +
+            '<div class="chip-strip" id="' + h(stripId) + '" role="group" aria-label="' + h(groupLabel) + ' shortcuts (' + h(CFG.noun) + ')">' +
+              btns.join('') +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="cs-arrow cs-next" aria-label="Show more ' + h(pluralNoun) + '" aria-controls="' + h(stripId) + '">' +
+            '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>' +
+          '</button>' +
         '</div>' +
+        '<p class="cs-hint">Swipe sideways for more ' + h(pluralNoun) + ' <span aria-hidden="true">›</span></p>' +
       '</div>'
     );
   }
@@ -1055,14 +1075,52 @@
     return '<p class="' + (cls || 'ftc-note') + '">Affiliate link — we may earn a commission. <a href="about.html#disclosure">Learn more</a></p>';
   }
 
-  function renderMoreMenu(item, linerId, detailLabel) {
+  var QA_ICO_INFO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>';
+  var QA_ICO_GOING = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg>';
+  var QA_ICO_INTERESTED = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+  var QA_ICO_SHARE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/></svg>';
+  var QA_ICO_CAL = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  var QA_ICO_MAP = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+  var QA_ICO_CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+  function renderActionRow(item, linerId, panelWk) {
     var a = h(item.aname);
-    return (
-      '<details class="more-menu">' +
-        '<summary aria-label="More actions for ' + a + '">More</summary>' +
-        '<div class="more-popover" data-lazy-menu data-item-id="' + h(item.id) + '" data-liner="' + h(linerId) + '" data-detail-label="' + h(detailLabel) + '"></div>' +
-      '</details>'
-    );
+    var id = h(item.id);
+    var lid = h(linerId);
+    var isNote = item.kind === 'note';
+    var isSeasonal = item.kind === 'seasonal';
+    var popSuffix = isSeasonal ? item.id + '-' + panelWk : item.id;
+    var detText = (item.bios && item.bios.length) ? 'Details & bio' : 'Details';
+    var cur = window.Marks ? Marks.state(item.id) : '';
+
+    var html = '<div class="qa-row" role="group" aria-label="Actions for ' + a + '">';
+    html += '<button type="button" class="qa qa-details" data-toggle-liner="' + lid + '" aria-expanded="false" aria-controls="' + lid + '" aria-label="' + h(detText) + ' for ' + a + '">' + QA_ICO_INFO + '<span class="qa-label">' + h(detText) + '</span></button>';
+
+    if (!isNote) {
+      html += '<button type="button" class="qa b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="Going: ' + a + '">' + QA_ICO_GOING + '<span class="qa-label">Going</span></button>';
+      html += '<button type="button" class="qa b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="Interested: ' + a + '">' + QA_ICO_INTERESTED + '<span class="qa-label">Interested</span></button>';
+    }
+
+    html += '<button type="button" class="qa b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + '">' + QA_ICO_SHARE + '<span class="qa-label">Share</span></button>';
+
+    if (!isNote) {
+      var calId = h('cal-' + popSuffix);
+      html += '<span class="qa-group">' +
+        '<button type="button" class="qa qa-trigger" data-qa-trigger="cal" aria-expanded="false" aria-controls="' + calId + '" aria-label="Calendar: choose Apple or Google for ' + a + '">' + QA_ICO_CAL + '<span class="qa-label">Calendar</span>' + QA_ICO_CHEV + '</button>' +
+        '<div class="qa-pop" id="' + calId + '" role="group" aria-label="Add to calendar" data-lazy-pop="cal" data-item-id="' + id + '" hidden></div>' +
+      '</span>';
+    }
+
+    if (!isNote && item.venue) {
+      var mapId = h('map-' + popSuffix);
+      html += '<span class="qa-group">' +
+        '<button type="button" class="qa qa-trigger" data-qa-trigger="map" aria-expanded="false" aria-controls="' + mapId + '" aria-label="Map: choose Google or Apple for ' + a + '">' + QA_ICO_MAP + '<span class="qa-label">Map</span>' + QA_ICO_CHEV + '</button>' +
+        '<div class="qa-pop" id="' + mapId + '" role="group" aria-label="Open map" data-lazy-pop="map" data-item-id="' + id + '" hidden></div>' +
+      '</span>';
+    }
+
+    html += '</div>';
+    return html;
   }
 
   function renderRow(item, panelWk) {
@@ -1070,7 +1128,6 @@
     var lid = isSeasonal ? 'liner-' + item.id + '-' + panelWk : 'liner-' + item.id;
     var a = h(item.aname);
     var t = h(item.title);
-    var detailLabel = item.bios && item.bios.length ? 'Show details & bio' : 'Show details';
     var markCls = window.Marks ? Marks.cardClass(item.id) : '';
 
     var artClasses = ['show-item', 'card'];
@@ -1145,10 +1202,10 @@
           '</div>' +
           '<div class="' + actionsCls + '">' +
             (item.ticket.ok ? '<a class="btn-primary primary" href="' + h(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + ticketAria + '">' + h(item.ticketLabel) + '</a>' : '') +
-            renderMoreMenu(item, lid, detailLabel) +
             ftcHTML(item.ticket, 'ftc-note') +
           '</div>' +
         '</div>' +
+        renderActionRow(item, lid, panelWk) +
         '<div class="liner-note" id="' + h(lid) + '" role="region" aria-label="Details for ' + a + '" data-item-id="' + h(item.id) + '" data-lazy-liner hidden></div>' +
       '</article>'
     );

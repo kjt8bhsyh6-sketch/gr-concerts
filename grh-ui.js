@@ -96,7 +96,35 @@
       return it.wk === key;
     });
   }
-  var LOGIC = window.GRH_LOGIC = { norm: norm, queryTokens: queryTokens, rowMatchesBase: rowMatchesBase, rowInRange: rowInRange, tally: tally, panelList: panelList, cssEsc: cssEsc };
+  function scrollEdges(scrollLeft, clientWidth, scrollWidth) {
+    var x = Number(scrollLeft) || 0;
+    var cw = Number(clientWidth) || 0;
+    var sw = Number(scrollWidth) || 0;
+    var max = sw - cw;
+    var overflow = max > 2;
+    if (!overflow) return { overflow: false, atStart: true, atEnd: true };
+    return { overflow: true, atStart: x <= 2, atEnd: x >= max - 2 };
+  }
+  function scrollStep(clientWidth, dir) {
+    var cw = Number(clientWidth) || 0;
+    var d = Number(dir) || 0;
+    if (cw <= 0 || !d) return 0;
+    var sign = d < 0 ? -1 : 1;
+    var px = sign * Math.round(cw * 0.7);
+    return px === 0 ? 0 : px;
+  }
+  function chooserKeyAction(key, isOpen, onTrigger) {
+    if (key === 'Escape' && isOpen) return 'close-focus-trigger';
+    if (key === 'ArrowDown' && onTrigger) return 'open-first';
+    if (key === 'ArrowDown' && !onTrigger && isOpen) return 'next';
+    if (key === 'ArrowUp' && !onTrigger && isOpen) return 'prev';
+    return null;
+  }
+  var LOGIC = window.GRH_LOGIC = {
+    norm: norm, queryTokens: queryTokens, rowMatchesBase: rowMatchesBase,
+    rowInRange: rowInRange, tally: tally, panelList: panelList, cssEsc: cssEsc,
+    scrollEdges: scrollEdges, scrollStep: scrollStep, chooserKeyAction: chooserKeyAction
+  };
 
   var view = document.querySelector('.view');
   if (!view) return;
@@ -200,6 +228,11 @@
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
 
+  // ---- Inline icon constants for Quick Action pick buttons and phone Just Announced chip ----
+  var QA_ICO_GOING = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg>';
+  var QA_ICO_INTERESTED = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+  var JA_SPARK_SVG = '<svg class="ja-spark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.5l2.2 5.6 5.8.4-4.5 3.7 1.5 5.6L12 14.7l-5 3.1 1.5-5.6L4 8.5l5.8-.4z"/></svg>';
+
   // ---- Marks sync helper ----
   function markState(id) {
     return window.Marks ? Marks.state(id) : '';
@@ -209,6 +242,36 @@
       ? (on ? '★ Going' : "☆ I'm going")
       : (on ? '♥ Interested' : '♡ Interested');
   }
+  function restoreQaButton(btn, force) {
+    if (!btn || !btn.classList || !btn.classList.contains('qa')) return;
+    var kind = btn.dataset.pick;
+    if (kind !== 'going' && kind !== 'interested') return;
+    var label = kind === 'going' ? 'Going' : 'Interested';
+    var svg = kind === 'going' ? QA_ICO_GOING : QA_ICO_INTERESTED;
+    if (force || !btn.querySelector('svg') || !btn.querySelector('.qa-label')) {
+      btn.innerHTML = svg + '<span class="qa-label">' + label + '</span>';
+    }
+    btn.setAttribute('aria-label', label + ': ' + (btn.dataset.title || ''));
+  }
+  function restoreQaLabels(scope) {
+    var root = scope || view;
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('button.qa[data-pick]').forEach(function (btn) {
+      restoreQaButton(btn, false);
+    });
+  }
+  // Guard untouched marks.js: Marks.handle()/refresh() overwrites textContent of every button.going/interested[data-id]
+  if (window.Marks && typeof Marks.handle === 'function' && !Marks._qaGuarded) {
+    try {
+      var origMarksHandle = Marks.handle;
+      Marks.handle = function () {
+        var res = origMarksHandle.apply(Marks, arguments);
+        if (res) restoreQaLabels();
+        return res;
+      };
+      Marks._qaGuarded = true;
+    } catch (err) {}
+  }
   function syncPickUI(id) {
     var cur = markState(id);
     document.querySelectorAll('button[data-pick][data-id="' + cssEsc(id) + '"]').forEach(function (btn) {
@@ -216,9 +279,13 @@
       var on = cur === kind;
       btn.setAttribute('aria-pressed', String(on));
       btn.classList.toggle('on', on);
-      btn.textContent = markLabel(kind, on);
-      // the accessible name starts with the visible words (WCAG 2.5.3)
-      btn.setAttribute('aria-label', markLabel(kind, on) + ': ' + (btn.dataset.title || ''));
+      if (btn.classList.contains('qa')) {
+        restoreQaButton(btn, true);
+      } else {
+        btn.textContent = markLabel(kind, on);
+        // the accessible name starts with the visible words (WCAG 2.5.3)
+        btn.setAttribute('aria-label', markLabel(kind, on) + ': ' + (btn.dataset.title || ''));
+      }
     });
     document.querySelectorAll('.show-item[data-id="' + cssEsc(id) + '"]').forEach(function (item) {
       item.classList.toggle('mark-going', cur === 'going');
@@ -233,36 +300,25 @@
     });
   }
 
-  // ---- Lazy More menu + Playbill Liner Note ----
-  function fillMenu(pop) {
-    if (pop.dataset.filled) return;
+  // ---- Lazy Action Choosers (Calendar / Map) + Playbill Liner Note ----
+  function fillChooser(pop) {
+    if (!pop || pop.dataset.filled) return;
     var item = D.itemsById[pop.dataset.itemId];
     if (!item) return;
+    var kind = pop.dataset.lazyPop;
     var a = esc(item.aname);
     var id = esc(item.id);
-    var lid = esc(pop.dataset.liner);
-    var detLabel = esc(pop.dataset.detailLabel || 'Show details');
     var cur = markState(item.id);
-    var isNote = item.kind === 'note';
     var html = '';
 
-    if (lid) {
-      html += '<button type="button" class="menu-item" data-toggle-liner="' + lid + '" aria-label="' + detLabel + ' for ' + a + '">' + detLabel + '</button><div class="menu-divider"></div>';
-    }
-    if (!isNote) {
-      html += '<button type="button" class="menu-item b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + esc(markLabel('going', cur === 'going')) + ': ' + a + '">' + markLabel('going', cur === 'going') + '</button>' +
-        '<button type="button" class="menu-item b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + esc(markLabel('interested', cur === 'interested')) + ': ' + a + '">' + markLabel('interested', cur === 'interested') + '</button>';
-    }
-    html += '<button type="button" class="menu-item b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + '">Share</button>';
-    if (!isNote) {
-      html += '<div class="menu-divider"></div>' +
-        '<button type="button" class="menu-item b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add to Apple Calendar: ' + a + '">Add to Apple Calendar</button>' +
-        '<a class="menu-item b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar: ' + a + '">Add to Google Calendar</a>';
-    }
-    if (item.venue) {
-      html += '<div class="menu-divider"></div>' +
-        '<a class="menu-item" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Google): ' + esc(item.venue) + ' (' + a + ')">Maps (Google)</a>' +
-        '<a class="menu-item" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Maps (Apple): ' + esc(item.venue) + ' (' + a + ')">Maps (Apple)</a>';
+    if (kind === 'cal' && item.kind !== 'note') {
+      html =
+        '<button type="button" class="qa-choice b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Apple Calendar: ' + a + '">Apple Calendar</button>' +
+        '<a class="qa-choice b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Google Calendar: ' + a + '">Google Calendar</a>';
+    } else if (kind === 'map' && item.venue) {
+      html =
+        '<a class="qa-choice" href="' + esc(mapGoogle(item.venue)) + '" target="_blank" rel="noopener" aria-label="Google Maps: ' + esc(item.venue) + ' (' + a + ')">Google Maps</a>' +
+        '<a class="qa-choice" href="' + esc(mapApple(item.venue)) + '" target="_blank" rel="noopener" aria-label="Apple Maps: ' + esc(item.venue) + ' (' + a + ')">Apple Maps</a>';
     }
     pop.innerHTML = html;
     pop.dataset.filled = '1';
@@ -622,7 +678,7 @@
     if (panel) revealNext(panel.dataset.weekPanel, true);
   });
 
-  // ---- Liner toggle, Marks, Share, ICS, GCal, Just Announced jump ----
+  // ---- Liner toggle, Action choosers, Marks, Share, ICS, GCal, Just Announced jump ----
   function toggleLiner(linerId, forceOpen) {
     var note = document.getElementById(linerId);
     if (!note) return;
@@ -630,22 +686,54 @@
     var item = note.closest('.show-item');
     var titleBtn = item ? item.querySelector('.show-title-btn') : null;
     var open = typeof forceOpen === 'boolean' ? forceOpen : note.hidden;
+    var wasInsideNote = note.contains(document.activeElement);
     note.hidden = !open;
-    if (titleBtn) {
+    if (item) {
+      item.querySelectorAll('[aria-controls="' + cssEsc(linerId) + '"]').forEach(function (ctrl) {
+        ctrl.setAttribute('aria-expanded', String(open));
+      });
+    } else if (titleBtn) {
       titleBtn.setAttribute('aria-expanded', String(open));
-      if (!open) titleBtn.focus({ preventScroll: true });
+    }
+    if (!open && titleBtn && (wasInsideNote || forceOpen === false)) {
+      titleBtn.focus({ preventScroll: true });
     }
     if (open) note.scrollIntoView({ block: 'nearest' });
   }
 
-  // Close a More menu; keyboard focus goes back to its summary button so it is not lost to the top of the page.
-  function closeMenu(det, refocus) {
-    if (!det || !det.open) return;
-    var had = det.contains(document.activeElement);
-    det.open = false;
-    if (refocus || had) {
-      var sm = det.querySelector('summary');
-      if (sm) sm.focus({ preventScroll: true });
+  function getOpenChooser() {
+    return document.querySelector('.qa-group.is-open');
+  }
+  function closeChooser(group, refocusTrigger) {
+    if (!group) return;
+    var trigger = group.querySelector('[data-qa-trigger]');
+    var pop = group.querySelector('.qa-pop');
+    var wasOpen = group.classList.contains('is-open');
+    if (pop) pop.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    group.classList.remove('is-open');
+    if (refocusTrigger && wasOpen && trigger && trigger.focus) {
+      trigger.focus({ preventScroll: true });
+    }
+  }
+  function closeAllChoosers(refocusTrigger, exceptGroup) {
+    document.querySelectorAll('.qa-group.is-open').forEach(function (g) {
+      if (g !== exceptGroup) closeChooser(g, refocusTrigger);
+    });
+  }
+  function openChooser(group, focusFirst) {
+    if (!group) return;
+    closeAllChoosers(false, group);
+    var trigger = group.querySelector('[data-qa-trigger]');
+    var pop = group.querySelector('.qa-pop');
+    if (!pop || !trigger) return;
+    fillChooser(pop);
+    pop.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    group.classList.add('is-open');
+    if (focusFirst) {
+      var first = pop.querySelector('.qa-choice');
+      if (first && first.focus) first.focus({ preventScroll: true });
     }
   }
 
@@ -698,6 +786,21 @@
     var t = e.target;
     if (!t || !t.closest) return;
 
+    var openGrp = getOpenChooser();
+    if (openGrp && !openGrp.contains(t)) {
+      closeChooser(openGrp, false);
+    }
+
+    var qaTrig = t.closest('[data-qa-trigger]');
+    if (qaTrig) {
+      var trigGrp = qaTrig.closest('.qa-group');
+      if (trigGrp) {
+        if (trigGrp.classList.contains('is-open')) closeChooser(trigGrp, false);
+        else openChooser(trigGrp, false);
+      }
+      return;
+    }
+
     var jump = t.closest('[data-jump-id]');
     if (jump) {
       var justDet = jump.closest('.just-box');
@@ -716,8 +819,6 @@
 
     var toggleBtn = t.closest('[data-toggle-liner]');
     if (toggleBtn) {
-      var menu = toggleBtn.closest('details');
-      closeMenu(menu, true);
       toggleLiner(toggleBtn.dataset.toggleLiner);
       return;
     }
@@ -740,8 +841,6 @@
 
     var shareBtn = t.closest('[data-share]');
     if (shareBtn) {
-      var openMenu = shareBtn.closest('details');
-      closeMenu(openMenu, true);
       var sid = shareBtn.dataset.share;
       var item = D.itemsById[sid];
       var url = D.siteUrl + '#' + sid;
@@ -763,32 +862,86 @@
 
     var icsBtn = t.closest('[data-ics]');
     if (icsBtn) {
-      var menuIcs = icsBtn.closest('details');
-      closeMenu(menuIcs, true);
+      var icsGrp = icsBtn.closest('.qa-group');
+      if (icsGrp) closeChooser(icsGrp, true);
       var it = D.itemsById[icsBtn.dataset.ics];
       if (it) downloadIcs(it);
       return;
     }
+
+    var qaLink = t.closest('a.qa-choice');
+    if (qaLink) {
+      var linkGrp = qaLink.closest('.qa-group');
+      if (linkGrp) closeChooser(linkGrp, true);
+      return;
+    }
   });
 
-  // Lazy-fill More popover & keep only one open at a time
+  // Keep Just Announced summary & phone chip aria-expanded in sync with details.open
   document.addEventListener('toggle', function (e) {
     var det = e.target;
-    if (!det || !det.matches || !det.matches('.more-menu') || !det.open) return;
-    var pop = det.querySelector('[data-lazy-menu]');
-    if (pop) fillMenu(pop);
-    document.querySelectorAll('.more-menu[open]').forEach(function (other) {
-      if (other !== det) other.open = false;
-    });
+    if (!det || !det.matches || !det.matches('.just-box')) return;
+    var sm = det.querySelector('summary');
+    if (sm) sm.setAttribute('aria-expanded', String(det.open));
+    var pJust = view.querySelector('.pchip-just');
+    if (pJust) pJust.setAttribute('aria-expanded', String(det.open));
   }, true);
 
   document.addEventListener('keydown', function (e) {
+    var target = e.target;
+    var grp = target && target.closest && target.closest('.qa-group');
+    if (grp) {
+      var isOpen = grp.classList.contains('is-open');
+      var onTrigger = Boolean(target.closest('[data-qa-trigger]'));
+      var act = LOGIC.chooserKeyAction(e.key, isOpen, onTrigger);
+      if (act === 'open-first') {
+        e.preventDefault();
+        openChooser(grp, true);
+        return;
+      }
+      if (act === 'close-focus-trigger') {
+        e.preventDefault();
+        closeChooser(grp, true);
+        return;
+      }
+      if (act === 'next' || act === 'prev') {
+        var choices = Array.prototype.slice.call(grp.querySelectorAll('.qa-pop .qa-choice'));
+        if (choices.length) {
+          e.preventDefault();
+          var idx = choices.indexOf(document.activeElement);
+          var nextIdx = act === 'next'
+            ? (idx + 1) % choices.length
+            : (idx - 1 + choices.length) % choices.length;
+          choices[nextIdx].focus({ preventScroll: true });
+        }
+        return;
+      }
+    }
     if (e.key === 'Escape') {
-      document.querySelectorAll('.more-menu[open]').forEach(function (det) { closeMenu(det, false); });
+      var openGrp = getOpenChooser();
+      if (openGrp) {
+        e.preventDefault();
+        closeChooser(openGrp, true);
+        return;
+      }
       if (datesPop && datesPop.open && !window.matchMedia('(max-width: 600px)').matches) {
         datesPop.open = false;
         if (datesBtn) datesBtn.focus();
       }
+    }
+  });
+
+  document.addEventListener('focusin', function (e) {
+    var openGrp = getOpenChooser();
+    if (openGrp && !openGrp.contains(e.target)) {
+      closeChooser(openGrp, false);
+    }
+  });
+
+  document.addEventListener('focusout', function (e) {
+    var openGrp = getOpenChooser();
+    if (openGrp && e.relatedTarget && !openGrp.contains(e.relatedTarget)) {
+      closeChooser(openGrp, false);
     }
   });
 
@@ -885,13 +1038,81 @@
   makeRoving(view.querySelector('.chip-strip'), '.gchip');
   var reinitTiles = makeRoving(view.querySelector('.tile-grid'), '.tile', function () { return !mqPhone.matches; });
 
+  // Chip strip scroll cues (desktop prev/next arrows + edge fades; phone swipe hint)
+  var syncChipScroll = function () {};
+  (function () {
+    var csBlock = view.querySelector('.cs-block');
+    if (!csBlock) return;
+    var csRow = csBlock.querySelector('.cs-row');
+    var strip = csBlock.querySelector('.chip-strip');
+    if (!csRow || !strip) return;
+    var prev = csRow.querySelector('.cs-prev');
+    var next = csRow.querySelector('.cs-next');
+    var hint = csBlock.querySelector('.cs-hint');
+
+    syncChipScroll = function () {
+      var edges = LOGIC.scrollEdges(strip.scrollLeft, strip.clientWidth, strip.scrollWidth);
+      csRow.classList.toggle('at-start', edges.atStart);
+      csRow.classList.toggle('at-end', edges.atEnd);
+      csRow.classList.toggle('scrolled', edges.overflow && !edges.atStart);
+      if (hint) hint.hidden = !edges.overflow;
+
+      var prevDis = !edges.overflow || edges.atStart;
+      var nextDis = !edges.overflow || edges.atEnd;
+      var active = document.activeElement;
+      var prevHadFocus = Boolean(prev && active === prev);
+      var nextHadFocus = Boolean(next && active === next);
+
+      if (prev) {
+        prev.disabled = prevDis;
+        prev.setAttribute('aria-disabled', String(prevDis));
+      }
+      if (next) {
+        next.disabled = nextDis;
+        next.setAttribute('aria-disabled', String(nextDis));
+      }
+
+      if ((prevHadFocus && prevDis) || (nextHadFocus && nextDis)) {
+        if (prevHadFocus && next && !nextDis) {
+          next.focus({ preventScroll: true });
+        } else if (nextHadFocus && prev && !prevDis) {
+          prev.focus({ preventScroll: true });
+        } else {
+          var chip = strip.querySelector('.gchip[tabindex="0"]') ||
+            strip.querySelector('.gchip[aria-pressed="true"]') ||
+            strip.querySelector('.gchip');
+          if (chip && chip.focus) chip.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    function step(dir) {
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var left = LOGIC.scrollStep(strip.clientWidth, dir);
+      if (typeof strip.scrollBy === 'function') {
+        strip.scrollBy({ left: left, behavior: rm ? 'auto' : 'smooth' });
+      } else {
+        strip.scrollLeft += left;
+      }
+    }
+
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+    strip.addEventListener('scroll', syncChipScroll, { passive: true });
+    window.addEventListener('resize', syncChipScroll);
+    onUpdateHooks.push(syncChipScroll);
+    syncChipScroll();
+  })();
+
+  onUpdateHooks.push(function () { restoreQaLabels(); });
+
   // Desktop one-line filter row roving tabindex
   (function () {
     var group = view.querySelector('.command-zone > .filter-disclosure > .filter-panel');
     if (!group) return;
     function getItems() {
       return Array.prototype.slice.call(group.querySelectorAll('select, input, button, summary')).filter(function (el) {
-        return !el.closest('.dates-pop-panel') && !el.closest('.sheet-foot') && !el.closest('.chip-strip-wrap');
+        return !el.closest('.dates-pop-panel') && !el.closest('.sheet-foot') && !el.closest('.chip-strip-wrap') && !el.closest('.cs-block');
       });
     }
     function syncFilterRoving() {
@@ -975,7 +1196,7 @@
       var s2 = document.createElement('p'); s2.className = 'sheet-sec'; s2.textContent = 'Custom dates';
       if (dr) dr.parentNode.insertBefore(s2, dr);
 
-      var chips = view.querySelector('.chip-strip-wrap');
+      var chips = view.querySelector('.cs-block') || view.querySelector('.chip-strip-wrap');
       if (chips) {
         remember(chips);
         var s3 = document.createElement('p'); s3.className = 'sheet-sec sheet-sec-chips';
@@ -1041,7 +1262,7 @@
       var swipe = strip.querySelector('.phone-swipe');
       var board = view.querySelector('.tile-board');
       var just = view.querySelector('.just-box');
-      var chips = view.querySelector('.chip-strip-wrap');
+      var chips = view.querySelector('.cs-block') || view.querySelector('.chip-strip-wrap');
       var panel = view.querySelector('.filter-panel');
       var note = view.querySelector('.view-note');
 
@@ -1055,8 +1276,8 @@
           just.classList.add('m-just-moved');
         }
         if (panel && chips && chips.parentNode !== panel) {
-          var foot = panel.querySelector('.sheet-foot');
-          panel.insertBefore(chips, foot || null);
+          var anchor = (note && note.parentNode === panel) ? note : panel.querySelector('.sheet-foot');
+          panel.insertBefore(chips, anchor || null);
         }
         if (panel && note && note.parentNode !== panel) {
           var foot2 = panel.querySelector('.sheet-foot');
@@ -1099,7 +1320,11 @@
       if (just) {
         var jc = (just.querySelector('.just-count') || {}).textContent || '';
         var n = (jc.match(/\d+/) || [''])[0];
-        var jb = makeChip('pchip-just', '🆕 Just Announced', n);
+        var jb = document.createElement('button');
+        jb.type = 'button';
+        jb.className = 'pchip pchip-just ja-chip-a';
+        jb.innerHTML = JA_SPARK_SVG + '<span class="pchip-label">Just Announced</span><span class="pchip-count ja-badge"></span>';
+        jb.querySelector('.pchip-count').textContent = n;
         jb.setAttribute('aria-expanded', String(just.open));
         jb.addEventListener('click', function () {
           just.open = !just.open;
@@ -1192,6 +1417,7 @@
         cz.setAttribute('aria-labelledby', view.id + '-sheet-title');
         cz.classList.add('m-sheet');
       }
+      syncChipScroll();
       document.documentElement.style.overflow = 'hidden';
       if (fbtn) fbtn.setAttribute('aria-expanded', 'true');
       var c = view.querySelector('.sheet-close');
@@ -1249,6 +1475,7 @@
         if (typeof reinitTiles === 'function') reinitTiles();
       }
       syncProxyAndBadge();
+      syncChipScroll();
     }
 
     onUpdateHooks.push(function (counts) {
