@@ -50,8 +50,8 @@ async function openBrowser() {
     return r.result.result.value;
   };
   const key = async (k, code) => {
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code: code || k, windowsVirtualKeyCode: { Escape: 27, ArrowDown: 40, ArrowUp: 38, Tab: 9 }[k] || 0 });
-    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: code || k, windowsVirtualKeyCode: { Escape: 27, ArrowDown: 40, ArrowUp: 38, Tab: 9 }[k] || 0 });
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code: code || k, windowsVirtualKeyCode: { Escape: 27, ArrowDown: 40, ArrowUp: 38, ArrowRight: 39, ArrowLeft: 37, Home: 36, End: 35, Tab: 9 }[k] || 0 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: code || k, windowsVirtualKeyCode: { Escape: 27, ArrowDown: 40, ArrowUp: 38, ArrowRight: 39, ArrowLeft: 37, Home: 36, End: 35, Tab: 9 }[k] || 0 });
   };
   const close = () => { try { ws.close(); } catch (e) { /* ignore */ } chrome.kill(); try { fs.rmSync(prof, { recursive: true, force: true }); } catch (e) { /* ignore */ } };
   return { send, ev, key, close };
@@ -120,10 +120,10 @@ test('browser: desktop chip arrows, action row choosers, Just Announced', { skip
     assert.equal(await b.ev(map + ".getAttribute('aria-expanded')"), 'false');
     assert.equal(await b.ev('document.activeElement === ' + map), true, 'choice returns focus to the trigger');
 
-    // Going keeps its icon and label and toggles aria-pressed
+    // Going keeps its icon and, when pressed, changes its visible label and icon (not colour alone) and toggles aria-pressed
     await b.ev("document.querySelector('.show-item .qa[data-pick=going]').click(); 1");
     assert.equal(await b.ev("document.querySelector('.show-item .qa[data-pick=going]').getAttribute('aria-pressed')"), 'true');
-    assert.equal(await b.ev("(()=>{const x=document.querySelector('.show-item .qa[data-pick=going]');return !!x.querySelector('svg')&&x.querySelector('.qa-label').textContent})()"), 'Going');
+    assert.equal(await b.ev("(()=>{const x=document.querySelector('.show-item .qa[data-pick=going]');return !!x.querySelector('svg')&&x.querySelector('.qa-label').textContent})()"), 'Going \u2713');
     await b.ev("document.querySelector('.show-item .qa[data-pick=going]').click(); 1"); // leave no saved pick behind in this throwaway profile
 
     // Details & bio opens the liner and keeps aria-expanded in sync with the title button
@@ -169,5 +169,46 @@ test('browser: phone Filters sheet shows genres as one scrolling line with the h
     assert.equal(chip.svg, true);
     assert.equal(chip.emoji, false);
     assert.match(chip.text, /^Just Announced\s*\d+$/);
+  } finally { b.close(); srv.close(); }
+});
+
+test('browser: pressed Going/Interested show a check mark and filled icon; action row is one Tab stop with arrow keys inside', { skip: SKIP, timeout: 120000 }, async () => {
+  const srv = await serve();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  const b = await openBrowser();
+  const pick = (kind) => "(()=>{const x=document.querySelector('.show-item .qa[data-pick=" + kind + "]');const u=x.querySelector('use');return JSON.stringify({label:x.querySelector('.qa-label').textContent,icon:u&&u.getAttribute('href'),pressed:x.getAttribute('aria-pressed'),aria:x.getAttribute('aria-label')})})()";
+  try {
+    await page(b, base, 'index.html', 1280, 1000, false);
+    for (const [kind, word, icon] of [['going', 'Going', 'star'], ['interested', 'Interested', 'heart']]) {
+      let s = JSON.parse(await b.ev(pick(kind)));
+      assert.equal(s.label, word);
+      assert.equal(s.icon, '#grh-qa-' + icon);
+      await b.ev("document.querySelector('.show-item .qa[data-pick=" + kind + "]').click(); 1");
+      s = JSON.parse(await b.ev(pick(kind)));
+      assert.equal(s.pressed, 'true');
+      assert.equal(s.label, word + ' \u2713', 'pressed label adds a check mark');
+      assert.equal(s.icon, '#grh-qa-' + icon + '-fill', 'pressed icon is filled');
+      assert.ok(s.aria.startsWith(word + ' \u2713'), 'aria-label starts with the visible text');
+      await b.ev("document.querySelector('.show-item .qa[data-pick=" + kind + "]').click(); 1");
+      s = JSON.parse(await b.ev(pick(kind)));
+      assert.equal(s.pressed, 'false');
+      assert.equal(s.label, word);
+      assert.equal(s.icon, '#grh-qa-' + icon);
+    }
+
+    // Roving tabindex: one tab stop for the action row, Left/Right/Home/End move inside it
+    const tabIdx = "(()=>{const r=document.querySelector('.show-item .qa-row');return [...r.querySelectorAll('button.qa')].map(x=>x.tabIndex).join(',')})()";
+    assert.equal(await b.ev(tabIdx), '0,-1,-1,-1,-1,-1');
+    const focused = "(()=>{const a=document.activeElement;const r=document.querySelector('.show-item .qa-row');return [...r.querySelectorAll('button.qa')].indexOf(a)})()";
+    await b.ev("document.querySelector('.show-item .qa-details').focus(); 1");
+    await b.key('ArrowRight');
+    assert.equal(await b.ev(focused), 1);
+    await b.key('End');
+    assert.equal(await b.ev(focused), 5);
+    await b.key('ArrowRight');
+    assert.equal(await b.ev(focused), 0, 'wraps');
+    await b.key('Tab');
+    const next = await b.ev("(()=>{const a=document.activeElement;return a.closest('.show-item')===document.querySelector('.show-item')})()");
+    assert.equal(next, false, 'Tab leaves the listing instead of moving to the next action');
   } finally { b.close(); srv.close(); }
 });
