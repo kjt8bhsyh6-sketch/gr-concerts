@@ -57,42 +57,6 @@ DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.crowdwork.com/e/je
 URL:https://www.crowdwork.com/e/jellybean-station-improv-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-08-jeff-daniels@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261208T193000
-DTEND;TZID=America/Detroit:20261208T223000
-SUMMARY:Jeff Daniels
-LOCATION:St. Cecilia Music Center\, Grand Rapids\, MI
-DESCRIPTION:Folk\, 7:30 PM. Tickets/info: https://www.scmcgr.org/concerts/
- jeff-daniels-2026 (confirm details with the venue)
-URL:https://www.scmcgr.org/concerts/jeff-daniels-2026
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-08-founders-open-mic-hosted-by-big-jake-bootstrap@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261208T183000
-DTEND;TZID=America/Detroit:20261208T213000
-SUMMARY:Founders Open Mic – hosted by Big Jake Bootstrap
-LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
- visit-connect/grand-rapids-taproom/ (confirm details with the venue)
-URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-08-gvsu-anima-vocal-ensemble-and-varsity-glee-6fqmyg@gr-concer
- ts
-DTSTAMP:20261204T120000Z
-DTSTART;TZID=America/Detroit:20261208T193000
-DTEND;TZID=America/Detroit:20261208T223000
-SUMMARY:GVSU Anima Vocal Ensemble and Varsity Glee Club Holiday Concert
-LOCATION:GVSU Cook Dewitt Center\, Grand Rapids\, MI
-DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.gvsu.edu/mtd/modul
- e/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/3d607b1a-ffce-4d93-af64-aa09
- 2156c1ae (confirm details with the venue)
-URL:https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/e
- vent/3d607b1a-ffce-4d93-af64-aa092156c1ae
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-09-the-mitten-pickers@gr-concerts
 DTSTAMP:20261119T120000Z
 DTSTART;TZID=America/Detroit:20261209T193000
@@ -2358,6 +2322,18 @@ DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.crowdwork.com/e/ch
 URL:https://www.crowdwork.com/e/choose-your-own-improv-comedy-show
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-16-skidd-row-skid-row-tribute-free-131-sports-168woa@gr-concer
+ ts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270116T210000
+DTEND;TZID=America/Detroit:20270117T000000
+SUMMARY:Skidd Row – Skid Row Tribute (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, 9:00 PM. Tickets/info: https://gunlakecasino.com/eve
+ nt/skidd-row/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/skidd-row/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-17-broadway-grand-rapids-six@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270117T130000
@@ -2520,6 +2496,18 @@ LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
 DESCRIPTION:Tribute\, 8:00 PM. Tickets/info: https://gunlakecasino.com/eve
  nt/the_insiders_2/ (confirm details with the venue)
 URL:https://gunlakecasino.com/event/the_insiders_2/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-chronic-flannel-party-hits-free-131-sports-1jf6g2@gr-concer
+ ts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270122T210000
+DTEND;TZID=America/Detroit:20270123T000000
+SUMMARY:Chronic Flannel – Party Hits (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/chronic-flannel/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/chronic-flannel/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-23-natalie-cuomo@gr-concerts
@@ -3283,6 +3271,17 @@ URL:https://www.etix.com/ticket/p/93039413/rockin-homegrown-jam-grand-rapi
  ds-the-intersection
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-07-mi-drag-brunch-21-wawye-oasis@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270207T110000
+DTEND;TZID=America/Detroit:20270207T140000
+SUMMARY:MI Drag Brunch (21+\; Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Drag Show\, 11:00 AM. Tickets/info: https://gunlakecasino.com/
+ event/mi_drag_brunch/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/mi_drag_brunch/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-09-broadway-grand-rapids-beauty-and-the-beast-1o8unk@gr-concer
  ts
 DTSTAMP:20261019T120000Z
@@ -3502,6 +3501,17 @@ LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
 DESCRIPTION:R&B\, 8:00 PM. Tickets/info: https://gunlakecasino.com/event/b
  rian-mcknight/ (confirm details with the venue)
 URL:https://gunlakecasino.com/event/brian-mcknight/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-12-party-foul-party-hits-free-131-sportsbar-lounge@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270212T210000
+DTEND;TZID=America/Detroit:20270213T000000
+SUMMARY:Party Foul – Party Hits (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/party-foul/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/party-foul/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-13-2000-s-rave-party-like-it-s-2003@gr-concerts
@@ -4392,6 +4402,17 @@ URL:https://gryouthchorus.org/event/youth-chorus-at-second-reformed-church
  -concert-series/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-07-boy-band-brunch-wawye-oasis@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270307T110000
+DTEND;TZID=America/Detroit:20270307T140000
+SUMMARY:Boy Band Brunch (Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, 11:00 AM. Tickets/info: https://gunlakecasino.com/ev
+ ent/boy-band-brunch/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/boy-band-brunch/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-11-grcc-jazz-ensemble-concert@gr-concerts
 DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20270311T193000
@@ -4466,6 +4487,18 @@ DESCRIPTION:Country\, 7:30 PM. Tickets/info: https://www.etix.com/ticket/p
  firm details with the venue)
 URL:https://www.etix.com/ticket/p/31737584/pecos-the-rooftops-grand-rapids
  -the-intersection-elevation
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-12-ryan-michaels-country-rock-free-131-sports-1qsrwj@gr-concer
+ ts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270312T210000
+DTEND;TZID=America/Detroit:20270313T000000
+SUMMARY:Ryan Michaels – Country & Rock (free\; 131 Sportsbar & Lounge)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Country\, 9:00 PM. Tickets/info: https://gunlakecasino.com/eve
+ nt/ryan-michaels/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/ryan-michaels/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-13-gr-symphony-cirque-de-la-symphonie-fire-ice@gr-concerts
@@ -4910,6 +4943,17 @@ URL:https://www.ticketweb.com/event/wubz-shop-presents-knight-club-the-pyr
  amid-scheme-tickets/15071243
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-30-paw-patrol-live-a-mighty-adventure-mar-30-31@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270330T180000
+DTEND;TZID=America/Detroit:20270330T210000
+SUMMARY:PAW Patrol Live! “A Mighty Adventure” (Mar 30–31)
+LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
+DESCRIPTION:Family Show\, 6:00 PM. Tickets/info: https://www.devosperforma
+ ncehall.com/events/2027/paw-patrol-live (confirm details with the venue)
+URL:https://www.devosperformancehall.com/events/2027/paw-patrol-live
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-01-grcc-student-honor-recital-free@gr-concerts
 DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20270401T151500
@@ -5158,6 +5202,17 @@ URL:https://www.ticketmaster.com/magical-mystery-doors-new-buffalo-michiga
  n-04-09-2027/event/0400656388502A0B
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-09-leanne-morgan-the-time-of-our-lives-tour@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270409T190000
+DTEND;TZID=America/Detroit:20270409T220000
+SUMMARY:Leanne Morgan – The Time of Our Lives Tour
+LOCATION:Van Andel Arena\, Grand Rapids\, MI
+DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.vanandelarena.com/
+ events/2027/leanne-morgan (confirm details with the venue)
+URL:https://www.vanandelarena.com/events/2027/leanne-morgan
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-10-amber-autry-happy-holler-tour-7-00-pm@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20270410T190000
@@ -5315,6 +5370,21 @@ LOCATION:GRCC Spectrum Theater\, Grand Rapids\, MI
 DESCRIPTION:Jazz\, 7:30 PM. Tickets/info: https://www.grcc.edu/schools-dep
  artments/music/ensembles (confirm details with the venue)
 URL:https://www.grcc.edu/schools-departments/music/ensembles
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-14-flyleaf-with-lacey-sturm-20th-anniv-tour-t-148mzl@gr-concer
+ ts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270414T180000
+DTEND;TZID=America/Detroit:20270414T210000
+SUMMARY:Flyleaf with Lacey Sturm – 20th Anniv. Tour – The Final U.S. Chapt
+ er
+LOCATION:GLC Live at 20 Monroe\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 6:00 PM. Tickets/info: https://www.livenation.com/event
+ /vv1keZvPO_GA2sS8p/flyleaf-with-lacey-sturm-20th-anniv-tour-the-final-u-s
+ -chapter (confirm details with the venue)
+URL:https://www.livenation.com/event/vv1keZvPO_GA2sS8p/flyleaf-with-lacey-
+ sturm-20th-anniv-tour-the-final-u-s-chapter
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-15-branford-marsalis-dianne-reeves-celebrate-1on8zg@gr-concert
@@ -5544,6 +5614,21 @@ LOCATION:Calvin University Chapel\, Grand Rapids\, MI
 DESCRIPTION:Classical\, 7:30 PM. Tickets/info: https://calvin.edu/events/c
  hamber-music-recital-1808350200 (confirm details with the venue)
 URL:https://calvin.edu/events/chamber-music-recital-1808350200
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-21-movements-happier-now-usa-tour-2027-with-f-76rhst@gr-concer
+ ts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270421T190000
+DTEND;TZID=America/Detroit:20270421T220000
+SUMMARY:Movements – Happier Now USA Tour 2027 (with Free Throw\, Wayside\,
+  Bike Routes)
+LOCATION:The Intersection (main room)\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 7:00 PM. Tickets/info: https://sectionlive.com/event/mo
+ vements-happier-now-usa-tour-2027/the-intersection/grand-rapids-michigan/
+  (confirm details with the venue)
+URL:https://sectionlive.com/event/movements-happier-now-usa-tour-2027/the-
+ intersection/grand-rapids-michigan/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-22-jeff-dunham-inappropriate-contact@gr-concerts
@@ -5799,6 +5884,19 @@ URL:https://www.etix.com/ticket/p/71473899/sim-hooman-after-all-world-tour
  -grand-rapids-the-intersection-elevation
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-30-hippie-sabotage-high-off-revolution-tour-2027@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270430T200000
+DTEND;TZID=America/Detroit:20270430T230000
+SUMMARY:Hippie Sabotage – High Off Revolution Tour 2027
+LOCATION:The Intersection (main room)\, Grand Rapids\, MI
+DESCRIPTION:Electronic\, 8:00 PM. Tickets/info: https://sectionlive.com/ev
+ ent/hippie-sabotage-high-off-revolution-tour-2027/the-intersection/grand-
+ rapids-michigan/ (confirm details with the venue)
+URL:https://sectionlive.com/event/hippie-sabotage-high-off-revolution-tour
+ -2027/the-intersection/grand-rapids-michigan/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-02-revival-the-creedence-clearwater-story@gr-concerts
 DTSTAMP:20261201T120000Z
 DTSTART;TZID=America/Detroit:20270502T190000
@@ -6009,6 +6107,19 @@ DESCRIPTION:Orchestral\, 3:00 PM. Tickets/info: https://www.grysco.org/con
 URL:https://www.grysco.org/concerts
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-16-steph-tolev-vulgarian-2027-tour@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270516T190000
+DTEND;TZID=America/Detroit:20270516T220000
+SUMMARY:Steph Tolev – Vulgarian 2027 Tour
+LOCATION:The Intersection (main room)\, Grand Rapids\, MI
+DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://sectionlive.com/event/
+ stephtolev/the-intersection/grand-rapids-michigan/ (confirm details with 
+ the venue)
+URL:https://sectionlive.com/event/stephtolev/the-intersection/grand-rapids
+ -michigan/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-17-slomosa@gr-concerts
 DTSTAMP:20261119T120000Z
 DTSTART;TZID=America/Detroit:20270517T190000
@@ -6163,6 +6274,17 @@ URL:https://www.ticketmaster.com/jewel-an-evening-with-jewel-new-buffalo-m
  ichigan-06-04-2027/event/040065818D642B28
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-06-05-sarah-silverman-live@gr-concerts
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270605T190000
+DTEND;TZID=America/Detroit:20270605T220000
+SUMMARY:Sarah Silverman Live
+LOCATION:GLC Live at 20 Monroe\, Grand Rapids\, MI
+DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.livenation.com/eve
+ nt/vv1kOZ_b7wG7WQrg/sarah-silverman-live (confirm details with the venue)
+URL:https://www.livenation.com/event/vv1kOZ_b7wG7WQrg/sarah-silverman-live
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-06-10-pizza-bagels-jewish-theatre-grand-rapids-j-nx8pr@gr-concert
  s
 DTSTAMP:20261023T120000Z
@@ -6230,6 +6352,18 @@ DESCRIPTION:Tribute\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p
  ersection-elevation (confirm details with the venue)
 URL:https://www.etix.com/ticket/p/89966685/supersonic-north-americas-tribu
  te-to-oasis-grand-rapids-the-intersection-elevation
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-30-third-eye-blind-311-summer-gods-tour-with-170ajr@gr-concert
+ s
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/Detroit:20270630T181500
+DTEND;TZID=America/Detroit:20270630T211500
+SUMMARY:Third Eye Blind & 311 – Summer Gods Tour (with Saves The Day)
+LOCATION:Acrisure Amphitheater\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 6:15 PM. Tickets/info: https://www.acrisureamphitheater
+ .com/events/2027/third-eye-blind (confirm details with the venue)
+URL:https://www.acrisureamphitheater.com/events/2027/third-eye-blind
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-26-eric-andre-subtle@gr-concerts
