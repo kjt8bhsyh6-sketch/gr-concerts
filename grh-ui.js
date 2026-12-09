@@ -228,9 +228,17 @@
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
 
-  // ---- Inline icon constants for Quick Action pick buttons and phone Just Announced chip ----
-  var QA_ICO_GOING = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg>';
-  var QA_ICO_INTERESTED = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
+  // ---- Action-row pick icons: shapes live once per page in the inline <symbol> sprite (#grh-qa-...); buttons point to them with <use>. ----
+  function qaIcon(name) {
+    return '<svg class="qa-ico" aria-hidden="true"><use href="#grh-qa-' + name + '"/></svg>';
+  }
+  // Visible text of a Going / Interested button: a pressed one adds a check mark and a filled icon, so the state is not shown by colour alone (WCAG 1.4.1).
+  function qaPickLabel(kind, on) {
+    return (kind === 'going' ? 'Going' : 'Interested') + (on ? ' \u2713' : '');
+  }
+  function qaPickIcon(kind, on) {
+    return qaIcon(kind === 'going' ? (on ? 'star-fill' : 'star') : (on ? 'heart-fill' : 'heart'));
+  }
   var JA_SPARK_SVG = '<svg class="ja-spark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.5l2.2 5.6 5.8.4-4.5 3.7 1.5 5.6L12 14.7l-5 3.1 1.5-5.6L4 8.5l5.8-.4z"/></svg>';
 
   // ---- Marks sync helper ----
@@ -246,10 +254,14 @@
     if (!btn || !btn.classList || !btn.classList.contains('qa')) return;
     var kind = btn.dataset.pick;
     if (kind !== 'going' && kind !== 'interested') return;
-    var label = kind === 'going' ? 'Going' : 'Interested';
-    var svg = kind === 'going' ? QA_ICO_GOING : QA_ICO_INTERESTED;
-    if (force || !btn.querySelector('svg') || !btn.querySelector('.qa-label')) {
-      btn.innerHTML = svg + '<span class="qa-label">' + label + '</span>';
+    var on = markState(btn.dataset.id || btn.dataset.show) === kind;
+    var label = qaPickLabel(kind, on);
+    var iconName = kind === 'going' ? (on ? 'star-fill' : 'star') : (on ? 'heart-fill' : 'heart');
+    var use = btn.querySelector('use');
+    var lab = btn.querySelector('.qa-label');
+    var stale = !use || use.getAttribute('href') !== '#grh-qa-' + iconName || !lab || lab.textContent !== label;
+    if (force || stale) {
+      btn.innerHTML = qaPickIcon(kind, on) + '<span class="qa-label">' + label + '</span>';
     }
     btn.setAttribute('aria-label', label + ': ' + (btn.dataset.title || ''));
   }
@@ -457,9 +469,10 @@
     el.hidden = false;
     var sig = (filtered ? 'f' : 'n') + '|' + list.length + '|' + list.map(function (it) { return it.id; }).join(',');
     var st = pstate[key];
-    if (st && st.sig === sig) return;
+    if (st && st.sig === sig) { initQaRoving(el); return; }
     var r = D.renderPanel(key, list, { filtered: filtered });
     el.innerHTML = r.html;
+    initQaRoving(el);
     pstate[key] = { sig: sig, chunks: r.chunks, revealed: 0, total: r.total };
   }
   function clearPanel(key) {
@@ -475,6 +488,7 @@
     var batch = el.querySelector('[data-batch]');
     if (!batch) return false;
     batch.insertAdjacentHTML('beforeend', ch.html);
+    initQaRoving(batch);
     var btn = el.querySelector('[data-show-more]');
     var meta = btn && btn.querySelector('.show-more-meta');
     if (meta) meta.textContent = '(' + ch.through + ' of ' + st.total + ' shown)';
@@ -1105,6 +1119,39 @@
   })();
 
   onUpdateHooks.push(function () { restoreQaLabels(); });
+
+  // ---- Action rows: one Tab stop per row; Left/Right/Home/End move between the actions (roving tabindex) ----
+  function initQaRoving(scope) {
+    var root = scope || document;
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('.qa-row').forEach(function (row) {
+      if (row.dataset.qaRoving) return;
+      row.dataset.qaRoving = '1';
+      var items = function () { return Array.prototype.slice.call(row.querySelectorAll('button.qa')); };
+      var list = items();
+      if (list.length > 1) list.forEach(function (b, i) { b.tabIndex = i === 0 ? 0 : -1; });
+      row.addEventListener('focusin', function (e) {
+        var b = e.target.closest && e.target.closest('button.qa');
+        if (!b || !row.contains(b)) return;
+        items().forEach(function (x) { x.tabIndex = x === b ? 0 : -1; });
+      });
+      row.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+        if (e.target.closest && e.target.closest('.qa-pop')) return; // choices inside an open chooser keep their own keys
+        var list = items();
+        var i = list.indexOf(document.activeElement);
+        if (i === -1 || list.length < 2) return;
+        var n = e.key === 'ArrowRight' ? list[(i + 1) % list.length]
+          : e.key === 'ArrowLeft' ? list[(i - 1 + list.length) % list.length]
+          : e.key === 'Home' ? list[0] : list[list.length - 1];
+        e.preventDefault();
+        list.forEach(function (x) { x.tabIndex = x === n ? 0 : -1; });
+        n.focus();
+      });
+    });
+  }
+  onUpdateHooks.push(initQaRoving);
+  initQaRoving();
 
   // Desktop one-line filter row roving tabindex
   (function () {

@@ -1075,13 +1075,22 @@
     return '<p class="' + (cls || 'ftc-note') + '">Affiliate link — we may earn a commission. <a href="about.html#disclosure">Learn more</a></p>';
   }
 
-  var QA_ICO_INFO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>';
-  var QA_ICO_GOING = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></svg>';
-  var QA_ICO_INTERESTED = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>';
-  var QA_ICO_SHARE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/></svg>';
-  var QA_ICO_CAL = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
-  var QA_ICO_MAP = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
-  var QA_ICO_CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  // Action-row icons: each shape is defined once per page in ICON_SPRITE (inline <symbol>s); rows point to it with <use href="#grh-qa-...">.
+  var ICON_SPRITE = '<svg class="grh-sprite" aria-hidden="true" focusable="false" width="0" height="0"><symbol id="grh-qa-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol><symbol id="grh-qa-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></symbol><symbol id="grh-qa-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></symbol><symbol id="grh-qa-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.4M8.4 13.2l7.2 4.4"/></symbol><symbol id="grh-qa-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="grh-qa-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="grh-qa-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></symbol><symbol id="grh-qa-star-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z"/></symbol><symbol id="grh-qa-heart-fill" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></symbol></svg>';
+  function qaIcon(name, size) {
+    size = size || 22;
+    return '<svg class="qa-ico' + (size === 16 ? ' qa-ico-sm' : '') + '" aria-hidden="true"><use href="#grh-qa-' + name + '"/></svg>';
+  }
+  function qaPickLabel(kind, on) {
+    return (kind === 'going' ? 'Going' : 'Interested') + (on ? ' \u2713' : '');
+  }
+  var QA_ICO_INFO = qaIcon('info');
+  var QA_ICO_GOING = qaIcon('star');
+  var QA_ICO_INTERESTED = qaIcon('heart');
+  var QA_ICO_SHARE = qaIcon('share');
+  var QA_ICO_CAL = qaIcon('cal');
+  var QA_ICO_MAP = qaIcon('map');
+  var QA_ICO_CHEV = qaIcon('chev', 16);
 
   function renderActionRow(item, linerId, panelWk) {
     var a = h(item.aname);
@@ -1097,8 +1106,8 @@
     html += '<button type="button" class="qa qa-details" data-toggle-liner="' + lid + '" aria-expanded="false" aria-controls="' + lid + '" aria-label="' + h(detText) + ' for ' + a + '">' + QA_ICO_INFO + '<span class="qa-label">' + h(detText) + '</span></button>';
 
     if (!isNote) {
-      html += '<button type="button" class="qa b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="Going: ' + a + '">' + QA_ICO_GOING + '<span class="qa-label">Going</span></button>';
-      html += '<button type="button" class="qa b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="Interested: ' + a + '">' + QA_ICO_INTERESTED + '<span class="qa-label">Interested</span></button>';
+      html += '<button type="button" class="qa b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + qaPickLabel('going', cur === 'going') + ': ' + a + '">' + qaIcon(cur === 'going' ? 'star-fill' : 'star') + '<span class="qa-label">' + qaPickLabel('going', cur === 'going') + '</span></button>';
+      html += '<button type="button" class="qa b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + qaPickLabel('interested', cur === 'interested') + ': ' + a + '">' + qaIcon(cur === 'interested' ? 'heart-fill' : 'heart') + '<span class="qa-label">' + qaPickLabel('interested', cur === 'interested') + '</span></button>';
     }
 
     html += '<button type="button" class="qa b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + '">' + QA_ICO_SHARE + '<span class="qa-label">Share</span></button>';
@@ -1513,6 +1522,7 @@
     var ledgerBody = panelShells();
 
     root.innerHTML =
+      ICON_SPRITE +
       '<div class="view" id="' + h(CFG.viewId) + '" data-view="' + h(page) + '" data-noun="' + h(CFG.noun) + '">' +
         renderCommandZone() +
         renderJustAnnounced() +
