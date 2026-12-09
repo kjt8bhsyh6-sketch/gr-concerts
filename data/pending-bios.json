@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08",
-  "count": 174,
+  "generated": "2026-12-09",
+  "count": 176,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -1217,6 +1217,16 @@
       "added": "2026-10-30"
     },
     {
+      "artist": "Party Foul – Party Hits (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-02-12"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/party-foul/",
+      "added": "2026-12-09"
+    },
+    {
       "artist": "2000's Rave – Party Like It's 2003",
       "week": "later",
       "dates": [
@@ -1555,6 +1565,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/wubz-shop-presents-knight-club-the-pyramid-scheme-tickets/15071243",
       "added": "2026-12-01"
+    },
+    {
+      "artist": "PAW Patrol Live! “A Mighty Adventure” (Mar 30–31)",
+      "week": "later",
+      "dates": [
+        "2027-03-30"
+      ],
+      "venue": "DeVos Performance Hall",
+      "link": "https://www.devosperformancehall.com/events/2027/paw-patrol-live",
+      "added": "2026-12-09"
     },
     {
       "artist": "Tiffany Engle Faculty Recital (saxophone)",
