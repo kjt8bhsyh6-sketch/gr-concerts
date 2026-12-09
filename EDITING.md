@@ -85,7 +85,9 @@ When `sports-bios.js` has an entry for that team (and the opponent, when there i
 - A card is **NEW** when its `added` date is within the last `NEW_DAYS` days (config.js, default 7), counted in the visitor's browser against today's date in Grand Rapids time.
 - NEW cards get a gold **NEW** pill in the top corner, a warm tinted background with a gold glow, and a small "Added Oct 19" line. Older cards stay plain. The badge is real text, so it doesn't rely on color alone.
 - Above the filters, a line reads "**N** new listings added this week" with a **Show only new** button. The button toggles the same "New only" checkbox. The line is hidden when nothing is new.
-- The Just Announced box works the same as before (newest `added` first) and now uses the same gold NEW pill.
+- The Just Announced box still lists the newest `added` shows first. Its header is now a gold, navy-outlined pill with a star, an `N new` badge and a "See what's new ›" cue (the outline and round shape keep it distinct from the flat gold Tickets buttons). On phone the same look is the Just Announced chip in the swipe row.
+- The genre / team / type chip row has arrow buttons on desktop (disabled at each end) and a one-line scrolling row with a "Swipe sideways" hint inside the phone Filters sheet. Logic: `scrollEdges`, `scrollStep` in `grh-ui.js`.
+- The old More dropdown is gone. Each listing has an always-visible row: Details & bio, Going, Interested, Share, plus Calendar ▾ and Map ▾ that each offer Apple or Google (Escape closes, focus returns to the button). Built in `renderActionRow` (`grh-render.js`).
 - So the badge means something, set `added` to the real day you add each item. Don't bulk-update old items.
 - **Testing only:** add `?today=2026-10-25` to the URL to pretend it's that day. Add `&demo=mix` to also back-date 2 of every 3 items by 30 days, in your browser only, so you can see NEW and older cards side by side. Example: `index.html?today=2026-10-21&demo=mix`. Visitors never see this unless they use those URLs.
 
