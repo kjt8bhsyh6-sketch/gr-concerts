@@ -24,17 +24,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:2026-12-08-grand-rapids-gold-vs-wisconsin-herd@gr-concerts
-DTSTAMP:20261020T120000Z
-DTSTART;TZID=America/Detroit:20261208T190000
-DTEND;TZID=America/Detroit:20261208T220000
-SUMMARY:Grand Rapids Gold vs. Wisconsin Herd
-LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Basketball (NBA G League)\, 7:00 PM. Tickets/info: https://www
- .gofevo.com/group/2026274315?ref=W (confirm details with the venue)
-URL:https://www.gofevo.com/group/2026274315?ref=W
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-grand-rapids-griffins-vs-milwaukee-admirals@gr-concerts
 DTSTAMP:20261020T120000Z
 DTSTART;TZID=America/Detroit:20261218T190000
