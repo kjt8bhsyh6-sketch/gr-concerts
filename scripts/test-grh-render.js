@@ -125,3 +125,138 @@ test('seasonal events are grouped by season and keep their counts', () => {
   assert.match(p.html, /class="day-group season-group"/);
   assert.equal(p.total, 2);
 });
+
+test('chip strip renders scroll arrows, resolving aria-controls, and page-specific phone hints', () => {
+  const pages = [
+    {
+      noun: 'genres',
+      html: loadPage({ page: 'concerts', concerts: [concert({})] }).els.root.innerHTML
+    },
+    {
+      noun: 'teams',
+      html: loadPage({
+        page: 'sports',
+        games: [{ team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g' }]
+      }).els.root.innerHTML
+    },
+    {
+      noun: 'types',
+      html: loadPage({
+        page: 'seasonal',
+        seasonal: [{ type: 'Holiday', name: 'Lights', location: 'Park', when: 'Dec 1-31', sort: '2026-12-01', end: '2026-12-31', link: 'https://example.com/l' }]
+      }).els.root.innerHTML
+    }
+  ];
+  const ids = new Set();
+  for (const p of pages) {
+    const idMatch = p.html.match(/<div class="chip-strip" id="([^"]+)"/);
+    assert.ok(idMatch, 'chip-strip has id for ' + p.noun);
+    const stripId = idMatch[1];
+    ids.add(stripId);
+    assert.match(p.html, /<div class="cs-block"><div class="cs-row at-start">/);
+    assert.match(
+      p.html,
+      new RegExp('<button type="button" class="cs-arrow cs-prev" disabled aria-disabled="true" aria-label="Show earlier ' + p.noun + '" aria-controls="' + stripId + '"><svg ')
+    );
+    assert.match(
+      p.html,
+      new RegExp('<button type="button" class="cs-arrow cs-next" aria-label="Show more ' + p.noun + '" aria-controls="' + stripId + '"><svg ')
+    );
+    assert.match(
+      p.html,
+      new RegExp('<p class="cs-hint">Swipe sideways for more ' + p.noun + ' <span aria-hidden="true">›</span></p>')
+    );
+  }
+  assert.equal(ids.size, 3);
+});
+
+test('listing rows render the six compact actions in order with no More menu', () => {
+  const r = loadPage({ page: 'concerts', concerts: [concert({ artist: 'The Band', venue: 'The Intersection' })] });
+  const html = r.data.renderPanel('this', r.data.rows, {}).html;
+  assert.doesNotMatch(html, /more-menu|more-popover|menu-item/);
+  assert.ok(html.indexOf('class="qa-row"') > html.indexOf('class="show-actions"'));
+  assert.ok(html.indexOf('class="qa-row"') < html.indexOf('class="liner-note"'));
+
+  const qaBtns = [...html.matchAll(/<button[^>]*class="qa[^"]*"[^>]*aria-label="([^"]+)"[^>]*>[\s\S]*?<span class="qa-label">([^<]+)<\/span>[\s\S]*?<\/button>/g)];
+  assert.deepEqual(qaBtns.map((m) => m[2]), ['Details', 'Going', 'Interested', 'Share', 'Calendar', 'Map']);
+  for (const m of qaBtns) {
+    assert.ok(m[1].startsWith(m[2]), `aria-label "${m[1]}" should start with visible "${m[2]}"`);
+  }
+
+  for (const kind of ['cal', 'map']) {
+    const trig = html.match(new RegExp('data-qa-trigger="' + kind + '" aria-expanded="false" aria-controls="([^"]+)"'));
+    assert.ok(trig, kind + ' trigger has aria-expanded="false" and aria-controls');
+    assert.match(html, new RegExp('<div class="qa-pop" id="' + trig[1] + '" role="group"[^>]*data-lazy-pop="' + kind + '"[^>]* hidden></div>'));
+  }
+
+  // Details & bio when bios exist vs Details when no bio exists
+  const sp = loadPage({
+    page: 'sports',
+    games: [
+      { team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g1' },
+      { team: 'West Michigan Whitecaps', opponent: 'Lansing Lugnuts', date: '2026-12-11', time: '7:00 PM', venue: 'LMCU Ballpark', link: 'https://example.com/g2' }
+    ],
+    sportsBios: { 'Grand Rapids Griffins': { text: 'AHL hockey in GR.', source: 'https://griffinshockey.com/' } }
+  });
+  const spHtml = sp.data.renderPanel('this', sp.data.rows, {}).html;
+  assert.match(spHtml, /class="qa qa-details"[^>]*aria-label="Details &amp; bio for Grand Rapids Griffins vs\. Chicago Wolves"[^>]*>[\s\S]*?<span class="qa-label">Details &amp; bio<\/span>/);
+  assert.match(spHtml, /class="qa qa-details"[^>]*aria-label="Details for West Michigan Whitecaps vs\. Lansing Lugnuts"[^>]*>[\s\S]*?<span class="qa-label">Details<\/span>/);
+});
+
+test('off-season notes only get Details + Share and venue-less listings omit Map', () => {
+  const sp = loadPage({ page: 'sports', games: [] });
+  const noteItem = {
+    id: 'note-whitecaps',
+    kind: 'note',
+    wk: 'later',
+    date: '',
+    end: '',
+    endDate: '',
+    day: 'off',
+    time: '',
+    title: 'West Michigan Whitecaps',
+    aname: 'West Michigan Whitecaps',
+    team: 'West Michigan Whitecaps',
+    venue: 'LMCU Ballpark',
+    sport: 'Baseball',
+    noteText: 'Back in April.',
+    ticket: { ok: true, href: 'https://example.com/caps', affiliate: false },
+    ticketLabel: 'Season info',
+    isNew: false,
+    added: '',
+    bios: [{ title: 'West Michigan Whitecaps', text: 'High-A baseball.', source: '' }],
+    tags: ['Baseball', 'Off-season'],
+    facts: [['Season', 'Off-season']],
+    summary: ''
+  };
+  const noteHtml = sp.data.renderPanel('later', [noteItem], {}).html;
+  const noteLabels = [...noteHtml.matchAll(/<span class="qa-label">([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(noteLabels, ['Details &amp; bio', 'Share']);
+  assert.doesNotMatch(noteHtml, /data-pick=|data-qa-trigger="cal"|data-qa-trigger="map"/);
+
+  const noVenue = loadPage({ page: 'concerts', concerts: [concert({ artist: 'Pop-up Set', venue: '' })] });
+  const nvHtml = noVenue.data.renderPanel('this', noVenue.data.rows, {}).html;
+  const nvLabels = [...nvHtml.matchAll(/<span class="qa-label">([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(nvLabels, ['Details', 'Going', 'Interested', 'Share', 'Calendar']);
+  assert.doesNotMatch(nvHtml, /data-qa-trigger="map"/);
+});
+
+test('Just Announced summary shows star SVG, N new badge, no emoji, and aria-expanded="false"', () => {
+  const oneHtml = loadPage({
+    page: 'concerts',
+    concerts: [concert({ artist: 'Fresh Act', added: '2026-12-07' })]
+  }).els.root.innerHTML;
+  assert.match(oneHtml, /<details class="just-box ja-a" id="just"><summary aria-expanded="false">/);
+  assert.match(oneHtml, /<svg class="ja-spark"[^>]*aria-hidden="true"/);
+  assert.match(oneHtml, /<span class="ja-badge just-count">1 new<\/span>/);
+  assert.match(oneHtml, /See what's new/);
+  assert.match(oneHtml, /Hide list/);
+  assert.doesNotMatch(oneHtml, /🆕/);
+
+  const many = Array.from({ length: 9 }, (_, i) =>
+    concert({ artist: 'New Act ' + i, date: '2026-12-' + String(10 + i).padStart(2, '0'), added: '2026-12-07' })
+  );
+  const eightHtml = loadPage({ page: 'concerts', concerts: many }).els.root.innerHTML;
+  assert.match(eightHtml, /<span class="ja-badge just-count">8 new<\/span>/);
+  assert.doesNotMatch(eightHtml, /🆕/);
+});

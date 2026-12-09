@@ -102,3 +102,71 @@ test('cssEsc makes a hash safe to use inside a selector', () => {
   assert.match(e, /\\"/);
   assert.equal(logic.cssEsc('show-abc_1'), 'show-abc_1');
 });
+
+test('scroll cue and chooser helpers are exported on GRH_LOGIC without a DOM', () => {
+  const { logic } = env();
+  for (const k of ['scrollEdges', 'scrollStep', 'chooserKeyAction']) {
+    assert.equal(typeof logic[k], 'function', k);
+  }
+});
+
+test('scrollEdges and scrollStep handle overflow, boundaries, 2px tolerance, and rounding', () => {
+  const { logic } = env();
+  const edges = (x, cw, sw) => ({ ...logic.scrollEdges(x, cw, sw) });
+
+  // no overflow (including within 2px tolerance and zero dimensions)
+  assert.deepEqual(edges(0, 400, 300), { overflow: false, atStart: true, atEnd: true });
+  assert.deepEqual(edges(0, 400, 400), { overflow: false, atStart: true, atEnd: true });
+  assert.deepEqual(edges(0, 400, 402), { overflow: false, atStart: true, atEnd: true });
+  assert.deepEqual(edges(0, 0, 0), { overflow: false, atStart: true, atEnd: true });
+
+  // overflow at start (2px tolerance + negative overscroll)
+  assert.deepEqual(edges(0, 400, 800), { overflow: true, atStart: true, atEnd: false });
+  assert.deepEqual(edges(2, 400, 800), { overflow: true, atStart: true, atEnd: false });
+  assert.deepEqual(edges(-5, 400, 800), { overflow: true, atStart: true, atEnd: false });
+
+  // overflow in middle
+  assert.deepEqual(edges(3, 400, 800), { overflow: true, atStart: false, atEnd: false });
+  assert.deepEqual(edges(200, 400, 800), { overflow: true, atStart: false, atEnd: false });
+  assert.deepEqual(edges(397, 400, 800), { overflow: true, atStart: false, atEnd: false });
+
+  // overflow at end (2px tolerance + overscroll past max)
+  assert.deepEqual(edges(398, 400, 800), { overflow: true, atStart: false, atEnd: true });
+  assert.deepEqual(edges(400, 400, 800), { overflow: true, atStart: false, atEnd: true });
+  assert.deepEqual(edges(420, 400, 800), { overflow: true, atStart: false, atEnd: true });
+
+  // scrollStep: 70% rounded, signed, no -0
+  assert.equal(logic.scrollStep(500, 1), 350);
+  assert.equal(logic.scrollStep(500, -1), -350);
+  assert.equal(logic.scrollStep(333, 1), 233);
+  assert.equal(logic.scrollStep(333, -1), -233);
+  assert.equal(logic.scrollStep(0, 1), 0);
+  assert.equal(logic.scrollStep(0, -1), 0);
+  assert.equal(logic.scrollStep(500, 0), 0);
+});
+
+test('chooserKeyAction covers open, close, next, prev, and ignored keys', () => {
+  const { logic } = env();
+  const cases = [
+    ['ArrowDown', false, true, 'open-first'],
+    ['ArrowDown', true, true, 'open-first'],
+    ['ArrowDown', true, false, 'next'],
+    ['ArrowDown', false, false, null],
+    ['ArrowUp', true, false, 'prev'],
+    ['ArrowUp', false, false, null],
+    ['ArrowUp', true, true, null],
+    ['ArrowUp', false, true, null],
+    ['Escape', true, true, 'close-focus-trigger'],
+    ['Escape', true, false, 'close-focus-trigger'],
+    ['Escape', false, true, null],
+    ['Escape', false, false, null],
+    ['Enter', false, true, null],
+    ['Tab', true, false, null],
+    [' ', false, true, null],
+    ['ArrowLeft', true, false, null],
+    ['ArrowRight', true, false, null]
+  ];
+  for (const [key, isOpen, onTrigger, want] of cases) {
+    assert.equal(logic.chooserKeyAction(key, isOpen, onTrigger), want, `${key} open=${isOpen} trig=${onTrigger}`);
+  }
+});
