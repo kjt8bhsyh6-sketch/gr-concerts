@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09",
-  "count": 176,
+  "generated": "2026-12-10",
+  "count": 198,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -11,26 +11,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/jellybean-station-improv-comedy-show",
       "added": "2026-10-22"
-    },
-    {
-      "artist": "The Mitten Pickers",
-      "week": "this",
-      "dates": [
-        "2026-12-09"
-      ],
-      "venue": "SpeakEZ Lounge",
-      "link": "https://localspins.com/local-spins-speakez-lounge-the-fall-lineup-of-michigan-stars-in-an-intimate-setting-local-spins/",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Lily Bomb + Zero Sun + Two Dollar Bills",
-      "week": "this",
-      "dates": [
-        "2026-12-09"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/lily-bomb-zero-sun-the-pyramid-scheme-tickets/14435274",
-      "added": "2026-11-12"
     },
     {
       "artist": "Candlelight: Christmas Carols on Strings (Dec 10)",
@@ -85,7 +65,7 @@
       "added": "2026-10-19"
     },
     {
-      "artist": "Midwest Skies presents the 4th Annual Ugly Sweater Party ft. Hexing + On Vacation + American Cheese",
+      "artist": "Midwest Skies presents the 4th Annual Ugly Sweater Party ft. Hexing + Kept On Hold + American Cheese",
       "week": "this",
       "dates": [
         "2026-12-11"
@@ -275,13 +255,13 @@
       "added": "2026-12-01"
     },
     {
-      "artist": "Kill The Mood + The Half Notes + Redbelly",
+      "artist": "Kill The Mood + Reckless Rhythms + Redbelly",
       "week": "this",
       "dates": [
         "2026-12-13"
       ],
       "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/kill-the-mood-the-the-pyramid-scheme-tickets/15013423",
+      "link": "https://www.ticketweb.com/event/kill-the-mood-reckless-the-pyramid-scheme-tickets/15013423",
       "added": "2026-10-20"
     },
     {
@@ -506,6 +486,16 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "6th Annual Park Theatre Open Mic Red & Green Party",
+      "week": "later",
+      "dates": [
+        "2026-12-22"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/6th-annual-park-theatre-open-mic-red-green-party/",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "Nathan Walton & the Remedy",
       "week": "later",
       "dates": [
@@ -536,6 +526,16 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "A Night of R&B and Old School Hip Hop ft. DJ Composition + Troy Ceasar",
+      "week": "later",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/a-night-of-rb-and-the-pyramid-scheme-tickets/15083183",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "Pinball Disco ft. The DJ Bob Marino + Drop Catch + Slim Buddha + The Seventh",
       "week": "later",
       "dates": [
@@ -546,7 +546,7 @@
       "added": "2026-10-30"
     },
     {
-      "artist": "Cast/Miscast Caberet (West Michigan Theatre Company)",
+      "artist": "Cast/Miscast Caberet (West Michigan Theatre Company) (5:30 PM)",
       "week": "later",
       "dates": [
         "2026-12-28"
@@ -554,6 +554,16 @@
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/west-michigan-theatre-company-presents-cast-miscast-caberet/",
       "added": "2026-11-17"
+    },
+    {
+      "artist": "Cast/Miscast Caberet (West Michigan Theatre Company) (8 PM)",
+      "week": "later",
+      "dates": [
+        "2026-12-28"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/west-michigan-theatre-company-presents-cast-miscast-caberet-8pm/",
+      "added": "2026-12-10"
     },
     {
       "artist": "Hypakritz (Ascend Lounge)",
@@ -636,14 +646,14 @@
       "added": "2026-11-19"
     },
     {
-      "artist": "Holland's Ultimate New Year's Eve Bash",
+      "artist": "Cultura Group presents FIESTA HOUSE",
       "week": "later",
       "dates": [
-        "2026-12-31"
+        "2027-01-01"
       ],
-      "venue": "Park Theatre (Holland)",
-      "link": "https://parktheatreholland.org/event/hollands-ultimate-new-years-eve-bash/",
-      "added": "2026-12-01"
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/cultura-group-presents-fiesta-house-the-pyramid-scheme-tickets/15098193",
+      "added": "2026-12-10"
     },
     {
       "artist": "River City Improv (Jan 2)",
@@ -796,6 +806,26 @@
       "added": "2026-10-28"
     },
     {
+      "artist": "High Score Comedy: Round 13",
+      "week": "later",
+      "dates": [
+        "2027-01-13"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/high-score-comedy-round-13-the-pyramid-scheme-tickets/15102303",
+      "added": "2026-12-10"
+    },
+    {
+      "artist": "BbyMutha",
+      "week": "later",
+      "dates": [
+        "2027-01-14"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/bbymutha-the-pyramid-scheme-tickets/15088553",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "House Party: A Sweaty Love-Letter To The 2010s Rager",
       "week": "later",
       "dates": [
@@ -844,6 +874,16 @@
       "venue": "Midtown GR (at Studio Park)",
       "link": "https://www.themidtowngr.com/shows-events/detail/Mark-Lavengood-Band",
       "added": "2026-11-12"
+    },
+    {
+      "artist": "Gimme Gimme Disco: The Ultimate ABBA & Disco Party",
+      "week": "later",
+      "dates": [
+        "2027-01-15"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/gimme-gimme-disco-the-ultimate-abba-disco-party/",
+      "added": "2026-12-10"
     },
     {
       "artist": "Mega 80's – The Ultimate 80's Retro Party (Jan 16)",
@@ -896,6 +936,16 @@
       "added": "2026-11-18"
     },
     {
+      "artist": "Moravian + Coastal Club + Feeding Grizzlies",
+      "week": "later",
+      "dates": [
+        "2027-01-16"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/moravian-coastal-club-the-pyramid-scheme-tickets/15070213",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "The Bloody Pickups + The Ultraviolets + The Mannequins + Dog Skull",
       "week": "later",
       "dates": [
@@ -904,6 +954,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/the-bloody-pickups-the-the-pyramid-scheme-tickets/15070353",
       "added": "2026-11-27"
+    },
+    {
+      "artist": "CHVRCH Presents: DVSK – Darkwave",
+      "week": "later",
+      "dates": [
+        "2027-01-21"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/chvrch-presents-dvsk-the-pyramid-scheme-tickets/15098243",
+      "added": "2026-12-10"
     },
     {
       "artist": "Shapel Lacey (Jan 22)",
@@ -924,6 +984,16 @@
       "venue": "Tip Top Deluxe Bar & Grill",
       "link": "https://www.ticketweb.com/event/the-deltaz-tip-top-deluxe-bar-tickets/14355574",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Squatch + Flood The Desert + Once Upon A Bison + Riot Punch",
+      "week": "later",
+      "dates": [
+        "2027-01-22"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/squatch-flood-the-desert-the-pyramid-scheme-tickets/15088753",
+      "added": "2026-12-10"
     },
     {
       "artist": "Natalie Cuomo",
@@ -974,6 +1044,16 @@
       "venue": "Lowell Arts at Sound Check",
       "link": "https://www.lowellarts.org/music-concerts/lowell-arts-at-sound-check",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "A Conversation with Pete Buttigieg",
+      "week": "later",
+      "dates": [
+        "2027-01-27"
+      ],
+      "venue": "GLC Live at 20 Monroe",
+      "link": "https://www.ticketmaster.com/a-conversation-with-pete-buttigieg-grand-rapids-michigan-01-27-2027/event/08006584D266912F",
+      "added": "2026-12-10"
     },
     {
       "artist": "Emo Night Karaoke",
@@ -1076,6 +1156,16 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "Lily Bomb + Zero Sun + Two Dollar Bills (rescheduled from Dec 9, 2026)",
+      "week": "later",
+      "dates": [
+        "2027-01-31"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/rescheduled-lily-bomb-zero-the-pyramid-scheme-tickets/14435274",
+      "added": "2026-11-12"
+    },
+    {
       "artist": "Winter Nights: Grand Rapids Ballet",
       "week": "later",
       "dates": [
@@ -1135,6 +1225,16 @@
       "venue": "Midtown GR (at Studio Park)",
       "link": "https://www.themidtowngr.com/shows-events/detail/River-City-Improv",
       "added": "2026-11-18"
+    },
+    {
+      "artist": "CLUB CARTER: Jay-Z & Beyoncé Club Night",
+      "week": "later",
+      "dates": [
+        "2027-02-06"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/club-carter-jay-z-the-pyramid-scheme-tickets/15088583",
+      "added": "2026-12-10"
     },
     {
       "artist": "All Things Equal – The Life & Trials of Ruth Bader Ginsburg",
@@ -1277,6 +1377,16 @@
       "added": "2026-11-19"
     },
     {
+      "artist": "Small Town Titans + Scotty Austin (formerly of Saving Abel) w/ Shallow Side",
+      "week": "later",
+      "dates": [
+        "2027-02-19"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/small-town-titans-ssmall-town-titans-scotty-austin-formerly-of-saving-abel-w-shallow-sidecotty-austin-formerly-of-saving-abel-w-shallow-side/",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "Buffalo Traffic Jam – Pictures of You Tour",
       "week": "later",
       "dates": [
@@ -1315,6 +1425,26 @@
       "venue": "Calvin University Chapel",
       "link": "https://calvin.edu/events/wind-ensemble-concert-1803169800",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Hairmania – 80's Hard Rock Tribute (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-02-20"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/hairmania-4/",
+      "added": "2026-12-10"
+    },
+    {
+      "artist": "(Hed) P.E. + Primer 55",
+      "week": "later",
+      "dates": [
+        "2027-02-24"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/hed-pe-primer-55-the-pyramid-scheme-tickets/15084313",
+      "added": "2026-12-10"
     },
     {
       "artist": "Youth Fountain + Not My Weekend + Beachglass + The Lonely Waiting Room",
@@ -1365,6 +1495,26 @@
       "venue": "Coral Gables (Saugatuck)",
       "link": "https://www.saugatuckcomedy.com/product/matt-lauria-tba/32",
       "added": "2026-11-02"
+    },
+    {
+      "artist": "Shorts & Sounds: Volume 2 (short films + live indie music)",
+      "week": "later",
+      "dates": [
+        "2027-02-28"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/shorts-sounds-volume-2/",
+      "added": "2026-12-10"
+    },
+    {
+      "artist": "High Score Comedy: Round 14",
+      "week": "later",
+      "dates": [
+        "2027-02-28"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/high-score-comedy-round-14-the-pyramid-scheme-tickets/15102313",
+      "added": "2026-12-10"
     },
     {
       "artist": "Calvin Symphonic Band & Rockford Community Band",
@@ -1487,6 +1637,16 @@
       "added": "2026-11-16"
     },
     {
+      "artist": "Funkle Jesse – Party Hits (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-03-19"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/funkle-jesse/",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "River City Improv (Mar 20)",
       "week": "later",
       "dates": [
@@ -1495,6 +1655,16 @@
       "venue": "Wealthy Theatre",
       "link": "https://grcmc.org/event/river-city-improv/1647",
       "added": "2026-10-22"
+    },
+    {
+      "artist": "Jedi Mind Trip (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-03-20"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/jedi_mind_trip/",
+      "added": "2026-12-10"
     },
     {
       "artist": "The Funeral Portrait – A Hex On The Nation",
@@ -1547,6 +1717,16 @@
       "added": "2026-10-27"
     },
     {
+      "artist": "Sushi Roll (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-03-26"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/sushi-roll/",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "Trillium Irish Band, with Ironwood",
       "week": "later",
       "dates": [
@@ -1567,6 +1747,26 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "I Love R&B Party – The Ultimate R&B Party Experience (21+)",
+      "week": "later",
+      "dates": [
+        "2027-03-27"
+      ],
+      "venue": "Elevation (at The Intersection)",
+      "link": "https://sectionlive.com/event/i-love-rb-party-the-ultimate-rb-party-experience-2/elevation/grand-rapids-michigan/",
+      "added": "2026-12-10"
+    },
+    {
+      "artist": "New Translations: Ode To Being Good Tour",
+      "week": "later",
+      "dates": [
+        "2027-03-28"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/new-translations-ode-to-being-the-pyramid-scheme-tickets/15088653",
+      "added": "2026-12-10"
+    },
+    {
       "artist": "PAW Patrol Live! “A Mighty Adventure” (Mar 30–31)",
       "week": "later",
       "dates": [
@@ -1575,6 +1775,16 @@
       "venue": "DeVos Performance Hall",
       "link": "https://www.devosperformancehall.com/events/2027/paw-patrol-live",
       "added": "2026-12-09"
+    },
+    {
+      "artist": "Jason Leech ★ ft. LATE TRACKS, Blüejay & Charlotte Webb",
+      "week": "later",
+      "dates": [
+        "2027-04-02"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/jason-leech-%e2%98%85-ft-late-tracks-bluejay-charlotte-webb/",
+      "added": "2026-12-10"
     },
     {
       "artist": "Tiffany Engle Faculty Recital (saxophone)",
@@ -1726,6 +1936,16 @@
       "venue": "DeVos Performance Hall",
       "link": "https://www.devosperformancehall.com/events/2027/revival-the-creedence-clearwater-story",
       "added": "2026-12-01"
+    },
+    {
+      "artist": "John Primer & The Real Deal Blues Band",
+      "week": "later",
+      "dates": [
+        "2027-05-02"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/john-primer-the-real-deal-blues-band/",
+      "added": "2026-12-10"
     },
     {
       "artist": "GR Symphony: Mahler's \"Resurrection\" Symphony",
