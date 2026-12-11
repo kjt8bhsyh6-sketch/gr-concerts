@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10",
-  "count": 198,
+  "generated": "2026-12-11",
+  "count": 195,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -11,48 +11,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/jellybean-station-improv-comedy-show",
       "added": "2026-10-22"
-    },
-    {
-      "artist": "Candlelight: Christmas Carols on Strings (Dec 10)",
-      "week": "this",
-      "dates": [
-        "2026-12-10"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/candlelight-christmas-carols-on-strings/1796",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "Candlelight: Christmas Classics (Dec 10)",
-      "week": "this",
-      "dates": [
-        "2026-12-10"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/candlelight-christmas-classics/1797",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "Genna & Jesse",
-      "week": "this",
-      "dates": [
-        "2026-12-10"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Paul Perry (live music, Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-10",
-        "2026-12-17",
-        "2026-12-24"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-10/",
-      "added": "2026-12-01"
     },
     {
       "artist": "Deep Dark & Dangerous with Truth",
@@ -333,6 +291,17 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/live-tcp-role-play-play-roll-after-the-dispatch",
       "added": "2026-10-22"
+    },
+    {
+      "artist": "Paul Perry (live music, Ascend Lounge)",
+      "week": "next",
+      "dates": [
+        "2026-12-17",
+        "2026-12-24"
+      ],
+      "venue": "Soaring Eagle Casino & Resort",
+      "link": "https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-17/",
+      "added": "2026-12-01"
     },
     {
       "artist": "River City Improv (Dec 18)",
