@@ -69,125 +69,6 @@ DESCRIPTION:Comedy\, Showtimes on venue site. Tickets/info: https://www.th
 URL:https://www.thebob.com/drgrins/comedian/index.html?id=1074
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-10-candlelight-christmas-carols-on-strings-dec-10@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261210T183000
-DTEND;TZID=America/Detroit:20261210T213000
-SUMMARY:Candlelight: Christmas Carols on Strings (Dec 10)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 6:30 PM. Tickets/info: https://grcmc.org/event/candl
- elight-christmas-carols-on-strings/1796 (confirm details with the venue)
-URL:https://grcmc.org/event/candlelight-christmas-carols-on-strings/1796
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-jackson-dean-magnolia-sage-tour@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261210T193000
-DTEND;TZID=America/Detroit:20261210T223000
-SUMMARY:Jackson Dean – Magnolia Sage Tour
-LOCATION:The Intersection (main room)\, Grand Rapids\, MI
-DESCRIPTION:Country\, 7:30 PM. Tickets/info: https://www.etix.com/ticket/p
- /49246690/jackson-dean-magnolia-sage-tour-grand-rapids-the-intersection (
- confirm details with the venue)
-URL:https://www.etix.com/ticket/p/49246690/jackson-dean-magnolia-sage-tour
- -grand-rapids-the-intersection
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-jon-b@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261210T200000
-DTEND;TZID=America/Detroit:20261210T230000
-SUMMARY:Jon B
-LOCATION:Elevation (at The Intersection)\, Grand Rapids\, MI
-DESCRIPTION:R&B\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p/483
- 38426/jon-b-grand-rapids-the-intersection-elevation (confirm details with
-  the venue)
-URL:https://www.etix.com/ticket/p/48338426/jon-b-grand-rapids-the-intersec
- tion-elevation
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-candlelight-christmas-classics-dec-10@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261210T204500
-DTEND;TZID=America/Detroit:20261210T234500
-SUMMARY:Candlelight: Christmas Classics (Dec 10)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 8:45 PM. Tickets/info: https://grcmc.org/event/candl
- elight-christmas-classics/1797 (confirm details with the venue)
-URL:https://grcmc.org/event/candlelight-christmas-classics/1797
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-honey-revenge-hunny-broadside@gr-concerts
-DTSTAMP:20261020T120000Z
-DTSTART;TZID=America/Detroit:20261210T190000
-DTEND;TZID=America/Detroit:20261210T220000
-SUMMARY:Honey Revenge + Hunny + Broadside
-LOCATION:The Pyramid Scheme\, Grand Rapids\, MI
-DESCRIPTION:Pop Punk\, 7:00 PM. Tickets/info: https://www.ticketweb.com/ev
- ent/honey-revenge-hunny-the-pyramid-scheme-tickets/14337304 (confirm deta
- ils with the venue)
-URL:https://www.ticketweb.com/event/honey-revenge-hunny-the-pyramid-scheme
- -tickets/14337304
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-genna-jesse@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261210T170000
-DTEND;TZID=America/Detroit:20261210T200000
-SUMMARY:Genna & Jesse
-LOCATION:Horrocks Market\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://www.horrocksmarket
- .com/events (confirm details with the venue)
-URL:https://www.horrocksmarket.com/events
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-tower-of-power-holiday-hits-tour-21@gr-concerts
-DTSTAMP:20261023T120000Z
-DTSTART;TZID=America/Detroit:20261210T200000
-DTEND;TZID=America/Detroit:20261210T230000
-SUMMARY:Tower of Power – Holiday & Hits Tour (21+)
-LOCATION:FireKeepers Casino Event Center\, Grand Rapids\, MI
-DESCRIPTION:Soul / Funk\, 8:00 PM. Tickets/info: https://firekeeperscasino
- .com/shows/tower-of-power-holiday-hits-tour/ (confirm details with the ve
- nue)
-URL:https://firekeeperscasino.com/shows/tower-of-power-holiday-hits-tour/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-calvin-theatre-company-the-miracle-worker@gr-concerts
-DTSTAMP:20261024T120000Z
-DTSTART;TZID=America/Detroit:20261210T193000
-DTEND;TZID=America/Detroit:20261210T223000
-SUMMARY:Calvin Theatre Company: The Miracle Worker
-LOCATION:Gezon Auditorium (Calvin University)\, Grand Rapids\, MI
-DESCRIPTION:Theater\, 7:30 PM. Tickets/info: https://calvin.edu/events/cal
- vin-theatre-company-miracle-worker-1796949000 (confirm details with the v
- enue)
-URL:https://calvin.edu/events/calvin-theatre-company-miracle-worker-179694
- 9000
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-live-tcp-tiny-breakfast-improv-comedy-show@gr-concerts
-DTSTAMP:20261120T120000Z
-DTSTART;TZID=America/Detroit:20261210T190000
-DTEND;TZID=America/Detroit:20261210T220000
-SUMMARY:LIVE@TCP – Tiny Breakfast Improv Comedy Show
-LOCATION:The Comedy Project\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/li
- ve-tcp-tiny-breakfast-improv-comedy-show (confirm details with the venue)
-URL:https://www.crowdwork.com/e/live-tcp-tiny-breakfast-improv-comedy-show
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-10-paul-perry-live-music-ascend-lounge@gr-concerts
-DTSTAMP:20261201T120000Z
-DTSTART;TZID=America/Detroit:20261210T170000
-DTEND;TZID=America/Detroit:20261210T200000
-SUMMARY:Paul Perry (live music\, Ascend Lounge)
-LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
- .com/events/paul-perry-2-2/2026-12-10/ (confirm details with the venue)
-URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-10/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-11-aoife-o-donovan-chris-thile@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261211T193000
@@ -475,7 +356,8 @@ DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20261212T193000
 DTEND;TZID=America/Detroit:20261212T223000
 SUMMARY:Schubert Male Chorus Christmas Concert: Snowprints in Song
-LOCATION:Calvin University Chapel\, Grand Rapids\, MI
+LOCATION:Covenant Fine Arts Center Recital Hall\, Calvin University\, Gran
+ d Rapids\, MI
 DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.schubertmalechorus
  .org/concertsevents-calendar/ (confirm details with the venue)
 URL:https://www.schubertmalechorus.org/concertsevents-calendar/
@@ -6343,6 +6225,17 @@ URL:https://actorstheatregrandrapids.org/programming/coming-soon/phoebe-in
  -winter/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-06-the-price-is-right-live-may-6-2-pm-wawye-oasis@gr-concerts
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Detroit:20270506T140000
+DTEND;TZID=America/Detroit:20270506T170000
+SUMMARY:The Price Is Right LIVE! (May 6\, 2 PM\; Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Show\, 2:00 PM. Tickets/info: https://gunlakecasino.com/e
+ vent/the-price-is-right-live/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-price-is-right-live/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-07-carsie-blanton@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20270507T190000
@@ -6395,6 +6288,17 @@ URL:https://sectionlive.com/event/infekt-port-zero-tour-2027/elevation/gra
  nd-rapids-michigan/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-07-the-price-is-right-live-may-7-8-pm-wawye-oasis@gr-concerts
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Detroit:20270507T200000
+DTEND;TZID=America/Detroit:20270507T230000
+SUMMARY:The Price Is Right LIVE! (May 7\, 8 PM\; Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Show\, 8:00 PM. Tickets/info: https://gunlakecasino.com/e
+ vent/the-price-is-right-live-2/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-price-is-right-live-2/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-05-08-gr-symphony-mahler-s-resurrection-symphony@gr-concerts
 DTSTAMP:20261023T120000Z
 DTSTART;TZID=America/Detroit:20270508T190000
@@ -6406,6 +6310,28 @@ DESCRIPTION:Classical\, Showtimes on venue site. Tickets/info: https://www
  ection-symphony (confirm details with the venue)
 URL:https://www.devosperformancehall.com/events/2027/gr-symphony-presents-
  mahlers-resurrection-symphony
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-08-the-price-is-right-live-may-8-2-pm-wawye-oasis@gr-concerts
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Detroit:20270508T140000
+DTEND;TZID=America/Detroit:20270508T170000
+SUMMARY:The Price Is Right LIVE! (May 8\, 2 PM\; Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Show\, 2:00 PM. Tickets/info: https://gunlakecasino.com/e
+ vent/the-price-is-right-live-4/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-price-is-right-live-4/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-08-the-price-is-right-live-may-8-8-pm-wawye-oasis@gr-concerts
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Detroit:20270508T200000
+DTEND;TZID=America/Detroit:20270508T230000
+SUMMARY:The Price Is Right LIVE! (May 8\, 8 PM\; Wawyé Oasis)
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Live Show\, 8:00 PM. Tickets/info: https://gunlakecasino.com/e
+ vent/the-price-is-right-live-3/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-price-is-right-live-3/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-09-clap-your-hands-say-yeah@gr-concerts
@@ -6499,6 +6425,18 @@ LOCATION:Midtown GR (at Studio Park)\, Grand Rapids\, MI
 DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.themidtowngr.com/s
  hows-events/detail/River-City-Improv (confirm details with the venue)
 URL:https://www.themidtowngr.com/shows-events/detail/River-City-Improv
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-15-schubert-male-chorus-spring-concert-dream-on@gr-concerts
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/Detroit:20270515T193000
+DTEND;TZID=America/Detroit:20270515T223000
+SUMMARY:Schubert Male Chorus Spring Concert: Dream On
+LOCATION:Covenant Fine Arts Center Recital Hall\, Calvin University\, Gran
+ d Rapids\, MI
+DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.schubertmalechorus
+ .org/concertsevents-calendar/ (confirm details with the venue)
+URL:https://www.schubertmalechorus.org/concertsevents-calendar/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-16-grand-rapids-youth-symphony-classical-orch-jj3p90@gr-concer
