@@ -50,6 +50,9 @@ Rules:
 3. **Grand Rapids Symphony shows always keep the Symphony box office link.** Never add an affiliate to them.
 4. Commissions never decide which shows get listed.
 
+## Mobile feed: `isFree` (Free tab)
+The app feed `GET https://grhappenings.com/api/public/events` (built in `worker/src/public-events.js`) adds `isFree` (boolean) to every event. It is computed from the listing text by `worker/src/is-free.js`, so there is nothing to set by hand. It is `true` only when the listing itself says admission is free: put "(free)" or "(free; ...)" after the artist name, start the name with "FREE -", or write "no cover" / "free admission" (seasonal `when`). Never use the word "free" for anything else in a name (free parking, free gift) and never say it unless the venue's own page says the event is free. A `$` price anywhere in the text keeps it `false`. `false` means "not verified free", not "paid". Check with `node worker/test/public-events.test.mjs` (it lists any "free" mentions that stayed false so you can review them).
+
 ## Sports page (sports.html)
 Edit **`sports.js`**. The top nav and footer link Concerts and Sports on every page.
 - **GAMES:** one line per HOME game: `team` (must match a name in `TEAMS`), `opponent`, `date` "YYYY-MM-DD", `time` "7:00 PM", `venue`, `link`, `added`. Set `added` to today so the game gets a NEW badge for 7 days. Past games hide themselves. Each card gets Tickets, I'm going, Share, + Calendar and Google buttons. There's also a Team filter.
