@@ -212,3 +212,40 @@ test('browser: pressed Going/Interested show a check mark and filled icon; actio
     assert.equal(next, false, 'Tab leaves the listing instead of moving to the next action');
   } finally { b.close(); srv.close(); }
 });
+
+test('browser: phone Details & bio opens a bottom sheet, closes three ways, and never moves the page', { skip: SKIP, timeout: 120000 }, async () => {
+  const srv = await serve();
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  const b = await openBrowser();
+  try {
+    await page(b, base, 'index.html', 390, 844, true);
+    await b.ev("(()=>{const d=[...document.querySelectorAll('.show-item .qa-details')].filter((x)=>x.getClientRects().length)[1]; window.__d=d; d.scrollIntoView({block:'center'}); return 1})()");
+    await sleep(500);
+    const y0 = await b.ev('Math.round(scrollY)');
+    for (const how of ['backdrop', 'x', 'esc']) {
+      await b.ev('window.__d.click(); 1');
+      await sleep(450);
+      const st = JSON.parse(await b.ev("(()=>{const s=document.getElementById('dsheet');const p=s.querySelector('.dsheet-panel');const x=s.querySelector('.dsheet-x').getBoundingClientRect();return JSON.stringify({hidden:s.hidden,role:p.getAttribute('role'),modal:p.getAttribute('aria-modal'),title:!!s.querySelector('.dsheet-title').textContent,xw:x.width,xh:x.height,exp:window.__d.getAttribute('aria-expanded'),inline:document.getElementById(window.__d.getAttribute('aria-controls')).classList.contains('is-open'),y:Math.round(scrollY),tickets:!!s.querySelector('.liner-actions .primary'),going:!!s.querySelector('.liner-actions [data-pick=going]')})})()"));
+      assert.equal(st.hidden, false, how + ': sheet is open');
+      assert.equal(st.role, 'dialog');
+      assert.equal(st.modal, 'true');
+      assert.equal(st.title, true);
+      assert.ok(st.xw >= 44 && st.xh >= 44, 'close button is a 44 px target');
+      assert.equal(st.exp, 'true');
+      assert.equal(st.inline, false, 'the list does not open the inline panel on a phone');
+      assert.equal(st.tickets && st.going, true, 'primary actions are in the sheet');
+      assert.equal(st.y, y0, 'page did not move while open');
+      if (how === 'backdrop') await b.ev("document.querySelector('.dsheet-backdrop').click(); 1");
+      else if (how === 'x') await b.ev("document.querySelector('.dsheet-x').click(); 1");
+      else await b.key('Escape');
+      await sleep(450);
+      const after = JSON.parse(await b.ev("JSON.stringify({hidden:document.getElementById('dsheet').hidden,y:Math.round(scrollY),focus:document.activeElement===window.__d,exp:window.__d.getAttribute('aria-expanded'),inert:document.querySelectorAll('[inert]').length})"));
+      assert.equal(after.hidden, true, how + ': sheet closed');
+      assert.equal(after.y, y0, how + ': scroll position kept');
+      assert.equal(after.focus, true, how + ': focus back on the Details pill');
+      assert.equal(after.exp, 'false');
+      assert.equal(after.inert, 0, 'background is no longer inert');
+    }
+    assert.equal(await b.ev('document.documentElement.scrollWidth<=innerWidth'), true, 'no sideways page scroll');
+  } finally { b.close(); srv.close(); }
+});

@@ -286,3 +286,28 @@ test('action-row icons come from one inline symbol sprite per page, not repeated
     for (const m of panel.matchAll(/<use href="#(grh-qa-[a-z-]+)"/g)) assert.ok(root.includes('id="' + m[1] + '"'), 'use target exists: ' + m[1]);
   }
 });
+
+test('a listing with a bio but no summary line shows a one-line teaser of the bio; no duplicate lines', () => {
+  const longBio = 'The Griffins are the AHL team of Grand Rapids. ' + 'They play home games at Van Andel Arena and have for many seasons. '.repeat(6);
+  const games = [
+    { team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g1' },
+    { team: 'West Michigan Whitecaps', opponent: 'Lansing Lugnuts', date: '2026-12-11', time: '7:00 PM', venue: 'LMCU Ballpark', link: 'https://example.com/g2' }
+  ];
+  const sportsBios = { 'Grand Rapids Griffins': { text: longBio, source: 'https://griffinshockey.com/' } };
+  // bio, no summary: teaser drawn, clipped to a short single line of text
+  const a = loadPage({ page: 'sports', games, sportsBios });
+  const htmlA = a.data.renderPanel('this', a.data.rows, {}).html;
+  const teasers = [...htmlA.matchAll(/<p class="row-summary row-teaser">([^<]*)<\/p>/g)];
+  assert.equal(teasers.length, 1, 'only the listing with a bio gets a teaser');
+  assert.match(teasers[0][1], /^The Griffins are the AHL team of Grand Rapids\./);
+  assert.ok(teasers[0][1].length <= 181, 'teaser is cut to about 180 characters');
+  assert.match(teasers[0][1], /\u2026$/, 'a cut teaser ends with an ellipsis');
+  // bio and a summary line: the summary stays, no teaser is added
+  const b = loadPage({ page: 'sports', games, sportsBios, summaries: { teams: { 'Grand Rapids Griffins': 'AHL hockey.' } } });
+  const htmlB = b.data.renderPanel('this', b.data.rows, {}).html;
+  assert.equal(count(htmlB, /row-teaser/g), 0);
+  assert.equal(count(htmlB, /class="row-summary"/g), 1);
+  // no bio and no summary: no line at all
+  const c = loadPage({ page: 'sports', games: [games[1]], sportsBios: {} });
+  assert.doesNotMatch(c.data.renderPanel('this', c.data.rows, {}).html, /row-summary/);
+});
