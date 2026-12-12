@@ -567,60 +567,6 @@
       padding-bottom: 0;
     }
 
-    .time-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .time-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 10px 18px;
-      background: transparent;
-      border: 1px solid transparent;
-      border-bottom: 3px solid transparent;
-      border-radius: var(--radius) var(--radius) 0 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      cursor: pointer;
-      margin-bottom: -2px;
-    }
-
-    .time-tab:hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.6);
-    }
-
-    .time-tab[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--accent);
-      border-color: var(--rule);
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .tab-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: #E8E3D9;
-      color: var(--ink);
-      font-size: 0.875rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-tab[aria-pressed="true"] .tab-count {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
     .result-count {
       margin: 0 0 12px;
       font-size: 0.9375rem;
@@ -2763,3 +2709,7 @@
     .sp-actions-sheet { padding: 0; background: transparent; border: 0; }
     @media (max-width: 699px) { #listings .show-item { cursor: pointer; } }
 
+
+    /* Result count after the tab bar was removed */
+    .chapter-bar-count { justify-content: flex-end; border-bottom: 0; margin-top: 20px; }
+    .chapter-bar-count .result-count { margin: 0; }

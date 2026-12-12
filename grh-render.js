@@ -945,22 +945,11 @@
     );
   }
 
+  // The This Week / Next Week / Later tab bar was removed (Bill, 2026-12-12): the big "Plan by when" boxes are the
+  // single date picker. The chapter bar now only carries the result count.
   function renderChapterBar() {
-    var tabDefs = [
-      ['this', 'This Week'],
-      ['next', 'Next Week'],
-      ['later', 'Later']
-    ];
-    var tabs = tabDefs.map(function (pair) {
-      var wk = pair[0], lab = pair[1];
-      var cnt = MODEL.weekCounts[wk] || 0;
-      var active = wk === MODEL.defaultWeek;
-      return '<button type="button" class="time-tab" data-week="' + wk + '" aria-pressed="' + (active ? 'true' : 'false') + '" aria-controls="listings"' + (cnt === 0 ? ' hidden' : '') + '>' +
-        lab + ' <span class="tab-count" data-count="' + wk + '">' + cnt + '</span></button>';
-    }).join('');
     return (
-      '<div class="chapter-bar">' +
-        '<nav class="time-tabs" aria-label="When (' + h(CFG.noun) + ')">' + tabs + '</nav>' +
+      '<div class="chapter-bar chapter-bar-count">' +
         '<p class="result-count" id="result-count"></p>' +
       '</div>' +
       // The spoken copy lives outside .chapter-bar, which is hidden on phones and at 320 px zoom (a hidden live region says nothing).

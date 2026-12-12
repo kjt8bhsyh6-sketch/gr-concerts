@@ -431,7 +431,6 @@
   var liveCount = view.querySelector('#result-live');
   var lastLive = '';
   var filterEmpty = view.querySelector('[data-filter-empty]');
-  var tabs = Array.prototype.slice.call(view.querySelectorAll('.time-tab'));
   var panelEls = {};
   Array.prototype.forEach.call(view.querySelectorAll('.week-panel'), function (pn) { panelEls[pn.dataset.weekPanel] = pn; });
   var ROWS = D.rows;
@@ -545,16 +544,6 @@
       else clearPanel(key);
     });
 
-    // Week tabs: update counts, hide zero tabs (unless currently active under filters)
-    tabs.forEach(function (tab) {
-      var w = tab.dataset.week;
-      var cnt = counts[w] || 0;
-      var badge = tab.querySelector('.tab-count');
-      if (badge) badge.textContent = String(cnt);
-      tab.setAttribute('aria-pressed', String(!V.range && w === V.active));
-      tab.hidden = cnt === 0 && (w !== V.active || !filtered);
-    });
-
     var anyF = anyFilterOn();
     var activeCount = V.range ? rangeTotal : (counts[V.active] || 0);
     if (filterEmpty) filterEmpty.hidden = !((anyF || V.range) && activeCount === 0);
@@ -598,17 +587,6 @@
       var v = c.dataset.chip || '';
       chipTarget.value = (chipTarget.value === v) ? '' : v;
       chipTarget.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-  });
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      V.range = null;
-      V.active = tab.dataset.week;
-      if (rFrom && rFrom.defaultValue) rFrom.value = rFrom.defaultValue;
-      if (rTo && rTo.defaultValue) rTo.value = rTo.defaultValue;
-      rangeChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-      update();
     });
   });
 
@@ -685,10 +663,21 @@
     });
   });
 
+  // Pick a week window (This week / Next week / Later) and drop any custom date range.
+  function selectWeek(week) {
+    if (!week) return;
+    V.range = null;
+    V.active = week;
+    if (rFrom && rFrom.defaultValue) rFrom.value = rFrom.defaultValue;
+    if (rTo && rTo.defaultValue) rTo.value = rTo.defaultValue;
+    rangeChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    update();
+  }
   weekTiles.forEach(function (tile) {
+    // "Next week" box: press again to go back to the default week.
     tile.addEventListener('click', function () {
-      var tab = view.querySelector('.time-tab[data-week="' + tile.dataset.tileWeek + '"]');
-      if (tab) tab.click();
+      var w = tile.dataset.tileWeek;
+      selectWeek(!V.range && V.active === w ? (D.defaultWeek || 'this') : w);
     });
   });
 
@@ -1386,7 +1375,6 @@
   }
 
   makeRoving(document.querySelector('.section-nav'), 'a, button');
-  var reinitTabs = makeRoving(view.querySelector('.time-tabs'), '.time-tab');
   makeRoving(view.querySelector('.chip-strip'), '.gchip');
   var reinitTiles = makeRoving(view.querySelector('.tile-grid'), '.tile', function () { return !mqPhone.matches; });
 
@@ -1680,26 +1668,25 @@
         strip.appendChild(swipe);
       }
 
-      var tThis = view.querySelector('.time-tab[data-week="this"]');
-      var tLater = view.querySelector('.time-tab[data-week="later"]');
-
       // Order: This Week · tiles (Today · This weekend · Next week · months · beyond) · Later · Just Announced
-      if (tThis) {
-        var c1 = (tThis.querySelector('.tab-count') || {}).textContent || '0';
+      {
+        var c1 = String(D.weekCounts.this || 0);
         var b1 = makeChip('pchip-this', 'This Week', c1);
-        b1.hidden = tThis.hidden;
-        b1.addEventListener('click', function () { tThis.click(); });
+        b1.dataset.week = 'this';
+        b1.hidden = !D.weekCounts.this;
+        b1.addEventListener('click', function () { selectWeek('this'); });
         swipe.appendChild(b1);
       }
       if (board) {
         remember(board);
         swipe.appendChild(board);
       }
-      if (tLater) {
-        var c2 = (tLater.querySelector('.tab-count') || {}).textContent || '0';
+      if (page !== 'seasonal' || D.weekCounts.later) {
+        var c2 = String(D.weekCounts.later || 0);
         var b2 = makeChip('pchip-later', 'Later', c2);
-        b2.hidden = tLater.hidden;
-        b2.addEventListener('click', function () { tLater.click(); });
+        b2.dataset.week = 'later';
+        b2.hidden = !D.weekCounts.later;
+        b2.addEventListener('click', function () { selectWeek('later'); });
         swipe.appendChild(b2);
       }
       if (just) {
@@ -1751,20 +1738,16 @@
 
     function syncProxyAndBadge(counts) {
       var tileOn = view.querySelector('.tile[aria-pressed="true"]');
-      var tThis = view.querySelector('.time-tab[data-week="this"]');
-      var tLater = view.querySelector('.time-tab[data-week="later"]');
       var b1 = view.querySelector('.pchip-this');
       var b2 = view.querySelector('.pchip-later');
-      if (b1 && tThis) {
-        b1.hidden = tThis.hidden;
-        if (counts) b1.querySelector('.pchip-count').textContent = String(counts.this || 0);
-        b1.setAttribute('aria-pressed', String(tThis.getAttribute('aria-pressed') === 'true' && !tileOn));
-      }
-      if (b2 && tLater) {
-        b2.hidden = tLater.hidden;
-        if (counts) b2.querySelector('.pchip-count').textContent = String(counts.later || 0);
-        b2.setAttribute('aria-pressed', String(tLater.getAttribute('aria-pressed') === 'true' && !tileOn));
-      }
+      [[b1, 'this'], [b2, 'later']].forEach(function (pair) {
+        var b = pair[0], w = pair[1];
+        if (!b) return;
+        var cnt = counts ? (counts[w] || 0) : (D.weekCounts[w] || 0);
+        b.hidden = cnt === 0 && V.active !== w;
+        if (counts) b.querySelector('.pchip-count').textContent = String(cnt);
+        b.setAttribute('aria-pressed', String(!V.range && V.active === w && !tileOn));
+      });
 
       var list = activeFilters();
       var row = view.querySelector('.applied-row');
@@ -1865,7 +1848,6 @@
 
     onUpdateHooks.push(function (counts) {
       syncProxyAndBadge(counts);
-      if (typeof reinitTabs === 'function') reinitTabs();
     });
 
     if (mqPhone.addEventListener) mqPhone.addEventListener('change', applyPhoneMode);
