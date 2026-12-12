@@ -779,7 +779,6 @@
   }
 
   var TILES = buildTiles();
-  var HAS_WEEKEND_TILE = TILES.some(function (t) { return t.kind === 'weekend'; });
 
   // ---- HTML builders ----
   function renderMasthead() {
@@ -851,13 +850,6 @@
     var defTo = addD(today, 30);
     var to3m = addMonths(today, 3);
     var to6m = addMonths(today, 6);
-    var hintDesk = HAS_WEEKEND_TILE
-      ? 'Today, this weekend and the months are in the Plan by when tiles above the list.'
-      : 'Today and the months are in the Plan by when tiles above the list.';
-    var hintPhone = HAS_WEEKEND_TILE
-      ? 'Today, this weekend and the months are in the Plan by when chips above the list.'
-      : 'Today and the months are in the Plan by when chips above the list.';
-
     var viewNoteHTML = CFG.viewNote ? '<p class="view-note">' + h(CFG.viewNote) + '</p>' : '';
 
     return (
@@ -911,7 +903,6 @@
                       '<button type="button" class="chip-btn" data-range-from="' + h(today) + '" data-range-to="' + h(defTo) + '" aria-pressed="false">Next 30 days</button>' +
                       '<button type="button" class="chip-btn" data-range-from="' + h(today) + '" data-range-to="' + h(to3m) + '" aria-pressed="false">Next 3 months</button>' +
                       '<button type="button" class="chip-btn" data-range-from="' + h(today) + '" data-range-to="' + h(to6m) + '" aria-pressed="false">Next 6 months</button>' +
-                      '<p class="date-pop-hint"><span class="hint-desk">' + h(hintDesk) + '</span><span class="hint-phone">' + h(hintPhone) + '</span></p>' +
                     '</div>' +
                     '<div class="date-actions">' +
                       '<button type="button" class="btn-primary" data-range-go>' + h(CFG.goLabel) + '</button>' +

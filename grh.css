@@ -1989,6 +1989,8 @@
     .filter-panel [data-clear] { order: 5; }
     .filter-panel .dates-pop .date-chips { display: flex !important; flex-wrap: wrap; gap: 6px; }
     .filter-panel .dates-pop .date-actions { order: 0; }
+    /* 2026-12-12: helper sentence removed from the Dates box; keep the quick-range chips on their own row below From/To */
+    .filter-panel .dates-pop .date-chips { flex: 1 1 100%; }
 
     .filter-panel .dates-row { order: 0; }
     @media (max-width: 820px) {
@@ -2063,7 +2065,6 @@
     .filter-panel .filter-group:has(> .pill-prefix) > .filter-select { border-color: transparent !important; background-color: transparent !important; padding-left: 4px !important; font-weight: 700; }
     .filter-panel .filter-group:has(> .pill-prefix):focus-within { outline: 3px solid #1D4ED8; outline-offset: 2px; }
     .filter-panel .filter-group:has(> .pill-prefix) > .filter-select:focus-visible { outline: none !important; }
-    .date-pop-hint { flex: 1 1 100%; margin: 2px 0 0; font-size: 0.875rem; color: #4B5563; }
   
     /* v1.2: keep #3's one-line filter row with the visible pill labels at desktop widths */
     @media (min-width: 821px) {
@@ -2231,8 +2232,6 @@
       .m-slim-date { line-height: 1.2; text-align: left; }
     }
 
-    .hint-phone { display: none; }
-    @media (max-width: 600px) { .hint-desk { display: none; } .hint-phone { display: inline; } }
 
     @media (max-width: 600px) {
       .command-zone.m-sheet .filter-bar > [data-clear] { display: none !important; }
