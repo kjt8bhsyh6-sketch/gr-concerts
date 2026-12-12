@@ -977,6 +977,7 @@
     closeAllChoosers(false);
     var wrap = sheetEl();
     var parts = linerParts(item, ' (details sheet)');
+    wrap.querySelector('.dsheet-panel').setAttribute('aria-labelledby', 'dsheet-title');
     var body = wrap.querySelector('.dsheet-body');
     body.innerHTML =
       '<div class="dsheet-head"><h3 class="dsheet-title" id="dsheet-title">' + esc(item.title) + '</h3>' + parts.tags + '</div>' +
@@ -1028,6 +1029,42 @@
     sheetState.trigger = null;
     if (window.pageYOffset !== scrollY) window.scrollTo(0, scrollY);
   }
+  // Split-pane hook (grh-split.js): open the same accessible bottom sheet with custom content.
+  function openSheetHTML(trigger, bodyHTML, footHTML) {
+    hidePeek(true);
+    closeAllChoosers(false);
+    var wrap = sheetEl();
+    var body = wrap.querySelector('.dsheet-body');
+    body.innerHTML = bodyHTML;
+    wrap.querySelector('.dsheet-foot').innerHTML = footHTML;
+    wrap.querySelector('.dsheet-panel').setAttribute('aria-labelledby', 'sp-title-sheet');
+    body.scrollTop = 0;
+    sheetState.trigger = trigger;
+    sheetState.open = true;
+    clearTimeout(sheetState.timer);
+    var scrollY = window.pageYOffset;
+    setBackgroundInert(true);
+    wrap.hidden = false;
+    document.documentElement.classList.add('dsheet-lock');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    var panel = wrap.querySelector('.dsheet-panel');
+    if (motionReduced()) wrap.classList.add('is-open');
+    else { void wrap.offsetHeight; requestAnimationFrame(function () { if (sheetState.open) wrap.classList.add('is-open'); }); }
+    panel.focus({ preventScroll: true });
+    if (window.pageYOffset !== scrollY) window.scrollTo(0, scrollY);
+    return wrap;
+  }
+  window.GRH_UI = {
+    openSheetHTML: openSheetHTML,
+    closeSheet: closeSheet,
+    sheetOpen: function () { return sheetState.open; },
+    onUpdate: function (fn) { onUpdateHooks.push(fn); },
+    mapGoogle: mapGoogle,
+    mapApple: mapApple,
+    markState: markState,
+    markLabel: markLabel,
+    syncPickUI: syncPickUI
+  };
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (sheetState.open) { e.preventDefault(); closeSheet(); return; }

@@ -1187,6 +1187,12 @@
     }
 
     // Fix A: for non-concert seasonal items, .seasonal-when sits INSIDE .show-main BELOW title and venue line
+    // Glanceable micro-facts (split-pane v1): only facts the listing itself states; never the venue.
+    var rfacts = [];
+    if (/^\s*free\b/i.test(item.title || '') || /\bfree (admission|entry|show|concert|event)\b/i.test(item.title || '')) rfacts.push(['free', 'Free']);
+    if (isSeasonal && !item.isConcert && item.endDate && item.endDate > item.date) rfacts.push(['run', 'Through ' + shortMD(item.endDate)]);
+    var rowFactsHTML = rfacts.length ? '<ul class="row-facts" aria-label="Quick facts">' + rfacts.map(function (f) { return '<li class="row-fact ' + f[0] + '">' + h(f[1]) + '</li>'; }).join('') + '</ul>' : '';
+
     var seasonalWhenHTML = (isSeasonal && !item.isConcert && item.when)
       ? '<p class="seasonal-when">' + h(item.when) + '</p>'
       : '';
@@ -1211,6 +1217,7 @@
             '<h3 class="show-title-h"><button type="button" class="show-title-btn" aria-expanded="false" aria-controls="' + h(lid) + '" aria-label="Details for ' + a + '">' + t + '</button>' + (item.isNew ? '<span class="new-badge">NEW</span>' : '') + '</h3>' +
             subHTML +
             seasonalWhenHTML +
+            rowFactsHTML +
             summaryHTML +
           '</div>' +
           '<div class="' + actionsCls + '">' +

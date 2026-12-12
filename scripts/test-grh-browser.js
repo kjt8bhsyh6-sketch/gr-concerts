@@ -70,7 +70,7 @@ test('browser: desktop chip arrows, action row choosers, Just Announced', { skip
   const base = 'http://127.0.0.1:' + srv.address().port;
   const b = await openBrowser();
   try {
-    await page(b, base, 'index.html', 1280, 900, false);
+    await page(b, base, 'index.html?layout=list', 1280, 900, false);
 
     // chip arrows: prev disabled at the start, next scrolls, both end states handled, focus never lost
     assert.equal(await b.ev("document.querySelector('.cs-prev').disabled"), true);
@@ -178,7 +178,7 @@ test('browser: pressed Going/Interested show a check mark and filled icon; actio
   const b = await openBrowser();
   const pick = (kind) => "(()=>{const x=document.querySelector('.show-item .qa[data-pick=" + kind + "]');const u=x.querySelector('use');return JSON.stringify({label:x.querySelector('.qa-label').textContent,icon:u&&u.getAttribute('href'),pressed:x.getAttribute('aria-pressed'),aria:x.getAttribute('aria-label')})})()";
   try {
-    await page(b, base, 'index.html', 1280, 1000, false);
+    await page(b, base, 'index.html?layout=list', 1280, 1000, false);
     for (const [kind, word, icon] of [['going', 'Going', 'star'], ['interested', 'Interested', 'heart']]) {
       let s = JSON.parse(await b.ev(pick(kind)));
       assert.equal(s.label, word);
@@ -225,7 +225,7 @@ test('browser: phone Details & bio opens a bottom sheet, closes three ways, and 
     for (const how of ['backdrop', 'x', 'esc']) {
       await b.ev('window.__d.click(); 1');
       await sleep(450);
-      const st = JSON.parse(await b.ev("(()=>{const s=document.getElementById('dsheet');const p=s.querySelector('.dsheet-panel');const x=s.querySelector('.dsheet-x').getBoundingClientRect();return JSON.stringify({hidden:s.hidden,role:p.getAttribute('role'),modal:p.getAttribute('aria-modal'),title:!!s.querySelector('.dsheet-title').textContent,xw:x.width,xh:x.height,exp:window.__d.getAttribute('aria-expanded'),inline:document.getElementById(window.__d.getAttribute('aria-controls')).classList.contains('is-open'),y:Math.round(scrollY),tickets:!!s.querySelector('.liner-actions .primary'),going:!!s.querySelector('.liner-actions [data-pick=going]')})})()"));
+      const st = JSON.parse(await b.ev("(()=>{const s=document.getElementById('dsheet');const p=s.querySelector('.dsheet-panel');const x=s.querySelector('.dsheet-x').getBoundingClientRect();return JSON.stringify({hidden:s.hidden,role:p.getAttribute('role'),modal:p.getAttribute('aria-modal'),title:!!s.querySelector('.sp-title').textContent,xw:x.width,xh:x.height,exp:window.__d.getAttribute('aria-expanded'),inline:document.getElementById(window.__d.getAttribute('aria-controls')).classList.contains('is-open'),y:Math.round(scrollY),tickets:!!s.querySelector('.sp-actions .sp-tickets'),going:!!s.querySelector('.sp-actions [data-pick=going]')})})()"));
       assert.equal(st.hidden, false, how + ': sheet is open');
       assert.equal(st.role, 'dialog');
       assert.equal(st.modal, 'true');
