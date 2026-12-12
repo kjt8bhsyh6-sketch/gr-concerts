@@ -2488,3 +2488,76 @@
       .qa::before { height: 32px; }
       .qa-row { gap: 0 2px; padding-bottom: 8px; }
     }
+
+    /* ===== Tighten event cards + smooth actions (Bill, 2026-12-12: "tighten up and look at spacing", "when actions are clicked id like them to be very smooth") ===== */
+
+    /* Card rhythm: less padding above and below, tighter title -> venue gap on one-line titles */
+    .show-row { padding-top: 12px; padding-bottom: 10px; }
+        @media (min-width: 721px) {
+      .show-main .show-sub { margin-top: -4px; }
+    }
+
+    /* Action row: the 44 px tap boxes are taller than the visible pills, so pull the row up and trim its bottom.
+       Visible gap from the text above to the visible pill edge ends up about 10-12 px. Tap targets stay 44 px. */
+    .show-item .qa-row { margin-top: -7px; padding-bottom: 2px; }
+    @media (max-width: 720px) {
+      .show-row { padding-top: 12px; padding-bottom: 12px; }
+      .show-item .qa-row { margin-top: -8px; padding-bottom: 2px; row-gap: 0; }
+    }
+
+    /* Pills: smooth colour, press and toggle feedback */
+    .qa { transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .qa::before {
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qa:active::before { transform: translateY(-50%) scale(0.97); }
+    .qa-ico-sm { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .qa-trigger[aria-expanded="true"] .qa-ico-sm { transform: rotate(180deg); }
+
+    /* Calendar / Map menus: fade + slight rise */
+    .qa-pop {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qa-pop.is-shown { opacity: 1; transform: none; }
+    .qa-choice { transition: background-color 140ms ease, color 140ms ease; }
+
+    /* Details panel: open and close animate with grid rows */
+    .liner-note {
+      display: grid;
+      grid-template-rows: 0fr;
+      margin: 0;
+      padding: 0;
+      border-width: 0;
+      box-shadow: none;
+      opacity: 0;
+      transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .liner-note.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 16px;
+    }
+    .liner-note > .liner-clip {
+      overflow: hidden;
+      min-height: 0;
+      padding: 0 28px;
+      background: var(--surface);
+      border: 1px solid var(--ui-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05);
+      transition: padding 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .liner-note.is-open > .liner-clip { padding: 24px 28px; }
+    @media (max-width: 720px) {
+      .liner-note > .liner-clip { padding-left: 16px; padding-right: 16px; }
+      .liner-note.is-open > .liner-clip { padding: 18px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qa, .qa::before, .qa-ico-sm, .qa-pop, .qa-choice, .liner-note, .liner-note > .liner-clip { transition: none !important; }
+      .qa:active::before { transform: translateY(-50%); }
+    }

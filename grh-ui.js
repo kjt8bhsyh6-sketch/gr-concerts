@@ -693,15 +693,55 @@
   });
 
   // ---- Liner toggle, Action choosers, Marks, Share, ICS, GCal, Just Announced jump ----
+  function motionReduced() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  // Details panel: the grid-rows trick needs one clipping child, so the filled content is wrapped once.
+  function wrapLiner(note) {
+    if (note.querySelector(':scope > .liner-clip')) return;
+    var clip = document.createElement('div');
+    clip.className = 'liner-clip';
+    while (note.firstChild) clip.appendChild(note.firstChild);
+    note.appendChild(clip);
+  }
+  function linerIsOpen(note) {
+    return note.dataset.linerOpen === '1';
+  }
   function toggleLiner(linerId, forceOpen) {
     var note = document.getElementById(linerId);
     if (!note) return;
     fillLiner(note);
+    wrapLiner(note);
     var item = note.closest('.show-item');
     var titleBtn = item ? item.querySelector('.show-title-btn') : null;
-    var open = typeof forceOpen === 'boolean' ? forceOpen : note.hidden;
+    var open = typeof forceOpen === 'boolean' ? forceOpen : !linerIsOpen(note);
     var wasInsideNote = note.contains(document.activeElement);
-    note.hidden = !open;
+    var reduce = motionReduced();
+    note.dataset.linerOpen = open ? '1' : '0';
+    clearTimeout(note._linerTimer);
+    if (open) {
+      note.hidden = false;
+      note.removeAttribute('inert');
+      if (reduce) {
+        note.classList.add('is-open');
+      } else {
+        // paint the closed state first, then open on the next frame so the transition runs
+        void note.offsetHeight;
+        requestAnimationFrame(function () {
+          if (linerIsOpen(note)) note.classList.add('is-open');
+        });
+      }
+    } else {
+      note.classList.remove('is-open');
+      note.setAttribute('inert', '');
+      if (reduce) {
+        note.hidden = true;
+      } else {
+        note._linerTimer = setTimeout(function () {
+          if (!linerIsOpen(note)) note.hidden = true;
+        }, 280);
+      }
+    }
     if (item) {
       item.querySelectorAll('[aria-controls="' + cssEsc(linerId) + '"]').forEach(function (ctrl) {
         ctrl.setAttribute('aria-expanded', String(open));
@@ -723,7 +763,17 @@
     var trigger = group.querySelector('[data-qa-trigger]');
     var pop = group.querySelector('.qa-pop');
     var wasOpen = group.classList.contains('is-open');
-    if (pop) pop.hidden = true;
+    if (pop) {
+      pop.classList.remove('is-shown');
+      clearTimeout(pop._hideTimer);
+      if (motionReduced()) {
+        pop.hidden = true;
+      } else {
+        pop._hideTimer = setTimeout(function () {
+          if (!pop.classList.contains('is-shown')) pop.hidden = true;
+        }, 200);
+      }
+    }
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
     group.classList.remove('is-open');
     if (refocusTrigger && wasOpen && trigger && trigger.focus) {
@@ -742,7 +792,16 @@
     var pop = group.querySelector('.qa-pop');
     if (!pop || !trigger) return;
     fillChooser(pop);
+    clearTimeout(pop._hideTimer);
     pop.hidden = false;
+    if (motionReduced()) {
+      pop.classList.add('is-shown');
+    } else {
+      void pop.offsetHeight;
+      requestAnimationFrame(function () {
+        if (!pop.hidden) pop.classList.add('is-shown');
+      });
+    }
     trigger.setAttribute('aria-expanded', 'true');
     group.classList.add('is-open');
     if (focusFirst) {
