@@ -336,12 +336,9 @@
     pop.dataset.filled = '1';
   }
 
-  function fillLiner(note) {
-    if (note.dataset.filled) return;
-    var item = D.itemsById[note.dataset.itemId];
-    if (!item) return;
+  // Pieces shared by the inline Playbill Liner Note and the phone bottom sheet.
+  function linerParts(item, sfx) {
     var a = esc(item.aname);
-    var t = esc(item.title);
     var id = esc(item.id);
     var cur = markState(item.id);
     var isNote = item.kind === 'note';
@@ -375,27 +372,37 @@
     var tl = esc(item.ticketLabel || 'Tickets');
     var relAttr = item.ticket.affiliate ? 'noopener sponsored' : 'noopener';
     var acts = item.ticket.ok
-      ? '<a class="btn-primary primary" href="' + esc(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + tl + ' for ' + a + ' (detail)">' + tl + '</a>'
+      ? '<a class="btn-primary primary" href="' + esc(item.ticket.href) + '" target="_blank" rel="' + relAttr + '" data-title="' + a + '" aria-label="' + tl + ' for ' + a + sfx + '">' + tl + '</a>'
       : '';
     if (!isNote) {
-      acts += '<button type="button" class="btn-going b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + esc(markLabel('going', cur === 'going')) + ': ' + a + ' (detail)">' + markLabel('going', cur === 'going') + '</button>' +
-        '<button type="button" class="btn-interested b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + esc(markLabel('interested', cur === 'interested')) + ': ' + a + ' (detail)">' + markLabel('interested', cur === 'interested') + '</button>';
+      acts += '<button type="button" class="btn-going b going' + (cur === 'going' ? ' on' : '') + '" data-pick="going" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'going') + '" aria-label="' + esc(markLabel('going', cur === 'going')) + ': ' + a + sfx + '">' + markLabel('going', cur === 'going') + '</button>' +
+        '<button type="button" class="btn-interested b interested' + (cur === 'interested' ? ' on' : '') + '" data-pick="interested" data-show="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-pressed="' + String(cur === 'interested') + '" aria-label="' + esc(markLabel('interested', cur === 'interested')) + ': ' + a + sfx + '">' + markLabel('interested', cur === 'interested') + '</button>';
     }
-    acts += '<button type="button" class="btn-quiet b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + ' (detail)">Share</button>';
+    acts += '<button type="button" class="btn-quiet b share" data-share="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Share ' + a + sfx + '">Share</button>';
     if (!isNote) {
-      acts += '<button type="button" class="btn-quiet b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add to Apple Calendar: ' + a + ' (detail)">Add to Apple Calendar</button>' +
-        '<a class="btn-quiet b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar: ' + a + ' (detail)">Add to Google Calendar</a>';
+      acts += '<button type="button" class="btn-quiet b ics" data-ics="' + id + '" data-id="' + id + '" data-title="' + a + '" aria-label="Add to Apple Calendar: ' + a + sfx + '">Add to Apple Calendar</button>' +
+        '<a class="btn-quiet b gcal" data-gcal="' + id + '" data-id="' + id + '" data-title="' + a + '" href="' + esc(googleCalHref(item, cur)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar: ' + a + sfx + '">Add to Google Calendar</a>';
     }
     acts += D.ftcHTML(item.ticket, 'liner-ftc');
+    return { tags: tags, facts: facts, placeHTML: placeHTML, bios: bios, acts: acts };
+  }
+
+  function fillLiner(note) {
+    if (note.dataset.filled) return;
+    var item = D.itemsById[note.dataset.itemId];
+    if (!item) return;
+    var a = esc(item.aname);
+    var t = esc(item.title);
+    var parts = linerParts(item, ' (detail)');
 
     note.innerHTML =
       '<div class="liner-top"><span class="liner-eyebrow">Playbill Liner Note</span>' +
         '<button type="button" class="btn-quiet" data-close-liner="' + esc(note.id) + '" aria-label="Back to list from ' + a + ' details">← Back to list</button></div>' +
-      '<div class="liner-header"><h3 class="liner-title">' + t + '</h3>' + tags + '</div>' +
-      '<div class="liner-facts">' + facts + placeHTML + '</div>' +
+      '<div class="liner-header"><h3 class="liner-title">' + t + '</h3>' + parts.tags + '</div>' +
+      '<div class="liner-facts">' + parts.facts + parts.placeHTML + '</div>' +
       (item.noteText ? '<p class="liner-note-text">' + esc(item.noteText) + '</p>' : '') +
-      (bios ? '<div class="liner-bio">' + bios + '</div>' : '') +
-      '<div class="liner-actions">' + acts + '</div>';
+      (parts.bios ? '<div class="liner-bio">' + parts.bios + '</div>' : '') +
+      '<div class="liner-actions">' + parts.acts + '</div>';
     note.dataset.filled = '1';
   }
 
@@ -810,6 +817,232 @@
     }
   }
 
+  // ---- Details & bio upgrade: desktop hover-to-peek card + phone bottom sheet ----
+  function useSheet() {
+    return Boolean(window.matchMedia && window.matchMedia('(max-width: 700px), (pointer: coarse)').matches);
+  }
+  function canHoverPeek() {
+    return Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) && !useSheet();
+  }
+  function itemForButton(btn) {
+    var card = btn && btn.closest ? btn.closest('.show-item') : null;
+    return card ? D.itemsById[card.dataset.id] : null;
+  }
+  function clipText(text, max) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= max) return t;
+    var cut = t.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-\u2013\u2014]+$/, '') + '\u2026';
+  }
+
+  var peek = { el: null, btn: null, openTimer: 0, closeTimer: 0, hideTimer: 0 };
+  function peekEl() {
+    if (peek.el) return peek.el;
+    var el = document.createElement('div');
+    el.className = 'dpeek';
+    el.id = 'dpeek';
+    el.setAttribute('role', 'tooltip');
+    el.hidden = true;
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') clearTimeout(peek.closeTimer);
+    });
+    el.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') schedulePeekClose();
+    });
+    document.body.appendChild(el);
+    peek.el = el;
+    return el;
+  }
+  function peekOpen() {
+    return Boolean(peek.el && !peek.el.hidden && peek.el.classList.contains('is-shown'));
+  }
+  function hidePeek(immediate) {
+    clearTimeout(peek.openTimer);
+    clearTimeout(peek.closeTimer);
+    var el = peek.el;
+    if (!el || el.hidden) { peek.btn = null; return; }
+    el.classList.remove('is-shown');
+    if (peek.btn) peek.btn.removeAttribute('aria-describedby');
+    peek.btn = null;
+    clearTimeout(peek.hideTimer);
+    if (immediate || motionReduced()) {
+      el.hidden = true;
+    } else {
+      peek.hideTimer = setTimeout(function () { if (!el.classList.contains('is-shown')) el.hidden = true; }, 200);
+    }
+  }
+  function schedulePeekClose() {
+    clearTimeout(peek.closeTimer);
+    peek.closeTimer = setTimeout(function () { hidePeek(false); }, 200);
+  }
+  function showPeek(btn) {
+    if (!canHoverPeek() || !btn.isConnected) return;
+    if (btn.getAttribute('aria-expanded') === 'true') return;
+    if (sheetState.open) return;
+    var item = itemForButton(btn);
+    if (!item) return;
+    var el = peekEl();
+    clearTimeout(peek.hideTimer);
+    var facts = (item.facts || []).map(function (f) {
+      return '<p class="dpeek-fact"><span class="dpeek-label">' + esc(f[0]) + '</span> ' + esc(f[1]) + '</p>';
+    }).join('');
+    if (item.venue) facts += '<p class="dpeek-fact"><span class="dpeek-label">' + (item.kind === 'seasonal' ? 'Location' : 'Venue') + '</span> ' + esc(item.venue) + '</p>';
+    var bioText = (item.bios && item.bios.length && item.bios[0].text) || item.noteText || item.summary || '';
+    el.innerHTML =
+      '<p class="dpeek-title">' + esc(item.title) + '</p>' +
+      '<div class="dpeek-facts">' + facts + '</div>' +
+      (bioText ? '<p class="dpeek-bio">' + esc(clipText(bioText, 320)) + '</p>' : '') +
+      '<p class="dpeek-hint">Click ' + esc(btn.querySelector('.qa-label') ? btn.querySelector('.qa-label').textContent : 'Details') + ' for the full write-up and actions.</p>';
+    el.classList.remove('is-shown');
+    el.hidden = false;
+    // measure, then place: below the pill by default, above when there is no room, clamped to the viewport
+    var r = btn.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var vh = window.innerHeight;
+    var w = el.offsetWidth;
+    var hgt = el.offsetHeight;
+    var left = Math.max(12, Math.min(r.left, vw - w - 12));
+    var top = r.bottom + 2;
+    if (top + hgt > vh - 12 && r.top - 2 - hgt >= 12) top = r.top - 2 - hgt;
+    top = Math.max(12, Math.min(top, vh - hgt - 12));
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(top) + 'px';
+    el.dataset.side = top >= r.bottom ? 'below' : 'above';
+    peek.btn = btn;
+    btn.setAttribute('aria-describedby', 'dpeek');
+    if (motionReduced()) {
+      el.classList.add('is-shown');
+    } else {
+      void el.offsetHeight;
+      requestAnimationFrame(function () { if (peek.btn === btn) el.classList.add('is-shown'); });
+    }
+  }
+  document.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse' || !e.target || !e.target.closest) return;
+    var btn = e.target.closest('.qa-details');
+    if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+    clearTimeout(peek.closeTimer);
+    if (peek.btn === btn && peekOpen()) return;
+    clearTimeout(peek.openTimer);
+    peek.openTimer = setTimeout(function () { showPeek(btn); }, 200);
+  });
+  document.addEventListener('pointerout', function (e) {
+    if (e.pointerType !== 'mouse' || !e.target || !e.target.closest) return;
+    var btn = e.target.closest('.qa-details');
+    if (!btn || (e.relatedTarget && btn.contains(e.relatedTarget))) return;
+    clearTimeout(peek.openTimer);
+    if (peek.btn === btn) schedulePeekClose();
+  });
+  window.addEventListener('scroll', function () { if (peek.el && !peek.el.hidden) hidePeek(true); else clearTimeout(peek.openTimer); }, { passive: true });
+  window.addEventListener('resize', function () { hidePeek(true); });
+
+  var sheetState = { open: false, el: null, trigger: null, inerted: [], timer: 0 };
+  function sheetEl() {
+    if (sheetState.el) return sheetState.el;
+    var wrap = document.createElement('div');
+    wrap.className = 'dsheet';
+    wrap.id = 'dsheet';
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="dsheet-backdrop" data-sheet-close></div>' +
+      '<section class="dsheet-panel" role="dialog" aria-modal="true" aria-labelledby="dsheet-title" tabindex="-1">' +
+        '<div class="dsheet-handle" aria-hidden="true"></div>' +
+        '<button type="button" class="dsheet-x" data-sheet-close aria-label="Close details"><span aria-hidden="true">\u00d7</span></button>' +
+        '<div class="dsheet-body"></div>' +
+        '<div class="dsheet-foot"></div>' +
+      '</section>';
+    document.body.appendChild(wrap);
+    sheetState.el = wrap;
+    return wrap;
+  }
+  function setBackgroundInert(on) {
+    if (on) {
+      sheetState.inerted = [];
+      Array.prototype.forEach.call(document.body.children, function (c) {
+        if (c === sheetState.el || c.id === 'toast' || c.tagName === 'SCRIPT' || c.tagName === 'STYLE' || c.tagName === 'LINK' || c.tagName === 'NOSCRIPT') return;
+        if (c.hasAttribute('inert')) return;
+        c.setAttribute('inert', '');
+        sheetState.inerted.push(c);
+      });
+    } else {
+      sheetState.inerted.forEach(function (c) { c.removeAttribute('inert'); });
+      sheetState.inerted = [];
+    }
+  }
+  function openSheet(btn) {
+    var item = itemForButton(btn);
+    if (!item) return false;
+    hidePeek(true);
+    closeAllChoosers(false);
+    var wrap = sheetEl();
+    var parts = linerParts(item, ' (details sheet)');
+    var body = wrap.querySelector('.dsheet-body');
+    body.innerHTML =
+      '<div class="dsheet-head"><h3 class="dsheet-title" id="dsheet-title">' + esc(item.title) + '</h3>' + parts.tags + '</div>' +
+      '<div class="liner-facts">' + parts.facts + parts.placeHTML + '</div>' +
+      (item.noteText ? '<p class="liner-note-text">' + esc(item.noteText) + '</p>' : '') +
+      (parts.bios ? '<div class="liner-bio">' + parts.bios + '</div>' : '');
+    wrap.querySelector('.dsheet-foot').innerHTML = '<div class="liner-actions">' + parts.acts + '</div>';
+    body.scrollTop = 0;
+    sheetState.trigger = btn;
+    sheetState.open = true;
+    clearTimeout(sheetState.timer);
+    var scrollY = window.pageYOffset;
+    setBackgroundInert(true);
+    wrap.hidden = false;
+    document.documentElement.classList.add('dsheet-lock');
+    btn.setAttribute('aria-expanded', 'true');
+    var panel = wrap.querySelector('.dsheet-panel');
+    if (motionReduced()) {
+      wrap.classList.add('is-open');
+    } else {
+      void wrap.offsetHeight;
+      requestAnimationFrame(function () { if (sheetState.open) wrap.classList.add('is-open'); });
+    }
+    panel.focus({ preventScroll: true });
+    if (window.pageYOffset !== scrollY) window.scrollTo(0, scrollY);
+    return true;
+  }
+  function closeSheet() {
+    if (!sheetState.open) return;
+    var wrap = sheetState.el;
+    var trig = sheetState.trigger;
+    var scrollY = window.pageYOffset;
+    sheetState.open = false;
+    wrap.classList.remove('is-open');
+    var finish = function () {
+      if (sheetState.open) return;
+      wrap.hidden = true;
+      wrap.querySelector('.dsheet-body').innerHTML = '';
+      wrap.querySelector('.dsheet-foot').innerHTML = '';
+    };
+    clearTimeout(sheetState.timer);
+    if (motionReduced()) finish(); else sheetState.timer = setTimeout(finish, 280);
+    setBackgroundInert(false);
+    document.documentElement.classList.remove('dsheet-lock');
+    if (trig) {
+      trig.setAttribute('aria-expanded', 'false');
+      if (trig.isConnected) trig.focus({ preventScroll: true });
+    }
+    sheetState.trigger = null;
+    if (window.pageYOffset !== scrollY) window.scrollTo(0, scrollY);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (sheetState.open) { e.preventDefault(); closeSheet(); return; }
+      if (peek.el && !peek.el.hidden) { e.preventDefault(); hidePeek(false); return; }
+    }
+    if (e.key === 'Tab' && sheetState.open) {
+      var panel = sheetState.el.querySelector('.dsheet-panel');
+      var f = Array.prototype.slice.call(panel.querySelectorAll('a[href], button:not([disabled])')).filter(function (x) { return x.getClientRects().length; });
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
   // Deep-link / profile pick / Just Announced opener (exposes GRPane.openId for profiles.js)
   function openId(id) {
     if (!id || !Object.prototype.hasOwnProperty.call(D.itemsById, id)) return false;
@@ -890,8 +1123,17 @@
       return;
     }
 
+    var sheetClose = t.closest('[data-sheet-close]');
+    if (sheetClose) {
+      closeSheet();
+      return;
+    }
+
     var toggleBtn = t.closest('[data-toggle-liner]');
     if (toggleBtn) {
+      hidePeek(true);
+      // Phones and touch screens: Details & bio opens a compact bottom sheet instead of pushing the list down.
+      if (toggleBtn.classList.contains('qa-details') && toggleBtn.getAttribute('aria-expanded') !== 'true' && useSheet() && openSheet(toggleBtn)) return;
       toggleLiner(toggleBtn.dataset.toggleLiner);
       return;
     }

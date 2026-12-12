@@ -2560,3 +2560,130 @@
       .qa, .qa::before, .qa-ico-sm, .qa-pop, .qa-choice, .liner-note, .liner-note > .liner-clip { transition: none !important; }
       .qa:active::before { transform: translateY(-50%); }
     }
+
+    /* ===== Details & bio upgrade (Bill, 2026-12-12 "yep"): standout pill, card teaser, desktop peek card, phone bottom sheet ===== */
+
+    /* 1. Standout pill: solid soft-navy tint instead of the faint dashed outline. Navy text on #E4E8F8 is about 14:1. */
+    .show-item .qa-details { color: #14142A; font-weight: 700; }
+    .show-item .qa-details::before { border-style: solid; border-color: #4A5599; background: #E4E8F8; }
+    .show-item .qa-details:hover::before { background: #D3DAF3; border-color: #14142A; }
+    .show-item .qa-details[aria-expanded="true"]::before { background: #C9D2F0; border-color: #14142A; }
+
+    /* 2. Card teaser: one line, same quiet style as the summary line */
+    .row-teaser { font-style: normal; }
+    @media (max-width: 720px) {
+      .row-teaser { -webkit-line-clamp: 1; }
+    }
+
+    /* 3. Desktop hover-to-peek card */
+    .dpeek {
+      position: fixed;
+      z-index: 70;
+      width: min(380px, calc(100vw - 24px));
+      box-sizing: border-box;
+      padding: 14px 16px 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid #C9D2F0;
+      border-left: 4px solid #4A5599;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px -16px rgba(20, 20, 42, 0.45), 0 2px 8px rgba(20, 20, 42, 0.08);
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dpeek[data-side="above"] { transform: translateY(-6px) scale(0.98); transform-origin: bottom left; }
+    .dpeek.is-shown { opacity: 1; transform: none; }
+    .dpeek-title { margin: 0 0 6px; font-size: 1rem; font-weight: 800; line-height: 1.3; color: #14142A; }
+    .dpeek-facts { margin: 0 0 8px; }
+    .dpeek-fact { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink); }
+    .dpeek-label { font-weight: 700; color: #3B4572; margin-right: 4px; }
+    .dpeek-bio {
+      margin: 0 0 8px;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .dpeek-hint { margin: 0; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 0.875rem; color: var(--ink-muted); }
+
+    /* 4. Phone bottom sheet */
+    .dsheet { position: fixed; inset: 0; z-index: 500; }
+    .dsheet[hidden] { display: none !important; }
+    .dsheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 42, 0.55);
+      opacity: 0;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dsheet.is-open .dsheet-backdrop { opacity: 1; }
+    .dsheet-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      background: #FFFFFF;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -12px 40px rgba(20, 20, 42, 0.35);
+      transform: translateY(100%);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      outline: none;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+    .dsheet.is-open .dsheet-panel { transform: translateY(0); }
+    .dsheet-handle { flex: none; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 999px; background: #B8BED6; }
+    .dsheet-x {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #14142A;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .dsheet-x:hover { background: #E4E8F8; }
+    .dsheet-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 18px 20px;
+    }
+    .dsheet-head { padding-right: 44px; }
+    .dsheet-title { margin: 6px 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 800; color: #14142A; }
+    .dsheet-body .liner-facts { margin: 10px 0 0; padding: 10px 12px; gap: 8px 16px; grid-template-columns: 1fr; }
+    .dsheet-body .liner-facts .fact-value { margin: 2px 0 0; }
+    .dsheet-body .maps-row { margin-top: 6px; }
+    .dsheet-body .liner-bio { margin-top: 12px; }
+    .dsheet-body .liner-bio h4 { margin-top: 0; }
+    .dsheet-foot { flex: none; padding: 10px 18px 14px; background: #FFFFFF; border-top: 1px solid var(--rule); box-shadow: 0 -6px 12px -10px rgba(20, 20, 42, 0.25); }
+    .dsheet-foot .liner-actions { padding-top: 0; border-top: 0; gap: 8px; }
+    html.dsheet-lock { overflow: hidden; }
+    .toast-live { z-index: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dpeek, .dsheet-backdrop, .dsheet-panel { transition: none !important; }
+    }

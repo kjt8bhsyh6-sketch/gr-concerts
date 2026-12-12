@@ -1123,6 +1123,15 @@
     return html;
   }
 
+  // First ~180 characters of a bio, cut at a word boundary. CSS clips it to one line; the cap keeps the page small.
+  function teaserText(text) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= 180) return t;
+    var cut = t.slice(0, 180);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-\u2013\u2014]+$/, '') + '\u2026';
+  }
+
   function renderRow(item, panelWk) {
     var isSeasonal = item.kind === 'seasonal';
     var lid = isSeasonal ? 'liner-' + item.id + '-' + panelWk : 'liner-' + item.id;
@@ -1183,6 +1192,10 @@
       : '';
 
     var summaryHTML = item.summary ? '<p class="row-summary">' + h(item.summary) + '</p>' : '';
+    // Zero-click teaser: a listing that has a bio but no summary line shows the start of the bio on the card (one line, clipped by CSS).
+    if (!summaryHTML && item.bios && item.bios.length && item.bios[0].text) {
+      summaryHTML = '<p class="row-summary row-teaser">' + h(teaserText(item.bios[0].text)) + '</p>';
+    }
 
     var ticketAria = item.kind === 'note'
       ? 'Season info for ' + a
