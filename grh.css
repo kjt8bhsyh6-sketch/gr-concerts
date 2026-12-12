@@ -2445,3 +2445,46 @@
     .grh-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     .qa-ico { width: 22px; height: 22px; }
     .qa-ico-sm { width: 16px; height: 16px; }
+
+    /* Slim action pills (Bill, 2026-12-12: "these are to big, both desktop and mobile").
+       The button keeps its 44 px tap target (transparent); the visible pill is drawn by ::before. */
+    .qa {
+      min-height: 44px;
+      padding: 0 10px;
+      gap: 5px;
+      border-color: transparent;
+      background: transparent;
+      font-size: 0.875rem;
+      font-weight: 500;
+      isolation: isolate;
+    }
+    .qa::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 30px;
+      transform: translateY(-50%);
+      border: 1px solid #6B7280;
+      border-radius: 999px;
+      background: #FFFFFF;
+    }
+    .qa-details::before { border-style: dashed; }
+    .qa:hover { background: transparent; border-color: transparent; }
+    .qa:hover::before { background: #EFECE5; border-color: var(--navy, #14142A); }
+    .qa[aria-pressed="true"] { background: transparent; border-color: transparent; color: #FFFFFF; }
+    .qa[aria-pressed="true"]::before { background: var(--navy, #14142A); border-color: var(--navy, #14142A); }
+    .qa[aria-pressed="true"]:hover { background: transparent; border-color: transparent; }
+    .qa[aria-pressed="true"]:hover::before { background: var(--navy-2, #1D1D3A); border-color: var(--navy-2, #1D1D3A); }
+    .qa-details[aria-expanded="true"] { background: transparent; border-color: transparent; }
+    .qa-details[aria-expanded="true"]::before { background: #EFECE5; border-color: var(--navy, #14142A); }
+    .qa-ico { width: 14px; height: 14px; }
+    .qa-ico-sm { width: 11px; height: 11px; }
+    .qa-row { gap: 0 2px; padding-bottom: 8px; }
+    @media (max-width: 720px) {
+      .qa { padding: 0 10px; }
+      .qa::before { height: 32px; }
+      .qa-row { gap: 0 2px; padding-bottom: 8px; }
+    }
