@@ -13,6 +13,7 @@
     return;
   }
 
+  form.hidden = false;
   var venue = document.getElementById("venue");
   var otherWrap = document.getElementById("venue-other-wrap");
   var otherInput = document.getElementById("venue-other");
@@ -29,7 +30,6 @@
   function syncVenue() {
     var on = venue.value === "__other__";
     otherWrap.hidden = !on;
-    venue.setAttribute("aria-expanded", on ? "true" : "false");
     otherInput.required = on;
     if (!on) {
       otherInput.value = "";
@@ -38,6 +38,17 @@
   }
   venue.addEventListener("change", syncVenue);
   syncVenue();
+
+  // Upcoming shows only, up to two years out, in Eastern time (the Worker enforces the same window).
+  var dateInput = document.getElementById("date");
+  (function () {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var min = p.year + "-" + p.month + "-" + p.day;
+    var max = new Date(Date.UTC(+p.year, +p.month - 1, +p.day + 731)).toISOString().slice(0, 10);
+    dateInput.min = min;
+    dateInput.max = max;
+  })();
 
   var priceInput = document.getElementById("price");
   function syncPrice() {
@@ -61,13 +72,11 @@
       el.hidden = false;
       el.textContent = message;
       retry.hidden = false;
-      slot.setAttribute("aria-invalid", "true");
       document.getElementById("turnstile-group").setAttribute("aria-describedby", "err-turnstile");
     } else {
       el.hidden = true;
       el.textContent = "";
       retry.hidden = true;
-      slot.removeAttribute("aria-invalid");
       document.getElementById("turnstile-group").removeAttribute("aria-describedby");
     }
   }
@@ -148,6 +157,7 @@
     document.getElementById("form-summary-text").textContent = text;
     summary.hidden = false;
     summary.scrollIntoView({ block: "nearest", behavior: "auto" });
+    return summary;
   }
 
   function hideSummary() {
@@ -188,6 +198,8 @@
     } else ok(fields.venueOther, "err-venue-other");
 
     if (!fields.date.value) bad(fields.date, "err-date", "Enter the date of the show.");
+    else if (fields.date.min && fields.date.value < fields.date.min) bad(fields.date, "err-date", "That date has already passed. Enter an upcoming date.");
+    else if (fields.date.max && fields.date.value > fields.date.max) bad(fields.date, "err-date", "That date is more than two years away. Enter a nearer date.");
     else ok(fields.date, "err-date");
 
     if (!fields.time.value) bad(fields.time, "err-time", "Enter the start time. Times are Eastern (America/Detroit).");
@@ -230,6 +242,9 @@
       text = "We need a primary-source link and a valid email. Your other answers are still here.";
     }
     showSummary("Fix " + errors.length + (errors.length === 1 ? " item" : " items") + " before submitting", text);
+    var firstBad = form.querySelector("[aria-invalid=\"true\"]");
+    if (firstBad) firstBad.focus();
+    else summary.focus();
     return false;
   }
 
@@ -248,11 +263,20 @@
   }
 
   var button = form.querySelector('button[type="submit"]');
+  // aria-disabled (not disabled) so keyboard focus stays on the button while the request runs.
+  function setBusy(on) {
+    if (on) button.setAttribute("aria-disabled", "true"); else button.removeAttribute("aria-disabled");
+    button.textContent = on ? "Sending\u2026" : "Submit event";
+  }
+  function resetSpamCheck() {
+    token = "";
+    if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+  }
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (button.disabled) return;
+    if (button.getAttribute("aria-disabled") === "true") return;
     if (!validate()) return;
-    button.disabled = true;
+    setBusy(true);
     var priceType = document.querySelector('input[name="price_type"]:checked').value;
     var body = {
       event: fields.event.value.trim(),
@@ -284,15 +308,13 @@
       var message = (result.data && result.data.error) || "We couldn't save this submission. Nothing was posted. Please try again in a moment.";
       if (result.status === 400 && /spam check/i.test(message)) turnstileError(message);
       if (message.indexOf("Nothing was posted") === -1) message += " Nothing was posted. Your answers are still here.";
-      showSummary("Not saved", message);
-      button.disabled = false;
-      if (window.turnstile && widgetId !== null) {
-        token = "";
-        window.turnstile.reset(widgetId);
-      }
+      setBusy(false);
+      resetSpamCheck();
+      showSummary("Not saved", message).focus();
     }).catch(function () {
-      showSummary("Not saved", "We couldn't save this submission. Nothing was posted. Please try again in a moment.");
-      button.disabled = false;
+      setBusy(false);
+      resetSpamCheck();
+      showSummary("Not saved", "We couldn't save this submission. Nothing was posted. Please try again in a moment.").focus();
     });
   });
 })();

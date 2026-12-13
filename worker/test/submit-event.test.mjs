@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import worker from "../src/index.js";
-import { handleSubmitEvent, detroitISO, SUBMIT_ORIGINS, GENRES } from "../src/submit-event.js";
+import { handleSubmitEvent, detroitISO, SUBMIT_ORIGINS, GENRES, PENDING_TTL } from "../src/submit-event.js";
 import { VENUE_KEYS } from "../src/venue-keys.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -205,7 +205,7 @@ await t("the worker route accepts /submit-event and /api/submit-event", async ()
   globalThis.fetch = fetchMock().impl;
   try {
     for (const p of ["/submit-event", "/api/submit-event"]) {
-      const res = await worker.fetch(request(payload({ event: "Route check " + p }), { path: p }), envWith(kv));
+      const res = await worker.fetch(request(payload({ event: "Route check " + p, date: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10) }), { path: p }), envWith(kv));
       assert.equal(res.status, 200, p);
     }
   } finally {
@@ -283,6 +283,69 @@ await t("privacy.html has Sue's event-submissions text before Other sites, and C
   const p4 = 'To see, correct, or delete your submission contact details, email <a href="mailto:grhappenings@gmail.com">grhappenings@gmail.com</a> or write to The Canasta Club LLC, P.O. Box 140186, Grand Rapids, MI 49504. The form isn\'t meant for children under 13 (see "Children under 13" below); if a parent or guardian tells us a child submitted an event, we\'ll delete the child\'s contact details.';
   const other = "Ticket, venue and calendar links go to other websites, each with its own privacy policy. If we turn on optional features like comments (giscus/GitHub), those services handle what you choose to send them.";
   for (const part of [p1, p2, p3, p4, other]) assert.ok(html.includes(part), part.slice(0, 48));
+});
+
+await t("pending record is written with a 30-day expirationTtl backstop", async () => {
+  const kv = memoryKV();
+  const res = await handleSubmitEvent(request(payload()), envWith(kv), { fetch: fetchMock().impl, now: () => NOW });
+  assert.equal(res.status, 200);
+  assert.equal(PENDING_TTL, 2592000);
+  const row = pending(kv)[0];
+  assert.equal(row.opts.expirationTtl, 2592000);
+  const rl = kv.puts.find(p => p.key.startsWith("rl:submit:"));
+  assert.ok(rl.opts.expirationTtl <= 3661);
+});
+
+await t("siteverify gets an abort signal and never echoes the secret", async () => {
+  const kv = memoryKV();
+  let sawSignal = false;
+  const impl = async (url, init) => { sawSignal = init.signal instanceof AbortSignal; return new Response(JSON.stringify({ success: true }), { status: 200 }); };
+  const res = await handleSubmitEvent(request(payload()), envWith(kv), { fetch: impl, now: () => NOW });
+  assert.equal(res.status, 200);
+  assert.equal(sawSignal, true);
+  const src = fs.readFileSync(path.join(root, "worker/src/submit-event.js"), "utf8");
+  assert.equal(/sent:\s*body/.test(src), false);
+  assert.equal((await res.text()).includes("test-secret"), false);
+});
+
+await t("a hung siteverify times out, returns 503 and writes nothing", async () => {
+  const kv = memoryKV();
+  const hang = (url, init) => new Promise((_, reject) => init.signal.addEventListener("abort", () => reject(init.signal.reason)));
+  // AbortSignal.timeout timers are unref'd in Node; keep the loop alive until the test settles.
+  const keepAlive = setTimeout(() => {}, 2000);
+  const res = await handleSubmitEvent(request(payload()), envWith(kv), { fetch: hang, now: () => NOW, timeoutMs: 25 });
+  clearTimeout(keepAlive);
+  assert.equal(res.status, 503);
+  const text = await res.text();
+  assert.match(text, /not responding/);
+  assert.equal(text.includes("test-secret"), false);
+  assert.equal(kv.puts.length, 0);
+});
+
+await t("past, impossible and far-future dates are rejected before siteverify", async () => {
+  for (const date of ["2026-11-23", "2020-01-01", "2026-02-30", "2028-11-26", "9999-12-31", "not-a-date"]) {
+    const kv = memoryKV();
+    const net = fetchMock();
+    const res = await handleSubmitEvent(request(payload({ date })), envWith(kv), { fetch: net.impl, now: () => NOW });
+    assert.equal(res.status, 400, date);
+    assert.equal(net.calls.length, 0, date);
+    assert.equal(kv.puts.length, 0, date);
+  }
+});
+
+await t("today (Detroit) and the two-year limit are accepted", async () => {
+  for (const date of ["2026-11-24", "2028-11-24"]) {
+    const kv = memoryKV();
+    const res = await handleSubmitEvent(request(payload({ date })), envWith(kv), { fetch: fetchMock().impl, now: () => NOW });
+    assert.equal(res.status, 200, date);
+  }
+});
+
+await t("just after midnight UTC is still yesterday in Detroit, so that date is still allowed", async () => {
+  const kv = memoryKV();
+  const late = new Date("2026-11-25T02:30:00.000Z");
+  const res = await handleSubmitEvent(request(payload({ date: "2026-11-24" })), envWith(kv), { fetch: fetchMock().impl, now: () => late });
+  assert.equal(res.status, 200);
 });
 
 console.log("\n" + pass + " passed");

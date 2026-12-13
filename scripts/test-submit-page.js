@@ -91,3 +91,57 @@ test('privacy.html has the final event-submissions text, the salted-hash line, a
 test('sitemap lists /submit', () => {
   assert.ok(read('sitemap.xml').includes('<loc>https://grhappenings.com/submit</loc>'));
 });
+
+test('submit.html retention note repeats the approved privacy sentence verbatim', () => {
+  const sentence = 'After we publish or decline a submission, we delete your name, email, and any other contact details within 30 days.';
+  assert.ok(read('submit.html').includes(sentence));
+  assert.ok(read('privacy.html').includes(sentence));
+  assert.ok(!/until the submission is published or rejected/.test(read('submit.html')));
+});
+
+test('submit.html is usable without JS and has no misused ARIA', () => {
+  const html = read('submit.html');
+  assert.match(html, /<noscript>[^]*grhappenings@gmail\.com[^]*<\/noscript>/);
+  assert.match(html, /<form id="submit-form"[^>]*\shidden>/, 'form stays hidden until the script runs');
+  assert.ok(!/method="post"|action="submit\.html"/.test(html));
+  assert.ok(!/aria-expanded/.test(html + read('submit.js')));
+  assert.ok(!/slot\.(set|remove)Attribute\("aria-invalid"/.test(read('submit.js')));
+  const alerts = [...html.matchAll(/role="alert"/g)].length;
+  assert.ok(alerts <= 2, 'only the summary and the spam-check error are live regions, got ' + alerts);
+});
+
+test('submit.js manages focus, keeps the button focusable, resets the spam check on every failure, and sets date min/max', () => {
+  const js = read('submit.js');
+  assert.ok(!/button\.disabled\s*=/.test(js), 'use aria-disabled, not disabled');
+  assert.ok(js.includes('aria-disabled'));
+  assert.ok(/firstBad\.focus\(\)/.test(js) && /summary\.focus\(\)/.test(js));
+  assert.ok((js.match(/resetSpamCheck\(\)/g) || []).length >= 3, 'reset in both failure paths');
+  assert.ok(/dateInput\.min\s*=/.test(js) && /dateInput\.max\s*=/.test(js));
+  assert.ok(read('submit.html').includes('id="form-summary" class="alert alert-error" role="alert" tabindex="-1"'));
+});
+
+test('every public page footer links to /submit', () => {
+  for (const f of ['index.html', 'sports.html', 'seasonal.html', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'app-privacy.html']) {
+    assert.match(read(f), /<nav class="foot(?:links|-nav)"[^>]*>[^]*?<a href="submit\.html">Submit an event<\/a>/, f);
+  }
+});
+
+test('live-check covers /submit and the /api/submit-event preflight and GET', () => {
+  const src = read('scripts/live-check.mjs');
+  assert.ok(src.includes("{ name: 'submit', path: '/submit' }"));
+  assert.ok(src.includes('/api/submit-event') && src.includes("'OPTIONS'") && src.includes('405'));
+});
+
+test('one dominant cache stamp on submit.html matches index.html (live-check stamp logic)', () => {
+  const mode = (h) => {
+    const c = {};
+    for (const m of h.matchAll(/\?v=(\d{8,14})/g)) c[m[1]] = (c[m[1]] || 0) + 1;
+    return Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+  };
+  assert.equal(mode(read('submit.html')), mode(read('index.html')));
+});
+
+test('operator runbook documents review, purge and the 30-day backstop', () => {
+  const d = read('docs/SUBMIT-QUEUE.md');
+  assert.ok(d.includes('2592000') && d.includes('kv key list') && d.includes('kv key delete') && d.includes('c706e333d4114d3da27e37b8a0714cbe'));
+});

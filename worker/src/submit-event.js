@@ -8,6 +8,10 @@ export const SUBMIT_ORIGINS = [
   "https://www.grhappenings.com",
 ];
 const ORIGIN_OK = new Set(SUBMIT_ORIGINS);
+// Hard retention backstop: a pending record (name + email) expires 30 days after it is received, even if nobody purges it.
+export const PENDING_TTL = 2592000;
+const SITEVERIFY_TIMEOUT_MS = 8000;
+const MAX_DAYS_AHEAD = 731;
 const RATE_MAX = 5;
 const RATE_WIN = 3600;
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -68,7 +72,12 @@ function validHttpUrl(s) {
 
 const validEmail = e => typeof e === "string" && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-function validate(b) {
+function addDays(ymd, n) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
+function validate(b, todayDetroit) {
   if (!b || typeof b !== "object") return { error: "Submission could not be read." };
   const event = clip(b.event, 120);
   if (!event) return { error: "Enter the name of the show." };
@@ -77,6 +86,8 @@ function validate(b) {
   if (venue.error) return venue;
   const date = clip(b.date, 10);
   if (!validDate(date)) return { error: "Enter the date of the show." };
+  if (date < todayDetroit) return { error: "The date has already passed. Enter an upcoming date." };
+  if (date > addDays(todayDetroit, MAX_DAYS_AHEAD)) return { error: "That date is more than two years away. Enter a nearer date." };
   const time = clip(b.time, 5);
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return { error: "Enter the start time." };
   const source = typeof b.source === "string" ? b.source.trim() : "";
@@ -138,7 +149,7 @@ async function rateLimit(kv, hash, nowSec) {
   return { wait: 0, key };
 }
 
-async function siteverify(token, secret, fetchImpl) {
+async function siteverify(token, secret, fetchImpl, timeoutMs) {
   const body = new URLSearchParams();
   body.set("secret", secret);
   body.set("response", token);
@@ -146,10 +157,11 @@ async function siteverify(token, secret, fetchImpl) {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: body.toString(),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   let data = null;
   try { data = await res.json(); } catch { data = null; }
-  return { ok: !!(res.ok && data && data.success === true), sent: body.toString() };
+  return { ok: !!(res.ok && data && data.success === true) };
 }
 
 export async function handleSubmitEvent(req, env, deps = {}) {
@@ -168,15 +180,16 @@ export async function handleSubmitEvent(req, env, deps = {}) {
   if (raw.length > 20000) return json(headers, { error: "Submission is too large." }, 400);
   let body;
   try { body = JSON.parse(raw); } catch { return json(headers, { error: "Submission could not be read." }, 400); }
-  const fields = validate(body);
+  const fields = validate(body, detroitISO(now).slice(0, 10));
   if (fields.error) return json(headers, { error: fields.error }, 400);
 
   if (!env.TURNSTILE_SECRET) return json(headers, { error: "Spam check is not configured." }, 500);
   let checked;
   try {
-    checked = await siteverify(fields.token, env.TURNSTILE_SECRET, fetchImpl);
+    checked = await siteverify(fields.token, env.TURNSTILE_SECRET, fetchImpl, deps.timeoutMs || SITEVERIFY_TIMEOUT_MS);
   } catch {
-    return json(headers, { error: "The spam check didn't finish. Try it again." }, 400);
+    // Timeout or network failure: fail closed, nothing is stored.
+    return json(headers, { error: "The spam check is not responding right now. Please try again in a minute." }, 503);
   }
   if (!checked.ok) return json(headers, { error: "The spam check didn't accept this submission. Try it again." }, 400);
 
@@ -213,6 +226,6 @@ export async function handleSubmitEvent(req, env, deps = {}) {
     status: "pending",
     turnstileSuccess: true,
   };
-  await kv.put("pending:" + receivedAt + ":" + id, JSON.stringify(record));
+  await kv.put("pending:" + receivedAt + ":" + id, JSON.stringify(record), { expirationTtl: PENDING_TTL });
   return json(headers, { ok: true }, 200);
 }
