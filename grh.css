@@ -2675,22 +2675,12 @@
     .sp-sec h3 { margin: 0 0 6px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #4B5563; font-weight: 800; }
     .sp-sec p { margin: 0; font-size: 15px; line-height: 1.5; color: #111827; }
     .sp-src { margin-top: 6px !important; font-size: 14px !important; color: #4B5563 !important; }
-    .sp-src a, .sp-osm a { color: #1D4ED8; }
+    .sp-src a { color: #1D4ED8; }
     .sp-venue { font-weight: 700; font-size: 16px !important; }
     .sp-addr { color: #4B5563 !important; }
     .sp-maps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .sp-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #14142A; background: #fff; color: #14142A; font-size: 15px; font-weight: 600; text-decoration: none; }
     .sp-btn:hover { background: #F3F4F6; }
-    .sp-near:empty { display: none; }
-    .sp-near { margin-top: 12px; padding: 10px 12px; border: 1px solid #BFDBFE; background: #EFF6FF; border-radius: 10px; }
-    .sp-near-h { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: #1E3A8A; }
-    .sp-near-list { margin: 0; padding: 0; list-style: none; }
-    .sp-place { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; min-height: 44px; padding: 6px 0; color: #111827; text-decoration: none; border-top: 1px solid #DBEAFE; }
-    .sp-near-list li:first-child .sp-place { border-top: 0; }
-    .sp-place-k { grid-row: span 2; align-self: start; margin-top: 2px; padding: 0 6px; border-radius: 4px; background: #1E3A8A; color: #fff; font-size: 14px; font-weight: 700; line-height: 22px; }
-    .sp-place-n { font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 2px; }
-    .sp-place-m { font-size: 14px; color: #374151; }
-    .sp-osm { margin: 6px 0 0 !important; font-size: 14px !important; color: #4B5563 !important; }
     .sp-actions { flex: none; padding: 10px 14px 12px; background: #FBF9F5; border-top: 1px solid #E3E0D9; display: grid; gap: 8px; }
     .sp-tickets { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 10px; background: #F2A93B; color: #1A1206; border: 2px solid #1A1206; font-weight: 800; font-size: 17px; text-decoration: none; }
     .sp-tickets:hover { background: #E89A22; }

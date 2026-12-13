@@ -1,4 +1,4 @@
-// Browser checks for the split-pane v1: auto-select, click-lock, arrow keys, nearby places, phone whole-card tap.
+// Browser checks for the split-pane v1: auto-select, click-lock, arrow keys, phone whole-card tap, and no Plan It nearby parking / dinner / drinks block.
 // Runs the real pages in headless Chrome over a throwaway local static server. Skips itself when Chrome or
 // WebSocket are not available (the logic and markup tests in the sibling files always run).
 // Run: node --test scripts/test-grh-browser.js
@@ -60,6 +60,7 @@ async function openBrowser() {
 async function page(b, base, file, width, height, mobile) {
   await b.send('Page.enable');
   await b.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: !!mobile });
+  await b.send('Page.addScriptToEvaluateOnNewDocument', { source: "(function(){window.__placesReqs=[];const of=window.fetch;window.fetch=function(u){try{if(String(u&&u.url||u).indexOf('places-gr')>=0)window.__placesReqs.push(String(u&&u.url||u))}catch(e){}return of.apply(this,arguments)};const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){try{if(String(u).indexOf('places-gr')>=0)window.__placesReqs.push(String(u))}catch(e){}return oo.apply(this,arguments)}})()" });
   await b.send('Page.navigate', { url: base + '/' + file });
   for (let i = 0; i < 40; i++) { await sleep(250); if (await b.ev("!!document.querySelector('.show-item')")) break; }
   await sleep(400);
@@ -67,6 +68,12 @@ async function page(b, base, file, width, height, mobile) {
 
 
 const SEL = "document.querySelector('.sp-pane').dataset.selected";
+const NEAR_SEL = '.sp-near, .sp-near-h, .sp-near-list, .sp-place, .sp-osm';
+const NO_NEAR_PANE = "(document.querySelectorAll('.sp-pane " + NEAR_SEL.replace(/, /g, ", .sp-pane ") + "').length === 0 && !/parking|nearby|dinner|drinks|openstreetmap/i.test(document.querySelector('.sp-pane').textContent))";
+const NO_NEAR_SHEET = "(document.querySelectorAll('#dsheet " + NEAR_SEL.replace(/, /g, ", #dsheet ") + "').length === 0 && !/parking|nearby|dinner|drinks|openstreetmap/i.test(document.querySelector('#dsheet').textContent))";
+function headOk(scope) { return "(()=>{const h=Array.from(document.querySelectorAll('" + scope + " .sp-sec h3')).map(x=>x.textContent.trim());const v=h.filter(t=>/^(venue|location)/i.test(t));if(!document.querySelector('" + scope + " .sp-venue')) return true;return v.length>0 && v.every(t=>/^(VENUE|LOCATION)$/i.test(t)) && !!document.querySelector('" + scope + " .sp-maps a[href*=\"google\"]') && !!document.querySelector('" + scope + " .sp-maps a[href*=\"apple\"]')})()"; }
+const VENUE_HEAD_OK = headOk('.sp-pane');
+const VENUE_HEAD_SHEET_OK = headOk('#dsheet');
 const ROWS = "Array.from(document.querySelectorAll('#listings .week-panel:not([hidden]) .show-item'))";
 async function mouse(b, type, x, y) { await b.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, pointerType: 'mouse' }); }
 async function centerOf(b, expr) { await b.ev('(' + expr + ").scrollIntoView({block:'center'}); 1"); await sleep(150); return b.ev('(()=>{const r=(' + expr + ').getBoundingClientRect();return {x:r.left+Math.min(r.width/2,200),y:r.top+r.height/2}})()'); }
@@ -115,14 +122,15 @@ for (const [w, h] of [[1440, 900], [800, 900]]) {
       // Next button
       await b.ev("document.querySelector('[data-sp-step=\"1\"]').click(); 1");
       assert.equal(await b.ev(SEL), await b.ev(ROWS + '[2].dataset.id'));
-      // nearby block for a venue with coordinates (Van Andel Arena / any matched venue)
-      const ok = await b.ev("(async()=>{for(const r of " + ROWS + "){window.GRHSplit.select(r.dataset.id,{lock:true});for(let i=0;i<20;i++){await new Promise(z=>setTimeout(z,100));const n=document.querySelector('.sp-pane .sp-near[data-ready]');if(n) return {park:n.querySelectorAll('.sp-place-k').length&&n.querySelectorAll('.sp-place-k')[0].textContent, food:Array.from(n.querySelectorAll('.sp-place-k')).slice(1).map(x=>x.textContent), osm:/OpenStreetMap/.test(n.textContent)}; if(!document.querySelector('.sp-pane .sp-near')) break;}}return null})()");
-      assert.ok(ok, 'some visible listing has a nearby block');
-      assert.equal(ok.park, 'Parking');
-      assert.ok(ok.food.length >= 1 && ok.food.every((k) => k === 'Dinner' || k === 'Drinks'));
-      assert.equal(ok.osm, true);
+      // no Plan It nearby block: no parking / dinner / drinks, no places-gr.json request, heading is VENUE / LOCATION
+      assert.equal(await b.ev(NO_NEAR_PANE), true, 'pane has no nearby block');
+      assert.equal(await b.ev(VENUE_HEAD_OK), true, 'venue heading is VENUE/LOCATION with both map links');
+      assert.deepEqual(await b.ev('window.__placesReqs'), [], 'no places-gr.json request');
       // action bar: Tickets + 4 equal buttons, all >= 44px, text not clipped
       assert.equal(await b.ev("(()=>{const bs=Array.from(document.querySelectorAll('.sp-pane .sp-row .sp-act'));return bs.every(x=>x.getBoundingClientRect().height>=44 && x.scrollWidth<=x.clientWidth+1)})()"), true, 'action buttons 44px, no clipping');
+      // start from the first visible row (the old nearby loop used to leave it selected there)
+      await b.ev("window.GRHSplit.select(" + ROWS + "[0].dataset.id, {lock:true}); 1");
+      await sleep(200);
       // filter change that hides the selected row re-selects the first visible one
       await b.ev("(()=>{const q=document.querySelector('[data-filter=q]');q.value='zzzz-no-match';q.dispatchEvent(new Event('input',{bubbles:true}));})(); 1");
       await sleep(600);
@@ -148,8 +156,11 @@ test('browser phone 390px: whole-card tap opens the sheet; card Tickets goes str
       await sleep(500);
       assert.equal(await b.ev("!document.getElementById('dsheet').hidden && !!document.querySelector('#dsheet .sp-title')"), true, file + ' sheet open');
       assert.equal(await b.ev("document.querySelector('#dsheet .sp-title').textContent"), await b.ev("GRH_DATA.itemsById[" + ROWS + "[0].dataset.id].title"), file + ' right listing');
+      assert.equal(await b.ev(NO_NEAR_SHEET), true, file + ' sheet has no nearby block');
+      assert.equal(await b.ev(VENUE_HEAD_SHEET_OK), true, file + ' sheet venue heading + maps');
       assert.equal(await b.ev("document.querySelectorAll('#dsheet .sp-row .sp-act').length >= 2 && !!document.querySelector('#dsheet .sp-foot, #dsheet .dsheet-foot .sp-actions')"), true);
       assert.equal(await b.ev('scrollY'), y0, 'scroll position kept');
+      assert.deepEqual(await b.ev('window.__placesReqs'), [], file + ' no places-gr.json request');
       await b.key('Escape');
       await sleep(400);
       assert.equal(await b.ev("document.getElementById('dsheet').hidden"), true, 'Escape closes');
