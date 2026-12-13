@@ -30,12 +30,16 @@ inside any of its rings; a place inside two rings is stored once. Ring places us
 One difference: small-town OSM lots are almost always bare `amenity=parking` with no name or operator, which the Grand Rapids rule skips,
 so for rings the nearest 30 unnamed lots per city are kept (named "Public parking" or "Parking lot", never street-side/private ones).
 Some towns have few or no bars in OSM (Wayland, Lowell, Fennville: 0 drinks places today); that is OSM coverage, not a bug, and nothing is invented.
-Top-level `bbox` stays the Grand Rapids box. `coverage` is a new optional key: clients that ignore unknown keys are unaffected.
+Top-level `bbox` is the envelope of the Grand Rapids query box, every coverage ring and every place (rounded outward to 3 decimals), so it spans the whole West/Central MI coverage and every place lies inside it. The script's `BBOX` constant stays the Grand Rapids Overpass query box only. `coverage` is an optional key: clients that ignore unknown keys are unaffected.
+
+## Duplicate cleanup
+
+OSM sometimes lists one business twice (a node plus the way/node for the same shop). Every run drops same-name twins of the same kind (dinner/drinks only; parking lots legitimately share names) within 30 m. The record a curated overlay points at wins, else the one with more filled fields, else the lower id; null fields on the kept record are filled from the dropped twin (same OSM tags, nothing invented). If both twins are in an overlay, both are kept and a warning is printed. 2026-12-12: 5 pairs removed (El Rancho, KCM, That Early Bird, Jimmy John's Holland, Taco Bell Wyoming), none of them curated. Deterministic and idempotent (`--merge-only` twice gives the same bytes).
 
 ## Shape
 
 Top level: `schemaVersion` (1), `generatedAt` (UTC), `attribution`, `attributionUrl`, `source` (Overpass URL used),
-`bbox` [south, west, north, east] = [42.85, -85.82, 43.08, -85.48] (Grand Rapids box), `coverage` (out-of-town rings, above), `counts` {total, dinner, drinks, parking}, `places`.
+`bbox` [south, west, north, east] = [41.754, -86.781, 43.64, -84.669] (whole West/Central MI coverage; Grand Rapids query box is [42.85, -85.82, 43.08, -85.48]), `coverage` (out-of-town rings, above), `counts` {total, dinner, drinks, parking}, `places`.
 
 Each place: `id` ("node/123", "way/456", "relation/789"), `name`, `lat`, `lon` (6 decimals),
 `kind` ("DINNER" | "DRINKS" | "PARKING"), `amenity`, `openingHours` (raw OSM string or null), `phone`, `website`,
@@ -80,9 +84,9 @@ live or `--merge-only`, deterministic and idempotent):
 
 ## Out-of-town counts (2026-12-12 refresh)
 
-1801 places = 926 Grand Rapids box + 875 out-of-town (ring places plus 9 curated additions). Per city (a place inside two rings counts for both):
-wayland-gun-lake 49, holland 221, mt-pleasant-soaring-eagle 165, new-buffalo-four-winds 50, lowell 40, saugatuck 83, battle-creek-firekeepers 118,
-allendale-gvsu 64, fennville-crane-orchards 33, zeeland 52. Tests pin these numbers, the 926 Grand Rapids places, and all 85 curated entries.
+1796 places = 923 Grand Rapids box + 873 out-of-town (ring places plus 9 curated additions). Per city (a place inside two rings counts for both):
+wayland-gun-lake 49, holland 219, mt-pleasant-soaring-eagle 165, new-buffalo-four-winds 50, lowell 40, saugatuck 83, battle-creek-firekeepers 118,
+allendale-gvsu 64, fennville-crane-orchards 33, zeeland 52. Tests pin these numbers, the 923 Grand Rapids places, and all 85 curated entries.
 
 ## app-config.json
 

@@ -20,6 +20,8 @@ const AMENITIES = {
 };
 const feed = JSON.parse(fs.readFileSync(FEED, 'utf8'));
 const GR_BBOX = [42.85, -85.82, 43.08, -85.48];
+// Whole West/Central MI coverage: envelope of the GR box, every ring and every place, rounded outward to 3 decimals.
+const FULL_BBOX = [41.754, -86.781, 43.64, -84.669];
 const inGrBox = (p) => p.lat >= GR_BBOX[0] && p.lat <= GR_BBOX[2] && p.lon >= GR_BBOX[1] && p.lon <= GR_BBOX[3];
 const CITY_IDS = ['wayland-gun-lake', 'holland', 'mt-pleasant-soaring-eagle', 'new-buffalo-four-winds', 'lowell', 'saugatuck', 'battle-creek-firekeepers', 'allendale-gvsu', 'fennville-crane-orchards', 'zeeland'];
 const { distanceM } = (() => {
@@ -36,7 +38,7 @@ test('envelope', () => {
   assert.equal(feed.attribution, 'Place data \u00a9 OpenStreetMap contributors (ODbL)');
   assert.equal(feed.attributionUrl, 'https://www.openstreetmap.org/copyright');
   assert.match(feed.source, /^https:\/\/.+\/api\/interpreter$/);
-  assert.deepEqual(feed.bbox, GR_BBOX);
+  assert.deepEqual(feed.bbox, FULL_BBOX);
   assert.deepEqual(Object.keys(feed), ['schemaVersion', 'generatedAt', 'attribution', 'attributionUrl', 'source', 'bbox', 'coverage', 'counts', 'places']);
 });
 
@@ -95,7 +97,7 @@ test('size stays small enough for a phone (under 600 KB raw)', () => {
 test('refresh helpers: toPlace / buildAddress / buildFeed', async () => {
   const { toPlace, buildAddress, buildFeed, buildQuery, BBOX } = await import('./refresh-places-gr.mjs');
   assert.match(buildQuery(), /\[out:json\].*out center tags;$/);
-  assert.deepEqual(BBOX, feed.bbox);
+  assert.deepEqual(BBOX, GR_BBOX);
   assert.match(buildQuery(BBOX), /nwr\["amenity"="parking"\]\(42\.85,-85\.82,43\.08,-85\.48\)/);
 
   assert.equal(buildAddress({ 'addr:housenumber': '235', 'addr:street': 'Cesar E. Chavez Ave SW', 'addr:city': 'Grand Rapids', 'addr:state': 'MI' }),
@@ -151,13 +153,13 @@ test('overlay file is intact and well-formed (54 entries: 40 DINNER, 14 DRINKS)'
   assert.equal(kinds.filter((k) => k === 'DRINKS').length, 14);
 });
 
-test('places-gr.json stays schemaVersion 1; the Grand Rapids box keeps its 926 places and ODbL attribution after the merge', () => {
+test('places-gr.json stays schemaVersion 1; the Grand Rapids box keeps its 923 places (926 minus 3 duplicate twins) and ODbL attribution after the merge', () => {
   assert.equal(feed.schemaVersion, 1);
   const gr = feed.places.filter(inGrBox);
-  assert.equal(gr.length, 926, 'Grand Rapids metro box is unchanged');
-  assert.deepEqual({ dinner: gr.filter((p) => p.kind === 'DINNER').length, drinks: gr.filter((p) => p.kind === 'DRINKS').length, parking: gr.filter((p) => p.kind === 'PARKING').length }, { dinner: 718, drinks: 92, parking: 116 });
-  assert.equal(feed.places.length, 1801);
-  assert.deepEqual(feed.counts, { total: 1801, dinner: 1129, drinks: 141, parking: 531 });
+  assert.equal(gr.length, 923, 'Grand Rapids metro box: 926 before the duplicate cleanup (KCM, That Early Bird, Taco Bell)');
+  assert.deepEqual({ dinner: gr.filter((p) => p.kind === 'DINNER').length, drinks: gr.filter((p) => p.kind === 'DRINKS').length, parking: gr.filter((p) => p.kind === 'PARKING').length }, { dinner: 715, drinks: 92, parking: 116 });
+  assert.equal(feed.places.length, 1796);
+  assert.deepEqual(feed.counts, { total: 1796, dinner: 1124, drinks: 141, parking: 531 });
   assert.match(feed.attribution, /OpenStreetMap contributors \(ODbL\)/);
   assert.equal(feed.attributionUrl, 'https://www.openstreetmap.org/copyright');
 });
@@ -269,7 +271,7 @@ test('--merge-only is deterministic, offline, and leaves the overlay file untouc
 // ---- Out-of-town coverage rings (10 venue cities) ----
 const CITY_COUNTS = {
   'wayland-gun-lake': { total: 49, dinner: 15, drinks: 2, parking: 32 },
-  'holland': { total: 221, dinner: 134, drinks: 10, parking: 77 },
+  'holland': { total: 219, dinner: 132, drinks: 10, parking: 77 },
   'mt-pleasant-soaring-eagle': { total: 165, dinner: 90, drinks: 8, parking: 67 },
   'new-buffalo-four-winds': { total: 50, dinner: 18, drinks: 2, parking: 30 },
   'lowell': { total: 40, dinner: 8, drinks: 1, parking: 31 },
@@ -308,7 +310,7 @@ test('out-of-town places never duplicate a Grand Rapids place and only add unnam
   const { ANON_PARKING_CAP, cityCounts } = await import('./refresh-places-gr.mjs');
   assert.equal(new Set(feed.places.map((p) => p.id)).size, feed.places.length);
   const outside = feed.places.filter((p) => !inGrBox(p));
-  assert.equal(outside.length, feed.places.length - 926);
+  assert.equal(outside.length, feed.places.length - 923);
   assert.equal(outside.filter((p) => CURATED.some((k) => k in p)).length, 31, 'exactly the 31 out-of-town curated spots carry curated fields outside Grand Rapids');
   for (const c of feed.coverage) {
     const anon = feed.places.filter((p) => p.kind === 'PARKING' && /^(Public parking|Parking lot)$/.test(p.name) && c.rings.some((r) => distanceM(p.lat, p.lon, r.lat, r.lon) <= r.radiusM));
@@ -421,4 +423,72 @@ test('parseOutOfTownOverlay and mergeAllCurated: validation, idempotency, stale 
   const dropped = mergeAllCurated(once.feed, [], entries.slice(0, 1));
   assert.deepEqual(dropped.feed.places.map((p) => p.id), ['node/1'], 'a curated/ place removed from the overlay disappears');
   assert.throws(() => mergeAllCurated(feed0, [osmEntry], entries), /overlap/);
+});
+
+// ---- duplicate cleanup + full-coverage bbox (2026-12-12) ----
+const SEEN_TWINS = [
+  ['node/3187347118', 'way/1315791491', 'El Rancho'],
+  ['node/14144394201', 'node/14152348901', 'KCM'],
+  ['node/1005841963', 'node/5655147523', 'That Early Bird'],
+  ['node/3187349771', 'way/1315791493', "Jimmy John's"],
+  ['node/11967927149', 'way/1445926919', 'Taco Bell'],
+];
+const norm = (n) => n.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+test('no same-name dinner/drinks twins within 30 m; El Rancho, KCM and That Early Bird each appear once', () => {
+  const food = feed.places.filter((p) => p.kind !== 'PARKING' && !isCuratedPlace(p));
+  for (let i = 0; i < food.length; i++) {
+    for (let j = i + 1; j < food.length; j++) {
+      if (food[i].kind === food[j].kind && norm(food[i].name) === norm(food[j].name)) {
+        assert.ok(distanceM(food[i].lat, food[i].lon, food[j].lat, food[j].lon) > 30, 'twins: ' + food[i].id + ' / ' + food[j].id + ' ' + food[i].name);
+      }
+    }
+  }
+  for (const n of ['El Rancho', 'KCM', 'That Early Bird']) assert.equal(feed.places.filter((p) => p.name === n).length, 1, n);
+  const ids = new Set(feed.places.map((p) => p.id));
+  for (const [a, b] of SEEN_TWINS) assert.ok(ids.has(a) !== ids.has(b), 'exactly one of ' + a + ' / ' + b + ' remains');
+  assert.equal(new Set(feed.places.map((p) => p.id)).size, feed.places.length, 'ids unique');
+});
+
+test('85/85 curated highlights are intact after the dedupe and the overlays reference no dropped id', () => {
+  const ids = new Set(feed.places.map((p) => p.id));
+  const gr = JSON.parse(fs.readFileSync(OVERLAY, 'utf8')).entries;
+  const oot = JSON.parse(fs.readFileSync(OOT_OVERLAY, 'utf8')).entries;
+  for (const e of gr) assert.ok(ids.has(e.id), 'GR overlay id present ' + e.id);
+  assert.equal(gr.length, 54);
+  assert.equal(oot.length, 31);
+  assert.equal(feed.places.filter((p) => p.summary && Array.isArray(p.knownFor) && p.knownFor.length && p.curatedSource && p.curatedAt).length, 85);
+});
+
+test('top-level bbox spans the whole West/Central MI coverage: every place and every ring lies inside it', async () => {
+  const { feedBbox, COVERAGE } = await import('./refresh-places-gr.mjs');
+  const [s, w, n, e] = feed.bbox;
+  assert.ok(s < GR_BBOX[0] && w < GR_BBOX[1] && n > GR_BBOX[2] && e > GR_BBOX[3], 'wider than the Grand Rapids box on every side');
+  for (const p of feed.places) assert.ok(p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= e, p.id + ' inside bbox');
+  for (const c of COVERAGE) for (const r of c.rings) assert.ok(r.lat - r.radiusM / 111320 >= s && r.lat + r.radiusM / 111320 <= n && r.lon >= w && r.lon <= e, r.name + ' ring inside bbox');
+  assert.deepEqual(feedBbox(feed.places), feed.bbox, 'bbox is exactly what the script computes');
+  assert.deepEqual(feedBbox([]).length, 4);
+});
+
+test('dedupeNearby: prefers overlay-referenced, then richer, then lower id; fills nulls; keeps both overlay twins; ignores parking and distant stores', async () => {
+  const { dedupeNearby } = await import('./refresh-places-gr.mjs');
+  const mk = (id, extra = {}, lat = 42.9) => ({ id, name: 'Test Cafe', lat, lon: -85.6, kind: 'DINNER', amenity: 'cafe', openingHours: null, phone: null, website: null, cuisine: null, address: null, ...extra });
+  const a = mk('node/1');
+  const b = mk('way/2', { website: 'https://x.test/' });
+  let out = dedupeNearby([a, b]);
+  assert.deepEqual(out.places.map((p) => p.id), ['way/2'], 'richer wins');
+  assert.equal(out.dropped[0].id, 'node/1');
+  out = dedupeNearby([a, b], new Set(['node/1']));
+  assert.deepEqual(out.places.map((p) => p.id), ['node/1']);
+  assert.equal(out.places[0].website, 'https://x.test/', 'null field filled from the dropped twin');
+  out = dedupeNearby([b, a]);
+  assert.deepEqual(out.places.map((p) => p.id), ['way/2'], 'order independent');
+  const warns = [];
+  out = dedupeNearby([a, b], new Set(['node/1', 'way/2']), (m) => warns.push(m));
+  assert.equal(out.places.length, 2);
+  assert.equal(warns.length, 1);
+  assert.equal(dedupeNearby([a, mk('node/3', {}, 42.9005)]).places.length, 2, '55 m apart = two stores');
+  assert.equal(dedupeNearby([{ ...a, kind: 'PARKING', amenity: 'parking' }, { ...mk('node/4'), kind: 'PARKING', amenity: 'parking' }]).places.length, 2, 'parking lots can share a name');
+  const once = dedupeNearby([a, b]).places;
+  assert.deepEqual(dedupeNearby(once).places, once, 'idempotent');
 });

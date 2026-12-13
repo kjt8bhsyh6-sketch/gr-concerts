@@ -8,6 +8,9 @@
 // (curated fields are merged on, like the Grand Rapids overlay); the rest are "curated/<city>/<slug>" places added with their own verified
 // name/coordinates/address (same place shape as every other record). Both overlays are applied on every run, deterministically.
 //   node scripts/refresh-places-gr.mjs --rings-only [--out ...]   (keep the places already in the file verbatim, fetch only the out-of-town rings and add new ids)
+// Every run also (1) removes same-name nearby duplicates of one business (an OSM node plus the way/node for the same place, <= 30 m, dinner/drinks only;
+// the record a curated overlay points at wins, else the richer record, else the lower id; null fields are filled from the dropped twin) and
+// (2) sets the top-level bbox to the envelope of the Grand Rapids query box, every coverage ring and every place.
 //   node scripts/refresh-places-gr.mjs --merge-only [--out places-gr.json] [--overlay ...]   (no network: re-merge the overlay into the existing file)
 //
 // Curated overlay (data/places-gr-curated-overlay.json): hand-verified summary / knownFor / curatedSource / curatedAt
@@ -29,6 +32,7 @@ const ENDPOINTS = [
 const PACE_MS = 3000; // polite pause between Overpass requests
 // [south, west, north, east] - Greater Grand Rapids metro (downtown, Bridge St, Wealthy St, Eastown,
 // Studio Park, Meijer Gardens, Van Andel Arena, 20 Monroe, The Intersection, DeVos, ...).
+// This is the Overpass query box only; the feed's top-level bbox is feedBbox() below (the whole West/Central MI coverage).
 export const BBOX = [42.85, -85.82, 43.08, -85.48];
 // Out-of-town coverage: one entry per venue city; each ring is a circle (center lat/lon, radius in metres) chosen to cover the
 // venue(s) plus the nearest town dining/parking. Centers come from OSM (venue ways/nodes and town centers); radii are 2.5-5 km.
@@ -263,6 +267,64 @@ export function selectRingPlaces(elements, city, cap = ANON_PARKING_CAP) {
   return [...named.values(), ...keep];
 }
 
+// Top-level bbox [south, west, north, east]: the envelope of the Grand Rapids query box, every coverage ring and every place,
+// rounded outward to 3 decimals (~110 m) so it always contains them. Pure and deterministic.
+export function feedBbox(places, coverage = COVERAGE, base = BBOX) {
+  let [s, w, n, e] = base;
+  for (const c of coverage) {
+    for (const r of c.rings) {
+      const dLat = r.radiusM / 111320;
+      const dLon = r.radiusM / (111320 * Math.cos(toRad(r.lat)));
+      s = Math.min(s, r.lat - dLat); n = Math.max(n, r.lat + dLat);
+      w = Math.min(w, r.lon - dLon); e = Math.max(e, r.lon + dLon);
+    }
+  }
+  for (const p of places) {
+    s = Math.min(s, p.lat); n = Math.max(n, p.lat);
+    w = Math.min(w, p.lon); e = Math.max(e, p.lon);
+  }
+  const down = (v) => Math.floor(v * 1000 + 1e-6) / 1000;
+  const up = (v) => Math.ceil(v * 1000 - 1e-6) / 1000;
+  return [down(s), down(w), up(n), up(e)];
+}
+
+// Same business listed twice by OSM (a node plus the way/node for the same shop, or two nodes): same normalised name and kind
+// (dinner/drinks only; parking lots legitimately share names) within DUPLICATE_RADIUS_M. Keeps one record per business:
+// 1) a record a curated overlay points at (preferIds), 2) the one with more filled fields, 3) the lower id. Null fields on the
+// kept record are filled from the dropped twin (the same OSM tags, never invented). Two overlay-referenced twins are both kept (warned).
+// Deterministic, idempotent, order-independent. Returns { places, dropped: [{ id, keptId, name, distanceM }] }.
+export const DUPLICATE_RADIUS_M = 30;
+const FILL_FIELDS = ['openingHours', 'phone', 'website', 'cuisine', 'address'];
+const nameKey = (n) => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const richness = (p) => FILL_FIELDS.filter((k) => p[k] !== null && p[k] !== undefined && p[k] !== '').length;
+export function dedupeNearby(places, preferIds = new Set(), warn = () => {}) {
+  const groups = new Map();
+  for (const p of places) {
+    if (p.kind === 'PARKING' || CURATED_ID.test(p.id)) continue;
+    const key = p.kind + '|' + nameKey(p.name);
+    if (!nameKey(p.name)) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const dropped = new Map();
+  const patched = new Map();
+  for (const members of groups.values()) {
+    if (members.length < 2) continue;
+    const ranked = [...members].sort((a, b) => (preferIds.has(b.id) - preferIds.has(a.id)) || (richness(b) - richness(a)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    const kept = [];
+    for (const p of ranked) {
+      const twin = kept.find((k) => distanceM(p.lat, p.lon, k.lat, k.lon) <= DUPLICATE_RADIUS_M);
+      if (!twin) { kept.push(p); continue; }
+      if (preferIds.has(p.id) && preferIds.has(twin.id)) { warn('duplicate pair both in a curated overlay, kept both: ' + twin.id + ' / ' + p.id); kept.push(p); continue; }
+      dropped.set(p.id, { id: p.id, keptId: twin.id, name: p.name, distanceM: Math.round(distanceM(p.lat, p.lon, twin.lat, twin.lon)) });
+      const fill = FILL_FIELDS.filter((k) => (twin[k] === null || twin[k] === undefined) && p[k] !== null && p[k] !== undefined);
+      if (fill.length) patched.set(twin.id, { ...(patched.get(twin.id) || {}), ...Object.fromEntries(fill.map((k) => [k, p[k]])) });
+    }
+  }
+  const out = places.filter((p) => !dropped.has(p.id)).map((p) => (patched.has(p.id) ? { ...p, ...patched.get(p.id) } : p));
+  return { places: out, dropped: [...dropped.values()].sort((a, b) => (a.id < b.id ? -1 : 1)) };
+}
+
 // Per coverage city: how many feed places fall inside any of its rings, by kind.
 export function cityCounts(places, coverage = COVERAGE) {
   return coverage.map((c) => {
@@ -363,7 +425,10 @@ export function mergeAllCurated(feed, grEntries, ootEntries, warn = () => {}) {
     const { summary, knownFor, curatedSource, curatedAt } = e;
     osmEntries.push({ id: target, name: CURATED_ALIASES[e.id] ? undefined : e.name, summary, knownFor, curatedSource, curatedAt });
   }
-  const base = { ...feed, places: feed.places.filter((p) => !CURATED_ID.test(p.id)) };
+  const preferIds = new Set([...grEntries, ...osmEntries].map((e) => e.id));
+  const deduped = dedupeNearby(feed.places.filter((p) => !CURATED_ID.test(p.id)), preferIds, warn);
+  for (const d of deduped.dropped) warn('duplicate dropped: ' + d.id + ' "' + d.name + '" (kept ' + d.keptId + ', ' + d.distanceM + ' m)');
+  const base = { ...feed, places: deduped.places };
   const merged = mergeCurated(base, [...grEntries, ...osmEntries], warn);
   const have = new Set(merged.feed.places.map((p) => p.id));
   const added = adds.map((e) => {
@@ -376,7 +441,8 @@ export function mergeAllCurated(feed, grEntries, ootEntries, warn = () => {}) {
   });
   const places = sortPlaces([...merged.feed.places, ...added]);
   return {
-    feed: { ...merged.feed, counts: countsOf(places), places },
+    feed: { ...merged.feed, bbox: feedBbox(places), counts: countsOf(places), places },
+    duplicatesDropped: deduped.dropped,
     matched: merged.matched, missing: merged.missing, byKind: merged.byKind,
     added: added.length, curatedTotal: merged.matched + added.length,
   };
@@ -489,6 +555,7 @@ async function main() {
   const tmp = out + '.tmp';
   writeFileSync(tmp, serialize(merged.feed));
   renameSync(tmp, out);
+  console.error('Duplicates dropped: ' + merged.duplicatesDropped.length + ', bbox ' + merged.feed.bbox.join(','));
   console.error('Per city: ' + JSON.stringify(cityCounts(merged.feed.places)));
   console.error('Wrote ' + out + ' (' + note + '): ' + JSON.stringify(merged.feed.counts));
 }
