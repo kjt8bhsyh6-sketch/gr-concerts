@@ -1,6 +1,8 @@
 // Public read-only events feed: GET /api/public/events (for Bill's "Local event planner" iPhone app).
+// Each event carries `isFree` (boolean): true only when the listing text itself says admission is free (worker/src/is-free.js); false = not verified free.
 // Same data visitors already see (concerts.js, sports.js, seasonal.js, venues.js), upcoming only, no user/profile data.
 import { parseArr, isoDet } from "./alerts.js";
+import { isFreeText } from "./is-free.js";
 
 const HDR = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
 const TTL = 600;
@@ -37,22 +39,22 @@ export async function buildEvents(src, now = new Date()) {
   for (const e of parseArr(src.concerts, "CONCERTS")) {
     if (!e.date || e.date < today) continue;
     const t = iso(e.date, e.time);
-    out.push({ kind: "concert", title: e.artist, ...t, venue: e.venue, city: cityOf(venues, e.venue), url: e.affiliate || e.link || null, category: e.genre || "Concert", timeText: e.time || null });
+    out.push({ kind: "concert", title: e.artist, ...t, venue: e.venue, city: cityOf(venues, e.venue), url: e.affiliate || e.link || null, category: e.genre || "Concert", timeText: e.time || null, isFree: isFreeText(e.artist) });
   }
   for (const g of parseArr(src.sports, "GAMES")) {
     if (!g.date || g.date < today) continue;
     const t = iso(g.date, g.time);
-    out.push({ kind: "sports", title: `${g.team} vs. ${g.opponent}`, ...t, venue: g.venue, city: cityOf(venues, g.venue), url: g.link || null, category: "Sports", timeText: g.time || null });
+    out.push({ kind: "sports", title: `${g.team} vs. ${g.opponent}`, ...t, venue: g.venue, city: cityOf(venues, g.venue), url: g.link || null, category: "Sports", timeText: g.time || null, isFree: false });
   }
   for (const z of parseArr(src.seasonal, "SEASONAL")) {
     if (!z.sort || (z.end || z.sort) < today) continue;
-    const ev = { kind: "seasonal", title: z.name, start: iso(z.sort, "").start, allDay: true, venue: z.location, city: cityOf(venues, z.location), url: z.link || null, category: "Seasonal", timeText: z.when || null };
+    const ev = { kind: "seasonal", title: z.name, start: iso(z.sort, "").start, allDay: true, venue: z.location, city: cityOf(venues, z.location), url: z.link || null, category: "Seasonal", timeText: z.when || null, isFree: isFreeText(z.name, z.when) };
     if (z.end && z.end !== z.sort) ev.end = iso(z.end, "").start.replace("T00:00:00", "T23:59:59");
     out.push(ev);
   }
   for (const e of out) { e.id = await hashId([e.kind, e.title, e.start, e.venue].join("|")); delete e.kind; }
   out.sort((a, b) => a.start.slice(0, 10) < b.start.slice(0, 10) ? -1 : a.start.slice(0, 10) > b.start.slice(0, 10) ? 1 : a.start < b.start ? -1 : a.start > b.start ? 1 : a.title < b.title ? -1 : 1);
-  return out.map(({ id, title, start, end, allDay, venue, city, url, category, timeText }) => ({ id, title, start, ...(end ? { end } : {}), allDay, venue, city, url, category, timeText }));
+  return out.map(({ id, title, start, end, allDay, venue, city, url, category, timeText, isFree }) => ({ id, title, start, ...(end ? { end } : {}), allDay, venue, city, url, category, timeText, isFree }));
 }
 
 export async function publicEvents(req, env) {
