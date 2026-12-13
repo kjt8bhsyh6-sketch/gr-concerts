@@ -3,7 +3,7 @@
  * After-merge live-page check for grhappenings.com.
  *
  * Reads the live site only. Never edits listing data, and never deploys.
- * JSON-LD is injected after first paint by app.js / sports-app.js, so this
+ * JSON-LD is injected after first paint by grh-render.js (older builds: app.js / sports-app.js), so this
  * check rebuilds Event blocks from the live data files using the same
  * required fields the page scripts add (name, startDate, location).
  *
@@ -611,6 +611,8 @@ async function checkJsonLdFromData(args, results) {
     seasonal: args.base + '/seasonal.js',
     ics: args.base + '/ics.js',
     venues: args.base + '/venues.js',
+    render: args.base + '/grh-render.js',
+    ui: args.base + '/grh-ui.js',
     app: args.base + '/app.js',
     sportsApp: args.base + '/sports-app.js',
     seasonalApp: args.base + '/seasonal-app.js',
@@ -619,7 +621,10 @@ async function checkJsonLdFromData(args, results) {
   for (const [key, url] of Object.entries(files)) {
     const res = await fetchText(url, { timeoutMs: args.timeoutMs, gapMs: args.gapMs });
     got[key] = res;
-    if (res.status !== 200) {
+    // The listing scripts differ by generation: grh-render.js / grh-ui.js (new) or app.js / sports-app.js / seasonal-app.js (old).
+    // A 404 on the generation that is not deployed is expected, so only the data files are required here.
+    const generationFile = ['render', 'ui', 'app', 'sportsApp', 'seasonalApp'].includes(key);
+    if (res.status !== 200 && !generationFile) {
       addResult(results, { check: 'json-ld-data', target: url, level: 'fail', status: res.error || String(res.status), detail: 'Could not fetch live data/script file needed to rebuild JSON-LD.' });
     }
   }
@@ -647,26 +652,41 @@ async function checkJsonLdFromData(args, results) {
     return;
   }
 
-  if (got.app?.ok && !scriptMentionsJsonLd(got.app.text)) {
-    addResult(results, { check: 'json-ld-inject', target: args.base + '/app.js', level: 'fail', status: 'missing', detail: 'app.js no longer looks like it injects schema.org JSON-LD.' });
-  } else if (got.app?.ok) {
-    addResult(results, { check: 'json-ld-inject', target: args.base + '/app.js', level: 'pass', status: 'present', detail: 'app.js still injects application/ld+json after paint.' });
-  }
-  if (got.sportsApp?.ok && !scriptMentionsJsonLd(got.sportsApp.text)) {
-    addResult(results, { check: 'json-ld-inject', target: args.base + '/sports-app.js', level: 'fail', status: 'missing', detail: 'sports-app.js no longer looks like it injects schema.org JSON-LD.' });
-  } else if (got.sportsApp?.ok) {
-    addResult(results, { check: 'json-ld-inject', target: args.base + '/sports-app.js', level: 'pass', status: 'present', detail: 'sports-app.js still injects application/ld+json after paint.' });
-  }
-  if (got.seasonalApp?.ok && !scriptMentionsJsonLd(got.seasonalApp.text)) {
-    addResult(results, {
-      check: 'json-ld-inject',
-      target: args.base + '/seasonal-app.js',
-      level: 'warn',
-      status: 'missing',
-      detail: 'seasonal-app.js does not inject JSON-LD Event blocks (known gap; concerts and sports do).',
-    });
-  } else if (got.seasonalApp?.ok) {
-    addResult(results, { check: 'json-ld-inject', target: args.base + '/seasonal-app.js', level: 'pass', status: 'present', detail: 'seasonal-app.js injects application/ld+json.' });
+  // Which generation of listing scripts is live? grh-render.js builds every page; the old app.js family built one page each.
+  if (got.render?.ok) {
+    const t = got.render.text;
+    if (!got.ui?.ok) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/grh-ui.js', level: 'fail', status: String(got.ui?.status || 'missing'), detail: 'grh-render.js is live but grh-ui.js could not be fetched.' });
+    }
+    if (!scriptMentionsJsonLd(t)) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/grh-render.js', level: 'fail', status: 'missing', detail: 'grh-render.js no longer looks like it injects schema.org JSON-LD.' });
+    } else {
+      const kinds = ['MusicEvent', 'SportsEvent'].filter((k) => !t.includes(k));
+      if (kinds.length) {
+        addResult(results, { check: 'json-ld-inject', target: args.base + '/grh-render.js', level: 'fail', status: 'missing', detail: 'grh-render.js JSON-LD no longer mentions ' + kinds.join(', ') + '.' });
+      } else {
+        addResult(results, { check: 'json-ld-inject', target: args.base + '/grh-render.js', level: 'pass', status: 'present', detail: 'grh-render.js injects application/ld+json (MusicEvent and SportsEvent) for the concerts and sports pages.' });
+      }
+    }
+  } else {
+    if (!got.app?.ok && !got.sportsApp?.ok) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/grh-render.js', level: 'fail', status: String(got.render?.status || 'missing'), detail: 'Neither grh-render.js nor the older app.js / sports-app.js could be fetched, so JSON-LD injection cannot be confirmed.' });
+    }
+    if (got.app?.ok && !scriptMentionsJsonLd(got.app.text)) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/app.js', level: 'fail', status: 'missing', detail: 'app.js no longer looks like it injects schema.org JSON-LD.' });
+    } else if (got.app?.ok) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/app.js', level: 'pass', status: 'present', detail: 'app.js still injects application/ld+json after paint.' });
+    }
+    if (got.sportsApp?.ok && !scriptMentionsJsonLd(got.sportsApp.text)) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/sports-app.js', level: 'fail', status: 'missing', detail: 'sports-app.js no longer looks like it injects schema.org JSON-LD.' });
+    } else if (got.sportsApp?.ok) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/sports-app.js', level: 'pass', status: 'present', detail: 'sports-app.js still injects application/ld+json after paint.' });
+    }
+    if (got.seasonalApp?.ok && !scriptMentionsJsonLd(got.seasonalApp.text)) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/seasonal-app.js', level: 'warn', status: 'missing', detail: 'seasonal-app.js does not inject JSON-LD Event blocks (known gap; concerts and sports do).' });
+    } else if (got.seasonalApp?.ok) {
+      addResult(results, { check: 'json-ld-inject', target: args.base + '/seasonal-app.js', level: 'pass', status: 'present', detail: 'seasonal-app.js injects application/ld+json.' });
+    }
   }
 
   const concertEvents = rebuildConcertEvents(data.CONCERTS, data.GRICS, data.VENUES);
@@ -750,7 +770,7 @@ function renderMarkdown({ args, expectedStamp, liveStamp, results, counts, check
   lines.push('');
   lines.push(`**Counts:** pass ${counts.pass} · warn ${counts.warn} · fail ${counts.fail}${counts.info ? ' · info ' + counts.info : ''}.`);
   lines.push('');
-  lines.push('JSON-LD is injected after first paint, so Event blocks are rebuilt from the live data files (`concerts.js`, `sports.js`, `ics.js`, `venues.js`) using the same required fields the page scripts add. A warning is recorded if `seasonal-app.js` still does not inject JSON-LD.');
+  lines.push('JSON-LD is injected after first paint, so Event blocks are rebuilt from the live data files (`concerts.js`, `sports.js`, `ics.js`, `venues.js`) using the same required fields the page scripts add. The injector checked is `grh-render.js` (new builds) or `app.js` / `sports-app.js` / `seasonal-app.js` (older builds); if neither generation can be fetched the check fails instead of passing quietly.');
   lines.push('');
   lines.push('| Level | Check | Target | Status | Detail |');
   lines.push('| --- | --- | --- | --- | --- |');
