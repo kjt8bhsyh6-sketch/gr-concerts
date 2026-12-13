@@ -2,11 +2,15 @@
 // Refresh places-gr.json: a cached, public Grand Rapids metro places feed (dinner, drinks, parking)
 // built from live OpenStreetMap data via the Overpass API. Zero dependencies (Node 18+).
 //
-//   node scripts/refresh-places-gr.mjs [--out places-gr.json] [--endpoint https://.../api/interpreter]
+//   node scripts/refresh-places-gr.mjs [--out places-gr.json] [--endpoint https://.../api/interpreter] [--overlay data/places-gr-curated-overlay.json]
+//   node scripts/refresh-places-gr.mjs --merge-only [--out places-gr.json] [--overlay ...]   (no network: re-merge the overlay into the existing file)
+//
+// Curated overlay (data/places-gr-curated-overlay.json): hand-verified summary / knownFor / curatedSource / curatedAt
+// for some places, matched by exact OSM id and merged onto every refresh. Curated fields always win; the overlay file is read-only here.
 //
 // Place data (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright
 // Run weekly (see docs/places-gr.md). Never invents data: every field is copied from an OSM tag.
-import { writeFileSync, renameSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +28,8 @@ const ATTRIBUTION_URL = 'https://www.openstreetmap.org/copyright';
 const REQUEST_TIMEOUT_MS = 120000;
 const ATTEMPTS_PER_ENDPOINT = 2;
 const RETRY_DELAY_MS = 4000;
+export const CURATED_FIELDS = ['summary', 'knownFor', 'curatedSource', 'curatedAt'];
+export const DEFAULT_OVERLAY = 'data/places-gr-curated-overlay.json';
 // Refuse to overwrite a good file with a thin or broken answer.
 const MIN_COUNTS = { DINNER: 200, DRINKS: 40, PARKING: 100 };
 
@@ -141,6 +147,56 @@ export function buildFeed(elements, source, now = new Date()) {
   };
 }
 
+// Validate the curated overlay ({ schemaVersion: 1, entries: [{ id, name, summary, knownFor, curatedSource, curatedAt }] }).
+export function parseOverlay(json) {
+  if (!json || json.schemaVersion !== 1 || !Array.isArray(json.entries)) {
+    throw new Error('Curated overlay: expected { schemaVersion: 1, entries: [...] }');
+  }
+  const seen = new Set();
+  for (const e of json.entries) {
+    if (!e || typeof e.id !== 'string' || !/^(node|way|relation)\/\d+$/.test(e.id)) throw new Error('Curated overlay: bad id ' + JSON.stringify(e && e.id));
+    if (seen.has(e.id)) throw new Error('Curated overlay: duplicate id ' + e.id);
+    seen.add(e.id);
+    for (const k of ['summary', 'curatedSource', 'curatedAt']) {
+      if (typeof e[k] !== 'string' || !e[k].trim()) throw new Error('Curated overlay: ' + e.id + ' missing ' + k);
+    }
+    if (!Array.isArray(e.knownFor) || !e.knownFor.length) throw new Error('Curated overlay: ' + e.id + ' knownFor must be a non-empty array');
+  }
+  return json.entries;
+}
+
+export function readOverlay(file) {
+  return parseOverlay(JSON.parse(readFileSync(file, 'utf8')));
+}
+
+// Merge curated fields onto places by exact id. Pure: returns a new feed and never mutates the overlay entries.
+// Curated fields always win over anything already on the place (stale curated data is dropped first, so the result
+// depends only on the overlay and the base OSM fields). Non-curated places are returned unchanged.
+// Reports (through warn) overlay ids missing from the feed and name mismatches; never invents places.
+export function mergeCurated(feed, overlayEntries, warn = () => {}) {
+  const byId = new Map(overlayEntries.map((e) => [e.id, e]));
+  const present = new Set();
+  const byKind = {};
+  const places = feed.places.map((p) => {
+    const e = byId.get(p.id);
+    if (!e) return stripCurated(p);
+    present.add(p.id);
+    byKind[p.kind] = (byKind[p.kind] || 0) + 1;
+    if (e.name && e.name !== p.name) warn('name mismatch for ' + p.id + ': overlay "' + e.name + '" vs OSM "' + p.name + '" (merged by id)');
+    const base = Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED_FIELDS.includes(k)));
+    return { ...base, summary: e.summary, knownFor: structuredClone(e.knownFor), curatedSource: e.curatedSource, curatedAt: e.curatedAt };
+  });
+  const missing = overlayEntries.map((e) => e.id).filter((id) => !present.has(id));
+  for (const id of missing) warn('overlay id not in the OSM set (skipped): ' + id);
+  return { feed: { ...feed, places }, matched: present.size, missing, byKind };
+}
+
+// A place that is not in the overlay carries no curated fields (drops stale ones if the overlay entry was removed).
+function stripCurated(p) {
+  if (!CURATED_FIELDS.some((k) => k in p)) return p;
+  return Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED_FIELDS.includes(k)));
+}
+
 // Compact, one place per line: small file, readable diffs.
 export function serialize(feed) {
   const { places, ...head } = feed;
@@ -182,20 +238,35 @@ async function main() {
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const out = resolve(opt('--out') || resolve(root, 'places-gr.json'));
+  const overlayPath = resolve(opt('--overlay') || resolve(root, DEFAULT_OVERLAY));
   const endpoints = opt('--endpoint') ? [opt('--endpoint')] : ENDPOINTS;
+  const warn = (m) => console.error('WARN ' + m);
 
-  console.error('Querying Overpass for bbox ' + BBOX.join(',') + ' ...');
-  const { elements, source } = await queryOverpass(endpoints);
-  const feed = buildFeed(elements, source);
-  for (const [k, min] of Object.entries(MIN_COUNTS)) {
-    if (feed.counts[k.toLowerCase()] < min) {
-      throw new Error('Refusing to write: ' + k + ' count ' + feed.counts[k.toLowerCase()] + ' < ' + min + ' (bad Overpass answer?)');
+  // Read (never write) the overlay first so a bad overlay fails before any network call.
+  const overlay = readOverlay(overlayPath);
+  let feed;
+  let note;
+  if (args.includes('--merge-only')) {
+    feed = JSON.parse(readFileSync(out, 'utf8'));
+    if (!feed || feed.schemaVersion !== 1 || !Array.isArray(feed.places)) throw new Error('--merge-only: ' + out + ' is not a schemaVersion 1 feed');
+    note = 'merge-only, no Overpass fetch';
+  } else {
+    console.error('Querying Overpass for bbox ' + BBOX.join(',') + ' ...');
+    const { elements, source } = await queryOverpass(endpoints);
+    feed = buildFeed(elements, source);
+    for (const [k, min] of Object.entries(MIN_COUNTS)) {
+      if (feed.counts[k.toLowerCase()] < min) {
+        throw new Error('Refusing to write: ' + k + ' count ' + feed.counts[k.toLowerCase()] + ' < ' + min + ' (bad Overpass answer?)');
+      }
     }
+    note = 'from ' + source;
   }
+  const merged = mergeCurated(feed, overlay, warn);
+  console.error('Curated overlay: ' + merged.matched + '/' + overlay.length + ' matched ' + JSON.stringify(merged.byKind) + ', ' + merged.missing.length + ' missing');
   const tmp = out + '.tmp';
-  writeFileSync(tmp, serialize(feed));
+  writeFileSync(tmp, serialize(merged.feed));
   renameSync(tmp, out);
-  console.error('Wrote ' + out + ' from ' + source + ': ' + JSON.stringify(feed.counts));
+  console.error('Wrote ' + out + ' (' + note + '): ' + JSON.stringify(merged.feed.counts));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
