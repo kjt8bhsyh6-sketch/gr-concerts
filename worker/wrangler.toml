@@ -19,3 +19,9 @@ id = "3e4bc178e90940eaa813a8db724e1db9"
 binding = "CLICKS"
 database_name = "grh-clicks"
 database_id = "d2e6ab28-38b6-4bff-bfbd-d85963e60db8"
+
+# Pending event submissions (private review queue, production). Secrets TURNSTILE_SECRET and
+# IP_HASH_SALT are Worker secrets set in Cloudflare, never vars here and never in git.
+[[kv_namespaces]]
+binding = "SUBMISSIONS"
+id = "c706e333d4114d3da27e37b8a0714cbe"

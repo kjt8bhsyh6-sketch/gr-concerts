@@ -42,6 +42,7 @@ const PAGES = [
   { name: 'sports', path: '/sports' },
   { name: 'seasonal', path: '/seasonal' },
   { name: 'privacy', path: '/privacy' },
+  { name: 'submit', path: '/submit' },
   { name: 'terms', path: '/terms' },
 ];
 const ISSUE_TITLE = 'After-merge live check failed';
@@ -574,6 +575,33 @@ async function checkPages(args, results, pageDocs, expectedStamp) {
   }
 }
 
+// Submit-an-event: the Worker route answers the CORS preflight and refuses GET (read-only probes; nothing is submitted).
+async function checkSubmitApi(args, results, pageDocs) {
+  const url = args.base + '/api/submit-event';
+  if (args.base !== DEFAULT_BASE) {
+    addResult(results, { check: 'submit-api', target: url, level: 'info', status: 'skipped', detail: 'The /api route only exists on the production host.' });
+    return;
+  }
+  const hdr = { origin: DEFAULT_BASE, 'user-agent': UA };
+  try {
+    const pre = await fetch(url, { method: 'OPTIONS', headers: { ...hdr, 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' }, signal: AbortSignal.timeout(args.timeoutMs) });
+    const acao = pre.headers.get('access-control-allow-origin');
+    const okPre = pre.status === 204 && acao === DEFAULT_BASE;
+    addResult(results, { check: 'submit-api-preflight', target: url, level: okPre ? 'pass' : 'fail', status: String(pre.status), detail: okPre ? 'OPTIONS from grhappenings.com gets 204 with a matching Access-Control-Allow-Origin.' : 'Expected 204 and ACAO ' + DEFAULT_BASE + '; got ' + pre.status + ' / ' + acao + '.' });
+    const get = await fetch(url, { method: 'GET', headers: hdr, signal: AbortSignal.timeout(args.timeoutMs) });
+    const okGet = get.status === 405;
+    addResult(results, { check: 'submit-api-get', target: url, level: okGet ? 'pass' : 'fail', status: String(get.status), detail: okGet ? 'GET is refused with 405 (the queue cannot be listed).' : 'Expected 405 for GET; got ' + get.status + '.' });
+  } catch (err) {
+    addResult(results, { check: 'submit-api', target: url, level: 'fail', status: 'error', detail: String((err && err.message) || err) });
+  }
+  const page = pageDocs.get('submit');
+  if (page && page.status === 200) {
+    const html = page.text || '';
+    const bad = /noindex|1x00000000000000000000AA|staging/i.test(html);
+    addResult(results, { check: 'submit-page', target: args.base + '/submit', level: bad ? 'fail' : 'pass', status: bad ? 'bad' : 'ok', detail: bad ? '/submit carries noindex, a test sitekey or a staging reference.' : '/submit is indexable and has no test sitekey or staging reference.' });
+  }
+}
+
 async function checkSitemap(args, results) {
   const url = args.base + '/sitemap.xml';
   const res = await fetchText(url, { timeoutMs: args.timeoutMs, gapMs: args.gapMs });
@@ -871,6 +899,7 @@ async function main() {
     results,
   });
   await checkPages(args, results, pageDocs, expectedStamp);
+  await checkSubmitApi(args, results, pageDocs);
   await checkSitemap(args, results);
   const data = await checkJsonLdFromData(args, results);
   await checkTickets(args, results, data);
