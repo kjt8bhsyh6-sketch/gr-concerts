@@ -1,0 +1,100 @@
+{
+  "title": "Grand Rapids Happenings — this week",
+  "home": "https://grhappenings.com/",
+  "timezone": "America/Detroit",
+  "week_start": "2026-12-13",
+  "week_end": "2026-12-13",
+  "generated": "2026-12-13T11:21:15-05:00",
+  "commit": "83c173f",
+  "status": "checked",
+  "events": [
+    {
+      "corridor": "seasonal",
+      "title": "Grand Rapids Christkindl Markt",
+      "venue": "Downtown Market, 435 Ionia Ave SW",
+      "date": "2026-11-18",
+      "genre": "Holiday Market",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-11-18-grand-rapids-christkindl-markt",
+      "source": "https://christkindlmarktgr.com/",
+      "status": "verified",
+      "end": "2026-12-24",
+      "when": "Nov 18–Dec 24 · Wed 11 AM–8 PM, Thu–Fri 11 AM–9 PM, Sat 10 AM–9 PM, Sun 10 AM–8 PM · closed Mon/Tue & Thanksgiving; special hours Nov 25 10 AM–5 PM, Dec 21–23 11 AM–9 PM, Dec 24 10 AM–3 PM",
+      "id": "seasonal|2026-11-18|Downtown Market, 435 Ionia Ave SW|Grand Rapids Christkindl Markt"
+    },
+    {
+      "corridor": "seasonal",
+      "title": "Holland Kerstmarkt (European Outdoor Christmas Market)",
+      "venue": "8th Street Marketplace, 150 W 8th St, Holland",
+      "date": "2026-11-20",
+      "genre": "Christmas Market",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-11-20-holland-kerstmarkt-european-outdoor-christmas-mar",
+      "source": "https://www.holland.org/kerstmarkt/",
+      "status": "verified",
+      "end": "2026-12-19",
+      "when": "Select Fri–Sat Nov 20–Dec 19 · Fri 3–8 PM, Sat 9 AM–7 PM · free admission, 45 artisan & food booths",
+      "id": "seasonal|2026-11-20|8th Street Marketplace, 150 W 8th St, Holland|Holland Kerstmarkt (European Outdoor Christmas Market)"
+    },
+    {
+      "corridor": "seasonal",
+      "title": "Victorian Christmas & Winter Afternoon Tea at High Tea GR",
+      "venue": "High Tea GR, 1522 Wealthy St SE",
+      "date": "2026-12-03",
+      "genre": "Holiday Tea",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-12-03-victorian-christmas-winter-afternoon-tea-at-high-",
+      "source": "https://www.highteagr.com/events/victorian-christmas-winter-themed-menu",
+      "status": "verified",
+      "end": "2027-01-31",
+      "when": "Dec 3–Jan 31 · Thu 11 AM–5:30 PM, Fri–Sun 10 AM–5:30 PM (last seating 4 PM) · Full Afternoon Tea $45, Half $30, Fairy Tea (8 & under) $22",
+      "id": "seasonal|2026-12-03|High Tea GR, 1522 Wealthy St SE|Victorian Christmas & Winter Afternoon Tea at High Tea GR"
+    },
+    {
+      "corridor": "seasonal",
+      "title": "A Dramatic Reading of Charles Dickens' A Christmas Carol at High Tea GR",
+      "venue": "High Tea GR, 1522 Wealthy St SE",
+      "date": "2026-12-06",
+      "genre": "Holiday Tea",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-12-06-a-dramatic-reading-of-charles-dickens-a-christmas",
+      "source": "https://www.highteagr.com/events/a-dramatic-reading-of-charles-dickens-a-christmas-carol",
+      "status": "verified",
+      "end": "2026-12-18",
+      "when": "Sun Dec 6 (2–4 PM) & Fri Dec 18 (5:30–8 PM)",
+      "id": "seasonal|2026-12-06|High Tea GR, 1522 Wealthy St SE|A Dramatic Reading of Charles Dickens' A Christmas Carol at High Tea GR"
+    },
+    {
+      "corridor": "concerts",
+      "title": "Jazz Jam w/ Tommy Pancy (Dec 13)",
+      "venue": "Speciation Artisan Ales",
+      "date": "2026-12-13",
+      "time": "5:00 PM",
+      "genre": "Jazz",
+      "url": "https://grhappenings.com/?event=show-2026-12-13-jazz-jam-w-tommy-pancy-dec-13",
+      "source": "https://speciationartisanales.com/events/jazz-jam-12-13",
+      "status": "verified",
+      "id": "concerts|2026-12-13|Speciation Artisan Ales|Jazz Jam w/ Tommy Pancy (Dec 13)"
+    },
+    {
+      "corridor": "concerts",
+      "title": "Kill The Mood + Reckless Rhythms + Redbelly",
+      "venue": "The Pyramid Scheme",
+      "date": "2026-12-13",
+      "time": "7:00 PM",
+      "genre": "Live Music",
+      "url": "https://grhappenings.com/?event=show-2026-12-13-kill-the-mood-reckless-rhythms-redbelly",
+      "source": "https://www.ticketweb.com/event/kill-the-mood-reckless-the-pyramid-scheme-tickets/15013423",
+      "status": "verified",
+      "id": "concerts|2026-12-13|The Pyramid Scheme|Kill The Mood + Reckless Rhythms + Redbelly"
+    },
+    {
+      "corridor": "concerts",
+      "title": "Scott H. Biram",
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "date": "2026-12-13",
+      "time": "7:00 PM",
+      "genre": "Live Music",
+      "url": "https://grhappenings.com/?event=show-2026-12-13-scott-h-biram",
+      "source": "https://www.ticketweb.com/event/scott-h-biram-tip-top-deluxe-bar-tickets/14330624",
+      "status": "verified",
+      "id": "concerts|2026-12-13|Tip Top Deluxe Bar & Grill|Scott H. Biram"
+    }
+  ]
+}
