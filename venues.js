@@ -28,6 +28,7 @@ const VENUES = {
   "Lab Theatre, Spoelhof University Center (Calvin University)": "Spoelhof University Center, 3201 Burton St SE, Grand Rapids, MI 49546",
   "Covenant Fine Arts Center (Calvin University)": "Covenant Fine Arts Center, 1795 Knollcrest Cir SE, Grand Rapids, MI 49546",
   "Covenant Fine Arts Center Auditorium": "Covenant Fine Arts Center, 1795 Knollcrest Cir SE, Grand Rapids, MI 49546",
+  "Covenant Fine Arts Center Recital Hall, Calvin University": "Covenant Fine Arts Center, 1795 Knollcrest Cir SE, Grand Rapids, MI 49546",
   "Mayflower Congregational Church": "2345 Robinson Rd SE, Grand Rapids, MI 49506",
   "Park Congregational Church": "10 E Park Pl NE, Grand Rapids, MI 49503",
   "Second Reformed Church (Zeeland)": "Second Reformed Church, 225 E Central Ave, Zeeland, MI 49464",
