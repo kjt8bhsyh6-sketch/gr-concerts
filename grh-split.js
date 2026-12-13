@@ -180,6 +180,7 @@
     if (!item) return;
     S.id = id;
     if (opts.lock) S.locked = true;
+    if (opts.sync && U.syncEventUrl) U.syncEventUrl(id);
     ledger.querySelectorAll('.show-item.sp-sel').forEach(function (r) { r.classList.remove('sp-sel'); r.removeAttribute('aria-current'); });
     var rows = visibleRows();
     var row = null;
@@ -209,7 +210,7 @@
     var i = -1;
     rows.forEach(function (r, k) { if (r.dataset.id === S.id && i < 0) i = k; });
     var n = Math.max(0, Math.min(rows.length - 1, i + dir));
-    select(rows[n].dataset.id, { lock: true, scroll: true });
+    select(rows[n].dataset.id, { lock: true, scroll: true, sync: true });
   }
 
   U.onUpdate(function () { setTimeout(ensureSelection, 0); });
@@ -232,7 +233,7 @@
     var viaBtn = t.closest('.show-title-btn, .qa-details');
     if (wide()) {
       if (viaBtn) { e.preventDefault(); e.stopPropagation(); }
-      select(card.dataset.id, { lock: true });
+      select(card.dataset.id, { lock: true, sync: true });
       return;
     }
     // Phone: whole-card tap opens the sheet (focus returns to the Details pill when that was the trigger).
@@ -299,4 +300,10 @@
   ensureSelection();
   root.GRHSplit.state = S;
   root.GRHSplit.select = select;
+  // Direct event link (?event=<id> or #<id>, via GRPane.openId): wide screens lock the listing in the pane; phones open its bottom sheet.
+  root.GRHSplit.reveal = function (id, row) {
+    if (!D.itemsById[id]) return;
+    if (wide()) { select(id, { lock: true }); return; }
+    if (row && !U.sheetOpen()) openSheetFor(row, null);
+  };
 })(typeof window !== 'undefined' ? window : this);

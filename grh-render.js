@@ -12,6 +12,8 @@
   var JUST_MAX = C.JUST_ANNOUNCED_MAX || 8;
   var SITE_BASE = (C.SITE_URL || location.href.split(/[?#]/)[0].replace(/[^/]*$/, '')).replace(/\/?$/, '/');
   var PAGE_URL = page === 'concerts' ? SITE_BASE : SITE_BASE + page + '.html';
+  // Canonical direct link to one listing (Share button, Facebook posts): ?event=<id> on the clean page URL. UTM / fbclid params may follow it.
+  function eventUrl(id) { return (page === 'concerts' ? SITE_BASE : SITE_BASE + page) + '?event=' + encodeURIComponent(id); }
 
   // Preserve ?v= cache-bust stamp from grh.css link if present
   var VER = '';
@@ -1559,6 +1561,7 @@
     today: today,
     defaultWeek: MODEL.defaultWeek,
     siteUrl: PAGE_URL,
+    eventUrl: eventUrl,
     icsFile: CFG.icsFile,
     noun: CFG.noun,
     noun1: CFG.noun1,

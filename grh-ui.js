@@ -1070,7 +1070,8 @@
   }, true);
 
   // Deep-link / profile pick / Just Announced opener (exposes GRPane.openId for profiles.js)
-  function openId(id) {
+  function openId(id, opts) {
+    opts = opts || {};
     if (!id || !Object.prototype.hasOwnProperty.call(D.itemsById, id)) return false;
     var item = D.itemsById[id];
     if (V.range) {
@@ -1090,10 +1091,15 @@
     var targetRow = view.querySelector(sel);
     while (!targetRow && revealNext(key, false)) targetRow = view.querySelector(sel);
     if (!targetRow) return false;
-    var lid = targetRow.dataset.liner;
-    if (lid) toggleLiner(lid, true);
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    targetRow.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+    var sp = window.GRHSplit;
+    var split = !!(sp && typeof sp.reveal === 'function');
+    if (!split) {
+      var lid = targetRow.dataset.liner;
+      if (lid) toggleLiner(lid, true);
+    }
+    targetRow.scrollIntoView({ behavior: (rm || opts.instant) ? 'auto' : 'smooth', block: opts.instant ? 'center' : 'start' });
+    if (split) sp.reveal(id, targetRow, { sheet: !!opts.sheet });
     targetRow.classList.remove('mp-hl');
     void targetRow.offsetWidth;
     targetRow.classList.add('mp-hl');
@@ -1184,7 +1190,7 @@
     if (shareBtn) {
       var sid = shareBtn.dataset.share;
       var item = D.itemsById[sid];
-      var url = D.siteUrl + '#' + sid;
+      var url = D.eventUrl ? D.eventUrl(sid) : D.siteUrl + '#' + sid;
       var shareTitle = item ? (item.title + (item.venue ? ' at ' + item.venue : '') + (item.date ? ', ' + D.fmtShortWd(item.date) : '')) : (shareBtn.dataset.title || document.title);
       if (navigator.share) {
         try {
@@ -1855,14 +1861,46 @@
     applyPhoneMode();
   })();
 
-  // Initial update & hash deep-link handling
+  // Initial update & deep-link handling.
+  // Canonical link: ?event=<id> (what Share and Facebook posts use; utm_* / fbclid may follow). A bare #<id> keeps working.
   update();
 
-  function handleHash() {
-    var raw = (location.hash || '').replace(/^#/, '');
-    try { raw = decodeURIComponent(raw); } catch (err) { /* keep the raw text; openId only accepts known ids */ }
-    if (raw && /^(show|game|ev|note)-/.test(raw)) openId(raw);
+  function cleanId(raw) {
+    var s = String(raw == null ? '' : raw);
+    try { s = decodeURIComponent(s); } catch (err) { /* keep the raw text; only known ids are opened */ }
+    s = s.replace(/^#/, '').trim();
+    return s && s.length <= 200 ? s : '';
   }
-  handleHash();
-  window.addEventListener('hashchange', handleHash);
+  function known(id) { return !!id && Object.prototype.hasOwnProperty.call(D.itemsById, id); }
+  function deepLinkId() {
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('event') || ''; } catch (err) { q = ''; }
+    var id = cleanId(q);
+    if (known(id)) return id;
+    id = cleanId(location.hash);
+    return known(id) ? id : '';
+  }
+  // Keeps the address bar on the clean canonical link after the visitor picks a listing (replaceState: no history entry, Back works as usual).
+  function syncEventUrl(id) {
+    try {
+      if (!/^https?:$/.test(location.protocol) || !window.history || !history.replaceState) return;
+      var u = new URL(location.href);
+      u.searchParams.set('event', id);
+      Array.from(u.searchParams.keys()).forEach(function (k) { if (/^utm_/i.test(k) || k === 'fbclid') u.searchParams.delete(k); });
+      u.hash = '';
+      history.replaceState(history.state, '', u.pathname + u.search);
+    } catch (err) { /* address-bar sync is a nicety; never break the page */ }
+  }
+  window.GRH_UI.deepLinkId = deepLinkId;
+  window.GRH_UI.syncEventUrl = syncEventUrl;
+
+  function handleDeepLink(fromHash) {
+    var id;
+    if (fromHash) { id = cleanId(location.hash); if (!known(id)) return; } else id = deepLinkId();
+    if (id) openId(id, { instant: !fromHash, sheet: !fromHash });
+  }
+  // grh-split.js loads after this file: wait until every script has wired up, then open the linked listing.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { handleDeepLink(false); });
+  else handleDeepLink(false);
+  window.addEventListener('hashchange', function () { handleDeepLink(true); });
 })();
