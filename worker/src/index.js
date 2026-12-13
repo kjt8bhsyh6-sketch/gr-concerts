@@ -5,6 +5,7 @@
 // https://grh-profiles.grhappenings.workers.dev/* (legacy; Bearer token only). The /api prefix is stripped.
 import { publicClick } from './click.js';
 import { publicEvents } from "./public-events.js";
+import { handleSubmitEvent } from "./submit-event.js";
 import { loadData, matchPicks, renderEmail, listProfiles, unsubSig, unsubUrl, checkLinks, venuePage } from "./alerts.js";
 // Production origins. github.io stays while the old GitHub Pages copy still forwards visitors (legacy, Bearer token only).
 const ORIGINS = [/^https:\/\/(www\.)?grhappenings\.com$/, /^https:\/\/([a-z0-9-]+\.)?grhappenings\.pages\.dev$/, /^https:\/\/kjt8bhsyh6-sketch\.github\.io$/];
@@ -230,6 +231,8 @@ export default {
 };
 async function handle(req, env) {
     const url = new URL(req.url), path = url.pathname.replace(/^\/api(?=\/|$)/, "") || "/";
+    // Private event submissions (own CORS: grhappenings.com + www only). Never publishes a listing.
+    if (path === "/submit-event") return handleSubmitEvent(req, env);
     // Public read-only events feed (open CORS, cached 10 min); handled before the credentialed-CORS/auth paths.
     if (path === "/public/events") return publicEvents(req, env);
   if (path === "/public/click") return publicClick(req, env);
