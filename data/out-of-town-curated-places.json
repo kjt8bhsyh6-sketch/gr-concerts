@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12",
+  "sourceFeed": "https://grhappenings.com/places-gr.json",
+  "entries": [
+    {
+      "id": "way/102923597",
+      "name": "El Jinete Mexican Bar and Grill",
+      "city": "Mt. Pleasant",
+      "nearVenue": "Soaring Eagle Casino & Resort",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "1023 E Pickard St, Mt Pleasant, MI 48858",
+      "lat": 43.612549,
+      "lon": -84.76433,
+      "website": "https://www.eljinetemtp.com/",
+      "summary": "Mexican bar and grill in Mt. Pleasant serving classic Mexican dishes made with fresh ingredients, for dine-in or takeout.",
+      "knownFor": [
+        {
+          "item": "Enchiladas",
+          "note": "Chicken, beef, or vegetarian fillings smothered in your choice of sauce"
+        },
+        {
+          "item": "Fajitas",
+          "note": "Your choice of meat with crisp vegetables, cooked on a cast iron plate with warm tortillas"
+        },
+        {
+          "item": "Empanadas",
+          "note": "Handmade to order with a tender, flaky crust and savory fillings"
+        }
+      ],
+      "curatedSource": "https://www.eljinetemtp.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name is \"El Jinete\"; site name used."
+    },
+    {
+      "id": "way/504867483",
+      "name": "Mountain Town Station",
+      "city": "Mt. Pleasant",
+      "nearVenue": "Soaring Eagle Casino & Resort",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "506 W Broadway St, Mt Pleasant, MI 48858",
+      "lat": 43.604908,
+      "lon": -84.781985,
+      "website": "https://www.mountaintown.com/",
+      "summary": "Mt. Pleasant restaurant whose menu opens with shareable appetizers like Hurricane Shrimp and Scotch Eggs plus soups and salads.",
+      "knownFor": [
+        {
+          "item": "Mountain Town Onion",
+          "note": "Seasoned fried onion flower served with zesty dipping sauce"
+        },
+        {
+          "item": "Scotch Eggs",
+          "note": "Two sausage wrapped hard-boiled eggs, fried crispy, with a house made maple remoulade"
+        },
+        {
+          "item": "Hurricane Shrimp",
+          "note": "Battered and fried white shrimp tossed in hurricane sauce, topped with green onions"
+        },
+        {
+          "item": "Pretzel Bites & Beer Cheese",
+          "note": "Soft pretzel bites and beer cheese"
+        }
+      ],
+      "curatedSource": "https://www.mountaintown.com/menu",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from Friday PlacesSearch 2026-12-12, matched by US Census geocoder."
+    },
+    {
+      "id": "node/12949429278",
+      "name": "The Brass Cafe",
+      "city": "Mt. Pleasant",
+      "nearVenue": "Soaring Eagle Casino & Resort",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "128 South Main Street, Mt. Pleasant, MI 48858",
+      "lat": 43.60368,
+      "lon": -84.776839,
+      "website": "https://www.thebrasscafe.com/",
+      "summary": "Downtown Mt. Pleasant cafe with lunch and dinner menus of shareables, soups, salads, and house-made crusty herb bread.",
+      "knownFor": [
+        {
+          "item": "Honey-Walnut Shrimp",
+          "note": "Jumbo shrimp, spiced candied walnuts, steamed broccoli, honey dressing"
+        },
+        {
+          "item": "Lobster Bisque",
+          "note": "Cold water lobster meat, cream sherry"
+        },
+        {
+          "item": "Crab Curry Fries",
+          "note": "Marinated crab, sweet potato fries, mango-curry sauce, scallions"
+        },
+        {
+          "item": "Flank Steak Tacos",
+          "note": "Grilled flour tortillas, bleu cheese, slaw, pickled onion"
+        }
+      ],
+      "curatedSource": "https://www.thebrasscafe.com/menu",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name is \"The Brass\"; site brand is The Brass Cafe. Address from OSM addr tags."
+    },
+    {
+      "id": "curated/wayland/judds-bar-and-grille",
+      "name": "Judd's Bar and Grille",
+      "city": "Wayland",
+      "nearVenue": "Gun Lake Casino Resort",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "11 126th Ave, Wayland, MI 49348",
+      "lat": 42.609397,
+      "lon": -85.544805,
+      "website": "https://juddsbarandgrille.com/",
+      "summary": "Wayland bar and grille on 126th Ave with a menu of scratch starters, dips, and stacked handhelds.",
+      "knownFor": [
+        {
+          "item": "Street Corn Fritter",
+          "note": "Sweet corn, cilantro, jalapeno, and lime fried golden, with chipotle aioli"
+        },
+        {
+          "item": "Macho Nacho",
+          "note": "Tortilla chips, shredded chicken, cheese, jalapeño, black bean corn salsa, pico, chipotle ranch"
+        },
+        {
+          "item": "Maple Bacon Dip",
+          "note": "Cheddar and ranch-seasoned cream cheese with smoky bacon, scallions, and maple, with pretzel bites"
+        },
+        {
+          "item": "Big Judd Reuben",
+          "note": "Corned beef, Swiss, sauerkraut, and Thousand Island on grilled sourdough"
+        }
+      ],
+      "curatedSource": "https://juddsbarandgrille.com/menu",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "curated/wayland/sandbar-gun-lake",
+      "name": "Sandbar Gun Lake",
+      "city": "Wayland",
+      "nearVenue": "Gun Lake Casino Resort",
+      "kind": "DRINKS",
+      "amenity": "bar",
+      "address": "11368 M-179, Middleville, MI 49333",
+      "lat": 42.631263,
+      "lon": -85.513282,
+      "website": "https://sandbargunlake.com/",
+      "summary": "Gun Lake bar and grill on M-179 with scratch-made starters, burgers, and Cajun touches like crawfish dip.",
+      "knownFor": [
+        {
+          "item": "Smoked Gouda Bites",
+          "note": "Crispy fried smoked gouda drizzled with hot honey sriracha"
+        },
+        {
+          "item": "Sandbar Fry Bucket",
+          "note": "Seasoned fries tossed with garlic oil, parmesan, and parsley, made for sharing"
+        },
+        {
+          "item": "Creole Shrimp Rolls",
+          "note": "Hand-rolled and fried with Gulf-style shrimp, Creole remoulade, corn, peppers, and onions"
+        },
+        {
+          "item": "Crawfish Dip",
+          "note": "Hot, creamy Cajun-style dip loaded with crawfish, with tortilla chips"
+        }
+      ],
+      "curatedSource": "https://sandbargunlake.com/menu",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Postal address is Middleville; grouped under Wayland as the Gun Lake area spot. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "curated/wayland/thirsty-buddy",
+      "name": "Thirsty Buddy",
+      "city": "Wayland",
+      "nearVenue": "Gun Lake Casino Resort",
+      "kind": "DRINKS",
+      "amenity": "bar",
+      "address": "12850 W M-179 Hwy, Wayland, MI 49348",
+      "lat": 42.630964,
+      "lon": -85.541596,
+      "website": "https://thirstybuddygunlake.com/",
+      "summary": "Gun Lake restaurant with a swanky indoor lounge and four-season deck, pairing hand-crafted cocktails with wood-fired pizza and live music.",
+      "knownFor": [
+        {
+          "item": "Hand-Crafted Cocktails",
+          "note": "Signature cocktails from the lounge bar"
+        },
+        {
+          "item": "Wood-Fired Pizza",
+          "note": "A house staple alongside expressive entrées"
+        },
+        {
+          "item": "Charcuterie Boards",
+          "note": "Artisanal charcuterie boards"
+        },
+        {
+          "item": "Shareables",
+          "note": "Shareables for the table, lounge or deck"
+        }
+      ],
+      "curatedSource": "https://thirstybuddygunlake.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from search snippet of venue Find Us block; not in Friday PlacesSearch list; open status from live site only. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "node/2143413288",
+      "name": "Boatwerks Waterfront Restaurant",
+      "city": "Holland",
+      "nearVenue": "Park Theatre / downtown 8th St",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "216 Van Raalte Ave, Holland, MI 49423",
+      "lat": 42.78974,
+      "lon": -86.121338,
+      "website": "https://boatwerksrestaurant.com/",
+      "summary": "Waterfront restaurant on Van Raalte Avenue in Holland with shareable starters, dips, and egg rolls leading its menu.",
+      "knownFor": [
+        {
+          "item": "Garlic & Herb Goat Cheese Dip",
+          "note": "Herbed goat cheese, apricot jam, spiced nuts, crispy naan"
+        },
+        {
+          "item": "Texas Twinkie Egg Rolls",
+          "note": "Cream cheese, brisket, bacon, and candied jalapeños with jalapeño BBQ and ranchero sauce"
+        },
+        {
+          "item": "Candied Bacon Brussels Sprouts",
+          "note": "Fried brussels sprouts, candied black pepper glaze, spiced nuts, applewood-smoked bacon"
+        },
+        {
+          "item": "Street Corn Elote Queso",
+          "note": "Elote queso with street corn salsa and cotija, with tortilla chips"
+        }
+      ],
+      "curatedSource": "https://boatwerksrestaurant.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/243344560",
+      "name": "New Holland Brewing Holland Brewpub",
+      "city": "Holland",
+      "nearVenue": "Park Theatre / downtown 8th St",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "66 E 8th St, Holland, MI 49423",
+      "lat": 42.790075,
+      "lon": -86.104114,
+      "website": "https://www.newhollandbrew.com/",
+      "summary": "New Holland Brewing's downtown Holland brewpub on 8th Street, with a food menu, cocktails, a tap list, and house spirits.",
+      "knownFor": [
+        {
+          "item": "Chicken Wings",
+          "note": "Beer-brined wings with blue cheese or ranch; dragon fire dry rub, buffalo, sweet chili, or Dragon's Milk BBQ"
+        },
+        {
+          "item": "Pepperoni Pinwheels",
+          "note": "House specialty dough, mozzarella, pepperoni, pizza sauce, chipotle ranch"
+        },
+        {
+          "item": "Hot Honey Pinwheels",
+          "note": "Pepperoni pinwheels in garlic butter with hot honey and parmesan seasoning"
+        },
+        {
+          "item": "Artichoke Spinach Dip",
+          "note": "Artichoke hearts, spinach, cheese, garlic, parmesan, tortilla chips"
+        }
+      ],
+      "curatedSource": "https://www.newhollandbrew.com/location/holland/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"New Holland Brewing Company\"."
+    },
+    {
+      "id": "node/6434102890",
+      "name": "Seventy-Six",
+      "city": "Holland",
+      "nearVenue": "Park Theatre / downtown 8th St",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "52 W 8th St, Holland, MI 49423",
+      "lat": 42.79005,
+      "lon": -86.109902,
+      "website": "https://seventysixholland.com/",
+      "summary": "Downtown Holland restaurant on West 8th Street with lunch, dinner, dessert, and drinks menus plus private dining.",
+      "knownFor": [
+        {
+          "item": "Jumbo Lump Crab Rangoons",
+          "note": "Hot and sour sauce, orange zest"
+        },
+        {
+          "item": "Parmesan Truffle Fries",
+          "note": "Fleur de sel, crispy shallots, white truffle aioli"
+        },
+        {
+          "item": "Bone-In Berkshire Pork Chop",
+          "note": "Crispy Brussels sprouts, Michigan maple, toasted walnuts"
+        },
+        {
+          "item": "Roasted Medjoul Dates",
+          "note": "Bacon wrapped, fig BBQ glazed, pecans"
+        }
+      ],
+      "curatedSource": "https://seventysixholland.com/dinner",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"Seventy Six\"."
+    },
+    {
+      "id": "way/1354336650",
+      "name": "Taco+Bar",
+      "city": "Holland",
+      "nearVenue": "Park Theatre / downtown 8th St",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "220 W 8th Street, Holland, MI 49423",
+      "lat": 42.790027,
+      "lon": -86.117199,
+      "website": "https://taco-bar.net/",
+      "summary": "Downtown Holland community taqueria pairing handcrafted tacos with craft mezcal and agave cocktails.",
+      "knownFor": [
+        {
+          "item": "Handcrafted Tacos",
+          "note": "Uniquely handcrafted tacos at a community taqueria"
+        },
+        {
+          "item": "Craft Mezcal",
+          "note": "Showcased alongside the tacos"
+        },
+        {
+          "item": "Agave Cocktails",
+          "note": "Agave cocktails, with happy hour Tuesday to Saturday 4 to 6"
+        }
+      ],
+      "curatedSource": "https://taco-bar.net/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"Taco + Bar\"."
+    },
+    {
+      "id": "node/354026394",
+      "name": "Beer Church Brewing Co.",
+      "city": "New Buffalo",
+      "nearVenue": "Four Winds Silver Creek Event Center",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "24 S Whittaker St, New Buffalo, MI 49117",
+      "lat": 41.793326,
+      "lon": -86.743417,
+      "website": "https://www.beerchurchbrewing.com/",
+      "summary": "Downtown New Buffalo brewery making fresh local beer on site, with wood-fire Neapolitan pizza, small plates, cocktails, and gelato.",
+      "knownFor": [
+        {
+          "item": "Communion Bread",
+          "note": "Garlic dough baked fresh daily by the fornaio, served with burrata, nduja, or whipped butter"
+        },
+        {
+          "item": "Charcuterie",
+          "note": "Italian cured meats, pistachios, Tuscan olives, stone-ground mustard, pickled red onions"
+        },
+        {
+          "item": "Formaggio",
+          "note": "Trio of specialty cheeses, walnuts, house-made raspberry chili jam"
+        },
+        {
+          "item": "CEO",
+          "note": "Two cheeses, two meats, pickled vegetables, mustard, raspberry chili jam"
+        }
+      ],
+      "curatedSource": "https://www.beerchurchbrewing.com/pages/small-plates-new-buffalo-wings",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"Beer Church\"."
+    },
+    {
+      "id": "node/14322334952",
+      "name": "Roma Pizza",
+      "city": "New Buffalo",
+      "nearVenue": "Four Winds Silver Creek Event Center",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "17600 Red Arrow Hwy, New Buffalo, MI 49117",
+      "lat": 41.801137,
+      "lon": -86.720832,
+      "website": "https://www.romapizzanewbuffalo.com/",
+      "summary": "Family-owned New Buffalo pizzeria, operated for over 50 years, with starters, salads, and pizza.",
+      "knownFor": [
+        {
+          "item": "Garlic Bread",
+          "note": "French bread brushed with garlic butter, then toasted golden brown"
+        },
+        {
+          "item": "Tomato Cheese Bread",
+          "note": "Garlic cheese bread topped with sliced tomato, then toasted"
+        },
+        {
+          "item": "Chicken Wings",
+          "note": "Oven baked bone-in wings in signature spices, tossed buffalo, barbeque, or HOT"
+        }
+      ],
+      "curatedSource": "https://www.romapizzanewbuffalo.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from web listings (not the venue page), matched by US Census geocoder."
+    },
+    {
+      "id": "way/323151541",
+      "name": "The Stray Dog Bar & Grill",
+      "city": "New Buffalo",
+      "nearVenue": "Four Winds Silver Creek Event Center",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "245 N Whittaker Street, New Buffalo, MI 49117",
+      "lat": 41.79734,
+      "lon": -86.745764,
+      "website": "https://www.thestraydog.com/",
+      "summary": "Downtown New Buffalo burger, taco, and full-bar spot since 2001; open daily in winter, rooftop closed until spring 2027.",
+      "knownFor": [
+        {
+          "item": "Hummus Platter",
+          "note": "Tomatoes, cucumbers, carrots, olives, watermelon radish, chili pepper, sheep feta and pita"
+        },
+        {
+          "item": "Buffalo Shrimp",
+          "note": "Lightly battered, with celery and buffalo aioli"
+        },
+        {
+          "item": "Crab Cake",
+          "note": "Lump blue crab, spices, remoulade, crunchy vegetable slaw"
+        },
+        {
+          "item": "Handmade Jalapeño Poppers",
+          "note": "With farm-kitchen ranch dip"
+        }
+      ],
+      "curatedSource": "https://www.thestraydog.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/13158256758",
+      "name": "Noble Twist Taphouse",
+      "city": "Saugatuck",
+      "nearVenue": "Coral Gables / Saugatuck Center for the Arts",
+      "kind": "DRINKS",
+      "amenity": "pub",
+      "address": "248 Culver St, Saugatuck, MI 49453",
+      "lat": 42.655041,
+      "lon": -86.203174,
+      "website": "https://www.nobletwist.com/",
+      "summary": "Saugatuck taphouse whose food menu runs from small plates and wings to salads and pizza.",
+      "knownFor": [
+        {
+          "item": "Gochujang Wings",
+          "note": "Whole dry rub wings, gochujang hot honey, house ranch"
+        },
+        {
+          "item": "Calabrian Mussels",
+          "note": "Helles lager, hot house sausage, fennel, garlic-herb butter, crostini"
+        },
+        {
+          "item": "Porter Braised Pork Belly",
+          "note": "Romano polenta, porter demi, pickled fennel relish"
+        },
+        {
+          "item": "Great Lakes Cakes",
+          "note": "Smoked laker, dressed arugula, aioli"
+        }
+      ],
+      "curatedSource": "https://www.nobletwist.com/food",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "curated/saugatuck/phils-bar-and-grille",
+      "name": "Phil's Bar & Grille",
+      "city": "Saugatuck",
+      "nearVenue": "Coral Gables / Saugatuck Center for the Arts",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "215 Butler St, Saugatuck, MI 49453",
+      "lat": 42.655858,
+      "lon": -86.204018,
+      "website": "https://www.philsbarandgrille.com/",
+      "summary": "Butler Street bar and grille in downtown Saugatuck with appetizers like tuna poke and sea scallops, salads, and gluten-friendly options.",
+      "knownFor": [
+        {
+          "item": "Goat Cheese Croquette",
+          "note": "Warm goat cheese, romesco, toasted almonds, scallions, toast points, truffle oil"
+        },
+        {
+          "item": "Broasted Wings",
+          "note": "Whole wings broasted and tossed in ancho-chile citrus glaze, mild or hot"
+        },
+        {
+          "item": "Sake Seared Sea Scallops",
+          "note": "Sake-deglazed scallops, sesame-vegetable slaw, candied ginger vinaigrette"
+        },
+        {
+          "item": "Tuna Poke",
+          "note": "Sashimi grade tuna, soy, sesame, ginger, yuzu, red chili on crispy wontons"
+        }
+      ],
+      "curatedSource": "https://www.philsbarandgrille.com/uploads/1/8/4/5/18458807/website_menu_june_2026.pdf",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Source is the venue PDF menu dated June 2026. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "way/617240758",
+      "name": "The Butler",
+      "city": "Saugatuck",
+      "nearVenue": "Coral Gables / Saugatuck Center for the Arts",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "40 Butler Street, Saugatuck, MI 49453",
+      "lat": 42.654238,
+      "lon": -86.204305,
+      "website": "https://butlerrestaurant.com/",
+      "summary": "Waterfront restaurant in downtown Saugatuck with appetizers, soups, salads, and surf-and-turf plates.",
+      "knownFor": [
+        {
+          "item": "Crab Rangoon Dip",
+          "note": "Creamy crab rangoon-inspired dip topped with sweet chili sauce and scallions, with crispy wonton chips"
+        },
+        {
+          "item": "Black Garlic Shrimp Scampi",
+          "note": "Jumbo shrimp sauteed in black garlic compound butter, with toasted baguette crostini"
+        },
+        {
+          "item": "Crab Stuffed Mushroom Caps",
+          "note": "House-made lump crab stuffing, garlic butter, four-cheese blend, baked"
+        },
+        {
+          "item": "Butler Clam Chowder",
+          "note": "House soup by the cup or bowl"
+        }
+      ],
+      "curatedSource": "https://butlerrestaurant.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/13792437488",
+      "name": "The Mitten Brewing Co. Saugatuck",
+      "city": "Saugatuck",
+      "nearVenue": "Coral Gables / Saugatuck Center for the Arts",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "329 Water St, Saugatuck, MI 49453",
+      "lat": 42.657158,
+      "lon": -86.205118,
+      "website": "https://www.mittenbrewing.com/saugatuck",
+      "summary": "Water Street taproom of The Mitten Brewing Co. in Saugatuck, pairing house beer with a dine-in pizza menu.",
+      "knownFor": [
+        {
+          "item": "Margherita",
+          "note": "Tomato basil sauce, mozzarella, fresh mozzarella, fire-roasted tomatoes, basil"
+        },
+        {
+          "item": "Da Meat Hook",
+          "note": "Tomato basil sauce, mozzarella, pepperoni, sausage, salami, bacon"
+        },
+        {
+          "item": "The Italian",
+          "note": "Roasted garlic oil, fresh mozzarella, ham, salami, pepperoni, banana pepper"
+        },
+        {
+          "item": "Mediterranean",
+          "note": "Garlic oil, mozzarella, feta, artichoke, spinach, black olive, roasted garlic, basil, balsamic"
+        }
+      ],
+      "curatedSource": "https://www.mittenbrewing.com/dinein-menu-saugatuck",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"The Mitten Brewing Co\"."
+    },
+    {
+      "id": "way/1468617801",
+      "name": "Flat River Grill",
+      "city": "Lowell",
+      "nearVenue": "Lowell Arts at Sound Check / downtown",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "201 East Main Street, Lowell, MI 49331",
+      "lat": 42.934713,
+      "lon": -85.337796,
+      "website": "https://www.thegilmorecollection.com/flatrivergrill/",
+      "summary": "Gilmore Collection restaurant on Main Street in downtown Lowell with wood-fired flatbreads, appetizers, and salads.",
+      "knownFor": [
+        {
+          "item": "Fried Brussels Sprouts",
+          "note": "Roasted garlic, almonds, truffle oil, parmesan cheese"
+        },
+        {
+          "item": "Pan Fried Goat Cheese",
+          "note": "Sun-dried tomatoes, rosemary cream reduction, grilled artisan bread"
+        },
+        {
+          "item": "Wood-Fired Flatbread",
+          "note": "Blueberries, blackberries, goat cheese, caramelized onions, honey, fresh basil"
+        },
+        {
+          "item": "Calamari",
+          "note": "Buttermilk marinated, lightly dusted and flash-fried, red arrow cocktail sauce"
+        }
+      ],
+      "curatedSource": "https://www.thegilmorecollection.com/flatrivergrill/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "curated/lowell/hop-hog-lowell",
+      "name": "Hop Hog Backyard Brewpub",
+      "city": "Lowell",
+      "nearVenue": "Lowell Arts at Sound Check / downtown",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "318 E Main St, Lowell, MI 49331",
+      "lat": 42.934642,
+      "lon": -85.336617,
+      "website": "https://www.hop-hog.com/",
+      "summary": "Backyard brewpub on East Main Street in Lowell with smoked meats, double-stack burgers, and oven-baked subs.",
+      "knownFor": [
+        {
+          "item": "Kicked Up Queso",
+          "note": "Served with scratch tortilla chips"
+        },
+        {
+          "item": "Frickles",
+          "note": "Flash fried banana pepper and pickle chips with ranch"
+        },
+        {
+          "item": "Totchos",
+          "note": "House tortilla chips, pineapple salsa, gouda cheese sauce, peppers, onions, smoked chicken, pork, or brisket"
+        },
+        {
+          "item": "Olive Burger",
+          "note": "House-made green olive spread, Swiss, lettuce, tomato, red onion on brioche"
+        }
+      ],
+      "curatedSource": "https://www.hop-hog.com/lowell-menu",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Page title says Greenville but URL is the Lowell menu; Lowell location confirmed on homepage. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "way/1385679640",
+      "name": "Fiesta Mexicana Cantina & Restaurant",
+      "city": "Battle Creek",
+      "nearVenue": "FireKeepers Casino Event Center",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "181 East Columbia Avenue, Battle Creek, MI",
+      "lat": 42.298963,
+      "lon": -85.192534,
+      "website": "https://fiestamexicana-mi.com/",
+      "summary": "Battle Creek Mexican cantina and restaurant with lunch and dinner menus of tacos, fajitas, enchiladas, burritos, and dips.",
+      "knownFor": [
+        {
+          "item": "Choriqueso",
+          "note": "Chorizo, Mexican sausage, and cheese sauce mixed together"
+        },
+        {
+          "item": "Campechana Fries",
+          "note": "Fries topped with steak, chorizo, and white cheese sauce"
+        },
+        {
+          "item": "Chori Pollo",
+          "note": "Grilled chicken and chorizo covered with white cheese sauce, with rice and beans"
+        },
+        {
+          "item": "Pollo Loco",
+          "note": "Grilled chicken breast with rice and beans, lettuce, bell peppers, onions, tomato, avocado"
+        }
+      ],
+      "curatedSource": "https://fiestamexicana-mi.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from OSM addr tags."
+    },
+    {
+      "id": "node/461362898",
+      "name": "Griffin Grill & Pub",
+      "city": "Battle Creek",
+      "nearVenue": "FireKeepers Casino Event Center",
+      "kind": "DINNER",
+      "amenity": "pub",
+      "address": "38 W Michigan Ave, Battle Creek, MI 49017",
+      "lat": 42.320364,
+      "lon": -85.183187,
+      "website": "https://www.griffinbc.com/",
+      "summary": "Irish American pub in downtown Battle Creek with a locally sourced menu of appetizers, steaks, burgers, and street tacos.",
+      "knownFor": [
+        {
+          "item": "Chipotle Steak Bites",
+          "note": "Flash fried chipotle flat-iron steak, grilled sourdough, onion straws, spicy ranch"
+        },
+        {
+          "item": "Black Irish Dip",
+          "note": "Marinara with roasted garlic, herbed Boursin, and basil pesto, with parmesan focaccia"
+        },
+        {
+          "item": "Caramelized Onion Dip",
+          "note": "House made, with home chips"
+        },
+        {
+          "item": "Jalapeño Cheese Curds",
+          "note": "Lightly battered, with marinara, ranch, or honey mustard"
+        }
+      ],
+      "curatedSource": "https://www.griffinbc.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"The Griffin\"."
+    },
+    {
+      "id": "node/12601567020",
+      "name": "Kitchen Proper",
+      "city": "Battle Creek",
+      "nearVenue": "FireKeepers Casino Event Center",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "34 W Michigan Ave, Battle Creek, MI 49017",
+      "lat": 42.320233,
+      "lon": -85.183042,
+      "website": "https://www.kitchenproperfoods.com/",
+      "summary": "New American chophouse in downtown Battle Creek since 2018, with an open kitchen cooking seasonal, scratch-made food.",
+      "knownFor": [
+        {
+          "item": "Crab Cakes",
+          "note": "Lump blue crab cakes, lemon caper aioli, balsamic glaze"
+        },
+        {
+          "item": "Smoked Gouda Dip",
+          "note": "Smoked gouda, sharp cheddar, pimento, smoked tableside, with flatbread crackers and pita"
+        },
+        {
+          "item": "Tuscan Skillet",
+          "note": "Creamy parmesan, spinach, marinated tomatoes, confit garlic, fresh herbs"
+        },
+        {
+          "item": "Roasted Carrots",
+          "note": "Za'atar roasted carrots, labneh, dukkah spice, olive oil"
+        }
+      ],
+      "curatedSource": "https://www.kitchenproperfoods.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Downtown Battle Creek, about 8 mi west of FireKeepers. ZIP 49017 not on site; confirm."
+    },
+    {
+      "id": "way/1369809283",
+      "name": "New Holland Brewing Battle Creek Brewpub",
+      "city": "Battle Creek",
+      "nearVenue": "FireKeepers Casino Event Center",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "64 W Michigan Ave, Battle Creek, MI 49017",
+      "lat": 42.321049,
+      "lon": -85.183754,
+      "website": "https://www.newhollandbrew.com/",
+      "summary": "New Holland Brewing's downtown Battle Creek brewpub on West Michigan Avenue, with starters, pizzas, and house beer.",
+      "knownFor": [
+        {
+          "item": "Pretzels & Beer Cheese",
+          "note": "Soft pretzel sticks, house gruyere beer cheese sauce, mustard"
+        },
+        {
+          "item": "Red Pepper Hummus",
+          "note": "Roasted red pepper hummus, pickled onion, warm flatbread"
+        },
+        {
+          "item": "Hot Honey Pinwheels",
+          "note": "Pepperoni pinwheels in garlic butter with hot honey and parmesan seasoning"
+        },
+        {
+          "item": "Artichoke Spinach Dip",
+          "note": "Artichoke hearts, spinach, cheese, garlic, tortilla chips"
+        }
+      ],
+      "curatedSource": "https://www.newhollandbrew.com/location/battle-creek/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "OSM name \"New Holland\"."
+    },
+    {
+      "id": "curated/battle-creek/territorial-brewing-company",
+      "name": "Territorial Brewing Company",
+      "city": "Battle Creek",
+      "nearVenue": "FireKeepers Casino Event Center",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "1600 Avenue A, Springfield, MI 49037",
+      "lat": 42.325451,
+      "lon": -85.259104,
+      "website": "https://territorialbrewing.com/",
+      "summary": "Brewery at its new Springfield location on Avenue A, next to Battle Creek, serving pretzels, wings, soups, and salads.",
+      "knownFor": [
+        {
+          "item": "Giant Pretzel",
+          "note": "A huge Bavarian-style pretzel for sharing, with two mustards or sauces"
+        },
+        {
+          "item": "Soft Pretzel",
+          "note": "With a condiment of your choice"
+        },
+        {
+          "item": "Wings",
+          "note": "8 jumbo wings, naked or lightly breaded, with flavors from BBQ to Honey Fury"
+        }
+      ],
+      "curatedSource": "https://territorialbrewing.com/food/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Postal city is Springfield (Battle Creek metro). Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "curated/allendale/main-st-pub-allendale",
+      "name": "Main St. Pub - Allendale",
+      "city": "Allendale",
+      "nearVenue": "GVSU Haas Center",
+      "kind": "DINNER",
+      "amenity": "pub",
+      "address": "11240 University Pkwy, Allendale, MI 49401",
+      "lat": 42.973141,
+      "lon": -85.907077,
+      "website": "https://www.mainstpub.com/allendale.html",
+      "summary": "Late-night pub on University Parkway in Allendale, open until midnight or 1 AM, with appetizers, salads, sandwiches, and wraps.",
+      "knownFor": [
+        {
+          "item": "Pub Reuben",
+          "note": "Tender corned beef brisket, thinly sliced and topped with Swiss cheese"
+        },
+        {
+          "item": "Perch Reuben",
+          "note": "Lightly breaded lake perch with Swiss, cole slaw, and 1000 island dressing"
+        },
+        {
+          "item": "Pub's Turkey Club",
+          "note": "Smoked turkey and crisp bacon piled high with lettuce, tomato, and mayo"
+        },
+        {
+          "item": "Mexican Chop Salad",
+          "note": "Diced romaine with house-made black bean salsa"
+        }
+      ],
+      "curatedSource": "https://www.mainstpub.com/uploads/1/1/6/3/116366895/main_st_pub_menu.pdf",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Multi-location group menu PDF (Houz Restaurant Group); Allendale listed on it. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "way/680988541",
+      "name": "Trail Point Brewing Company",
+      "city": "Allendale",
+      "nearVenue": "GVSU Haas Center",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "6035 Lake Michigan Dr, Allendale, MI 49401",
+      "lat": 42.972805,
+      "lon": -85.935145,
+      "website": "https://www.trailpointbrewing.com/",
+      "summary": "Allendale craft brewery with an on-tap list spanning pilsners and blondes, fruit and spiced sours, and dark ales.",
+      "knownFor": [
+        {
+          "item": "Echoes of Eternity",
+          "note": "Traditional Czech pilsner with Saaz hops and Pilsen malt, light and crisp"
+        },
+        {
+          "item": "Perk Ya Later",
+          "note": "Coffee cream ale with caramel, butterscotch, and vanilla coffee notes"
+        },
+        {
+          "item": "Mister Whiplash",
+          "note": "Kettle sour ale loaded with prickly pear fruit"
+        },
+        {
+          "item": "TPBC Lite",
+          "note": "American blonde ale, 3.8% ABV"
+        }
+      ],
+      "curatedSource": "https://www.trailpointbrewing.com/beer",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "curated/fennville/iggys-pizza",
+      "name": "Iggy's Pizza",
+      "city": "Fennville",
+      "nearVenue": "Crane Orchards",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "218 E Main St, Fennville, MI 49408",
+      "lat": 42.594218,
+      "lon": -86.103443,
+      "website": "https://iggysmi.com/",
+      "summary": "Fennville pizzeria with a slow-fermented sourdough crust and toppings from local, American, and Italian artisans.",
+      "knownFor": [
+        {
+          "item": "Cheesy Garlic Bread",
+          "note": "Miso-garlic butter and house cheese blend on housemade bread, with ranch and red"
+        },
+        {
+          "item": "Potato Skins",
+          "note": "Garlic butter, Beemster aged gouda, scallions, bacon, sour cream"
+        },
+        {
+          "item": "Baked Local Goat Cheese",
+          "note": "Marcella's red sauce, sweet and spicy red pepper relish, housemade bread"
+        },
+        {
+          "item": "The Detroiter",
+          "note": "Chopped salad with olives, garbanzos, artichoke, salami, ham, smoked scamorza, parmesan"
+        }
+      ],
+      "curatedSource": "https://iggysmi.com/menu/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from web listings; hours on site Thu-Sun. Not in Friday PlacesSearch list. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "curated/fennville/salt-of-the-earth",
+      "name": "Salt of the Earth",
+      "city": "Fennville",
+      "nearVenue": "Crane Orchards",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "114 E Main St, Fennville, MI 49408",
+      "lat": 42.594213,
+      "lon": -86.104227,
+      "website": "https://www.saltoftheearthfennville.com/",
+      "summary": "Downtown Fennville restaurant with house-baked bread, shared plates, and wood-fired mains on a menu that changes with the seasons.",
+      "knownFor": [
+        {
+          "item": "Aged Cheddar Pierogies",
+          "note": "Buttered cabbage, sour cream, scallion"
+        },
+        {
+          "item": "Phyllo Wrapped Brie",
+          "note": "Oven baked, crostini, apple chili relish, pecans"
+        },
+        {
+          "item": "Smoked Salmon Dip",
+          "note": "Lemon, dill, cornichon, puff bread"
+        },
+        {
+          "item": "Wood Fired Trout",
+          "note": "Mushroom risotto, pole beans, onion, herbed butter"
+        }
+      ],
+      "curatedSource": "https://www.saltoftheearthfennville.com/food",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "way/1408760836",
+      "name": "El Rancho Mexican Restaurant",
+      "city": "Zeeland",
+      "nearVenue": "Second Reformed Church / downtown",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "17 East Main Avenue, Zeeland, MI 49464",
+      "lat": 42.812566,
+      "lon": -86.01862,
+      "website": "https://elranchozeeland.com/",
+      "summary": "Downtown Zeeland Mexican restaurant serving fajitas, tacos, burritos, quesadillas, and enchiladas made fresh daily.",
+      "knownFor": [
+        {
+          "item": "Burrito Monterrey",
+          "note": "Grilled steak and melted cheese, hand-wrapped to order"
+        },
+        {
+          "item": "Carne Asada",
+          "note": "Marinated grilled steak, served with rice and beans"
+        },
+        {
+          "item": "Victor Special",
+          "note": "A signature plate loaded with El Rancho favorites"
+        }
+      ],
+      "curatedSource": "https://elranchozeeland.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Address from OSM addr tags."
+    },
+    {
+      "id": "curated/zeeland/public",
+      "name": "Public",
+      "city": "Zeeland",
+      "nearVenue": "Second Reformed Church / downtown",
+      "kind": "DINNER",
+      "amenity": "restaurant",
+      "address": "131 E Main Ave, Zeeland, MI 49464",
+      "lat": 42.812377,
+      "lon": -86.015723,
+      "website": "https://publiczeeland.com/",
+      "summary": "Downtown Zeeland restaurant on East Main Avenue with snackles, garden salads, and comfort plates like Mom's Meatloaf.",
+      "knownFor": [
+        {
+          "item": "Angels on Horseback",
+          "note": "A Public classic: just order them, trust us"
+        },
+        {
+          "item": "Lump Crab Rangoons",
+          "note": "Sweet and sour sauce, Chinese mustard, pickled Fresno chiles, sesame"
+        },
+        {
+          "item": "Cast-Iron Baked Goat Cheese",
+          "note": "Cranberry focaccia, Michigan cherry butter, bacon-onion jam"
+        },
+        {
+          "item": "Mom's Meatloaf",
+          "note": "Wild mushroom gravy, potato puree, crispy Vidalia onion rings"
+        }
+      ],
+      "curatedSource": "https://publiczeeland.com/dinner",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    },
+    {
+      "id": "curated/zeeland/tripelroot",
+      "name": "Tripelroot",
+      "city": "Zeeland",
+      "nearVenue": "Second Reformed Church / downtown",
+      "kind": "DRINKS",
+      "amenity": "brewery",
+      "address": "146 E Main Ave, Zeeland, MI 49464",
+      "lat": 42.812262,
+      "lon": -86.01534,
+      "website": "https://tripelroot.com/",
+      "summary": "Downtown Zeeland taproom, market, and deli with 11 draft beers, about 100 bourbons, and daily soups; closed Dec 24 to Jan 1.",
+      "knownFor": [
+        {
+          "item": "Draft Beers",
+          "note": "11 on tap, plus seltzer, wine, and cider"
+        },
+        {
+          "item": "Bourbon",
+          "note": "100 different bourbon options"
+        },
+        {
+          "item": "Hot Soups",
+          "note": "2 rotating hot soups each day"
+        },
+        {
+          "item": "Warm Queso",
+          "note": "With chips and salsa, while supplies last"
+        }
+      ],
+      "curatedSource": "https://tripelroot.com/",
+      "curatedAt": "2026-12-12",
+      "mergeNote": "Site hours: Tue-Thu 11:30a-8p, Fri 11:30a-9p; closed Dec 24-Jan 1 for holidays. Not in OSM extract; deterministic slug id; lat/lon from US Census geocoder."
+    }
+  ]
+}

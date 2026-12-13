@@ -1,4 +1,4 @@
-// Validates places-gr.json (the cached OpenStreetMap places feed for the Android app) and the
+// Validates places-gr.json (the cached OpenStreetMap places feed for the GR Happenings apps: Grand Rapids metro + 10 out-of-town city rings) and the
 // refresh script's pure helpers. Place data (c) OpenStreetMap contributors (ODbL).
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -8,7 +8,10 @@ const path = require('path');
 const FEED = path.join(__dirname, '..', 'places-gr.json');
 const OVERLAY = path.join(__dirname, '..', 'data', 'places-gr-curated-overlay.json');
 const CURATED = ['summary', 'knownFor', 'curatedSource', 'curatedAt'];
+const OOT_OVERLAY = path.join(__dirname, '..', 'data', 'out-of-town-curated-places.json');
 const OVERLAY_SHA1 = '3f75838e608344125421d21971eea37ec3479f7f';
+const OOT_OVERLAY_SHA1 = '1d43ddc99bd7bb0610a3204fbd6dbfbe4fcaf73e';
+const isCuratedPlace = (p) => p.id.startsWith('curated/');
 const KINDS = ['DINNER', 'DRINKS', 'PARKING'];
 const AMENITIES = {
   DINNER: ['restaurant', 'cafe', 'fast_food', 'food_court'],
@@ -16,6 +19,13 @@ const AMENITIES = {
   PARKING: ['parking'],
 };
 const feed = JSON.parse(fs.readFileSync(FEED, 'utf8'));
+const GR_BBOX = [42.85, -85.82, 43.08, -85.48];
+const inGrBox = (p) => p.lat >= GR_BBOX[0] && p.lat <= GR_BBOX[2] && p.lon >= GR_BBOX[1] && p.lon <= GR_BBOX[3];
+const CITY_IDS = ['wayland-gun-lake', 'holland', 'mt-pleasant-soaring-eagle', 'new-buffalo-four-winds', 'lowell', 'saugatuck', 'battle-creek-firekeepers', 'allendale-gvsu', 'fennville-crane-orchards', 'zeeland'];
+const { distanceM } = (() => {
+  const toRad = (d) => (d * Math.PI) / 180;
+  return { distanceM: (a1, o1, a2, o2) => { const x = Math.sin(toRad(a2 - a1) / 2) ** 2 + Math.cos(toRad(a1)) * Math.cos(toRad(a2)) * Math.sin(toRad(o2 - o1) / 2) ** 2; return 2 * 6371000 * Math.asin(Math.sqrt(x)); } };
+})();
 const decimals = (n) => { const s = String(n); const i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; };
 
 test('envelope', () => {
@@ -26,8 +36,8 @@ test('envelope', () => {
   assert.equal(feed.attribution, 'Place data \u00a9 OpenStreetMap contributors (ODbL)');
   assert.equal(feed.attributionUrl, 'https://www.openstreetmap.org/copyright');
   assert.match(feed.source, /^https:\/\/.+\/api\/interpreter$/);
-  assert.deepEqual(feed.bbox, [42.85, -85.82, 43.08, -85.48]);
-  assert.deepEqual(Object.keys(feed), ['schemaVersion', 'generatedAt', 'attribution', 'attributionUrl', 'source', 'bbox', 'counts', 'places']);
+  assert.deepEqual(feed.bbox, GR_BBOX);
+  assert.deepEqual(Object.keys(feed), ['schemaVersion', 'generatedAt', 'attribution', 'attributionUrl', 'source', 'bbox', 'coverage', 'counts', 'places']);
 });
 
 test('counts match places and every category is non-empty', () => {
@@ -49,13 +59,14 @@ test('every place has the required fields and sane values', () => {
     assert.deepEqual(Object.keys(p).slice(0, keys.length), keys, p.id);
     assert.ok([0, CURATED.length].includes(Object.keys(p).length - keys.length), p.id + ' has all or none of the curated fields');
     if (Object.keys(p).length > keys.length) assert.deepEqual(Object.keys(p).slice(keys.length), CURATED, p.id);
-    assert.match(p.id, /^(node|way|relation)\/\d+$/);
+    assert.match(p.id, /^((node|way|relation)\/\d+|curated\/[a-z0-9-]+\/[a-z0-9-]+)$/);
+    if (isCuratedPlace(p)) assert.equal(Object.keys(p).length, keys.length + CURATED.length, p.id + ' curated places carry all four curated fields');
     assert.equal(typeof p.name, 'string');
     assert.ok(p.name.trim().length > 0, p.id + ' name');
     assert.ok(KINDS.includes(p.kind), p.id + ' kind');
     assert.ok(AMENITIES[p.kind].includes(p.amenity), p.id + ' amenity ' + p.amenity + ' for ' + p.kind);
     assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lon), p.id + ' coords');
-    assert.ok(p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= e, p.id + ' inside bbox');
+    assert.ok((p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= e) || feed.coverage.some((c) => c.rings.some((r) => distanceM(p.lat, p.lon, r.lat, r.lon) <= r.radiusM)), p.id + ' inside the GR bbox or a coverage ring');
     assert.ok(decimals(p.lat) <= 6 && decimals(p.lon) <= 6, p.id + ' max 6 decimals');
     for (const k of ['openingHours', 'phone', 'website', 'cuisine', 'address']) {
       assert.ok(p[k] === null || (typeof p[k] === 'string' && p[k].trim() === p[k] && p[k].length > 0), p.id + ' ' + k);
@@ -77,6 +88,7 @@ test('no duplicate ids and a deterministic order (kind, name, id)', () => {
 });
 
 test('size stays small enough for a phone (under 600 KB raw)', () => {
+  assert.ok(feed.places.length < 2500);
   assert.ok(fs.statSync(FEED).size < 600 * 1024);
 });
 
@@ -84,6 +96,7 @@ test('refresh helpers: toPlace / buildAddress / buildFeed', async () => {
   const { toPlace, buildAddress, buildFeed, buildQuery, BBOX } = await import('./refresh-places-gr.mjs');
   assert.match(buildQuery(), /\[out:json\].*out center tags;$/);
   assert.deepEqual(BBOX, feed.bbox);
+  assert.match(buildQuery(BBOX), /nwr\["amenity"="parking"\]\(42\.85,-85\.82,43\.08,-85\.48\)/);
 
   assert.equal(buildAddress({ 'addr:housenumber': '235', 'addr:street': 'Cesar E. Chavez Ave SW', 'addr:city': 'Grand Rapids', 'addr:state': 'MI' }),
     '235 Cesar E. Chavez Ave SW, Grand Rapids, MI');
@@ -115,6 +128,8 @@ test('refresh helpers: toPlace / buildAddress / buildFeed', async () => {
 const crypto = require('crypto');
 const overlayRaw = fs.readFileSync(OVERLAY);
 const overlay = JSON.parse(overlayRaw.toString('utf8'));
+const ootRaw = fs.readFileSync(OOT_OVERLAY);
+const ootOverlay = JSON.parse(ootRaw.toString('utf8'));
 const byId = new Map(feed.places.map((p) => [p.id, p]));
 
 test('overlay file is intact and well-formed (54 entries: 40 DINNER, 14 DRINKS)', () => {
@@ -136,17 +151,22 @@ test('overlay file is intact and well-formed (54 entries: 40 DINNER, 14 DRINKS)'
   assert.equal(kinds.filter((k) => k === 'DRINKS').length, 14);
 });
 
-test('places-gr.json stays schemaVersion 1 with 926 places and ODbL attribution after the merge', () => {
+test('places-gr.json stays schemaVersion 1; the Grand Rapids box keeps its 926 places and ODbL attribution after the merge', () => {
   assert.equal(feed.schemaVersion, 1);
-  assert.equal(feed.places.length, 926);
-  assert.deepEqual(feed.counts, { total: 926, dinner: 718, drinks: 92, parking: 116 });
+  const gr = feed.places.filter(inGrBox);
+  assert.equal(gr.length, 926, 'Grand Rapids metro box is unchanged');
+  assert.deepEqual({ dinner: gr.filter((p) => p.kind === 'DINNER').length, drinks: gr.filter((p) => p.kind === 'DRINKS').length, parking: gr.filter((p) => p.kind === 'PARKING').length }, { dinner: 718, drinks: 92, parking: 116 });
+  assert.equal(feed.places.length, 1801);
+  assert.deepEqual(feed.counts, { total: 1801, dinner: 1129, drinks: 141, parking: 531 });
   assert.match(feed.attribution, /OpenStreetMap contributors \(ODbL\)/);
   assert.equal(feed.attributionUrl, 'https://www.openstreetmap.org/copyright');
 });
 
-test('exactly 54 places carry curated fields, matching the overlay by exact id (0 unmatched)', () => {
+test('85 places carry curated fields (54 Grand Rapids + 31 out-of-town); the 54 match the Grand Rapids overlay by exact id (0 unmatched)', () => {
   const curated = feed.places.filter((p) => 'summary' in p || 'knownFor' in p || 'curatedSource' in p || 'curatedAt' in p);
-  assert.equal(curated.length, 54);
+  assert.equal(curated.length, 85);
+  assert.equal(curated.filter((p) => p.knownFor && p.summary).length, 85);
+  assert.equal(curated.filter(inGrBox).length, 54, 'all 54 Grand Rapids curated entries intact');
   const unmatched = overlay.entries.filter((e) => !byId.has(e.id));
   assert.equal(unmatched.length, 0);
   for (const e of overlay.entries) {
@@ -155,21 +175,29 @@ test('exactly 54 places carry curated fields, matching the overlay by exact id (
     for (const k of CURATED) assert.deepEqual(p[k], e[k], e.id + ' ' + k);
     assert.ok(p.kind === 'DINNER' || p.kind === 'DRINKS', e.id + ' curated places are dinner or drinks');
   }
-  assert.equal(curated.filter((p) => p.kind === 'DINNER').length, 40);
-  assert.equal(curated.filter((p) => p.kind === 'DRINKS').length, 14);
+  const grCurated = curated.filter(inGrBox);
+  assert.equal(grCurated.filter((p) => p.kind === 'DINNER').length, 40);
+  assert.equal(grCurated.filter((p) => p.kind === 'DRINKS').length, 14);
 });
 
 test('regenerating from the un-curated feed reproduces places-gr.json byte for byte (merge is deterministic and idempotent)', async () => {
   const { mergeCurated, serialize, parseOverlay } = await import('./refresh-places-gr.mjs');
-  const stripped = { ...feed, places: feed.places.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED.includes(k)))) };
+  const { mergeAllCurated, parseOutOfTownOverlay } = await import('./refresh-places-gr.mjs');
+  const stripped = { ...feed, places: feed.places.filter((p) => !isCuratedPlace(p)).map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED.includes(k)))) };
   assert.ok(stripped.places.every((p) => Object.keys(p).length === 11), 'base places have exactly the 11 original fields');
   const entries = parseOverlay(overlay);
-  const once = mergeCurated(stripped, entries);
-  assert.equal(once.matched, 54);
+  const oot = parseOutOfTownOverlay(ootOverlay);
+  const warnings = [];
+  const once = mergeAllCurated(stripped, entries, oot, (m) => warnings.push(m));
+  assert.equal(once.curatedTotal, 85);
+  assert.equal(once.matched, 76);
+  assert.equal(once.added, 9);
   assert.deepEqual(once.missing, []);
-  assert.deepEqual(once.byKind, { DINNER: 40, DRINKS: 14 });
+  assert.deepEqual(once.byKind, { DINNER: 53, DRINKS: 23 });
   assert.equal(serialize(once.feed), fs.readFileSync(FEED, 'utf8'));
-  assert.equal(serialize(mergeCurated(once.feed, entries).feed), serialize(once.feed), 'second merge changes nothing');
+  assert.equal(serialize(mergeAllCurated(once.feed, entries, oot).feed), serialize(once.feed), 'second merge changes nothing');
+  assert.equal(serialize(mergeAllCurated(mergeAllCurated(once.feed, entries, oot).feed, entries, oot).feed), serialize(once.feed), 'third too');
+  assert.ok(warnings.every((w) => /^name mismatch/.test(w)), 'only name-spelling warnings (merged by id)');
 });
 
 test('merge preserves curated fields across an Overpass refresh and leaves other places untouched', async () => {
@@ -223,15 +251,174 @@ test('--merge-only is deterministic, offline, and leaves the overlay file untouc
   const os = require('os');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'places-merge-'));
   const out = path.join(tmp, 'places-gr.json');
-  const stripped = { ...feed, places: feed.places.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED.includes(k)))) };
+  const stripped = { ...feed, places: feed.places.filter((p) => !isCuratedPlace(p)).map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !CURATED.includes(k)))) };
   const { serialize } = await import('./refresh-places-gr.mjs');
   fs.writeFileSync(out, serialize(stripped));
   const before = crypto.createHash('sha1').update(fs.readFileSync(OVERLAY)).digest('hex');
+  const ootBefore = crypto.createHash('sha1').update(fs.readFileSync(OOT_OVERLAY)).digest('hex');
   const run = () => execFileSync(process.execPath, [path.join(__dirname, 'refresh-places-gr.mjs'), '--merge-only', '--out', out], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   run();
   assert.equal(fs.readFileSync(out, 'utf8'), fs.readFileSync(FEED, 'utf8'));
   run();
   assert.equal(fs.readFileSync(out, 'utf8'), fs.readFileSync(FEED, 'utf8'), 'second run identical');
   assert.equal(crypto.createHash('sha1').update(fs.readFileSync(OVERLAY)).digest('hex'), before, 'overlay unchanged');
+  assert.equal(crypto.createHash('sha1').update(fs.readFileSync(OOT_OVERLAY)).digest('hex'), ootBefore, 'out-of-town overlay unchanged');
   fs.rmSync(tmp, { recursive: true });
+});
+
+// ---- Out-of-town coverage rings (10 venue cities) ----
+const CITY_COUNTS = {
+  'wayland-gun-lake': { total: 49, dinner: 15, drinks: 2, parking: 32 },
+  'holland': { total: 221, dinner: 134, drinks: 10, parking: 77 },
+  'mt-pleasant-soaring-eagle': { total: 165, dinner: 90, drinks: 8, parking: 67 },
+  'new-buffalo-four-winds': { total: 50, dinner: 18, drinks: 2, parking: 30 },
+  'lowell': { total: 40, dinner: 8, drinks: 1, parking: 31 },
+  'saugatuck': { total: 83, dinner: 33, drinks: 18, parking: 32 },
+  'battle-creek-firekeepers': { total: 118, dinner: 66, drinks: 5, parking: 47 },
+  'allendale-gvsu': { total: 64, dinner: 28, drinks: 2, parking: 34 },
+  'fennville-crane-orchards': { total: 33, dinner: 3, drinks: 0, parking: 30 },
+  'zeeland': { total: 52, dinner: 16, drinks: 1, parking: 35 },
+};
+
+test('coverage envelope lists the 10 out-of-town cities and matches the script', async () => {
+  const { COVERAGE } = await import('./refresh-places-gr.mjs');
+  assert.deepEqual(feed.coverage, COVERAGE, 'feed envelope equals the script definition');
+  assert.deepEqual(feed.coverage.map((c) => c.id), CITY_IDS);
+  for (const c of feed.coverage) {
+    assert.ok(c.name && c.rings.length >= 1, c.id);
+    for (const r of c.rings) {
+      assert.ok(typeof r.name === 'string' && r.name.length > 0, c.id + ' ring name');
+      assert.ok(r.lat > 41 && r.lat < 46 && r.lon > -88 && r.lon < -82, c.id + ' ring is in Michigan');
+      assert.ok(r.radiusM >= 2500 && r.radiusM <= 5000, c.id + ' radius 2.5-5 km');
+    }
+  }
+});
+
+test('every one of the 10 out-of-town cities has real dinner and parking coverage (exact per-city counts)', async () => {
+  const { cityCounts } = await import('./refresh-places-gr.mjs');
+  const got = Object.fromEntries(cityCounts(feed.places, feed.coverage).map(({ id, ...n }) => [id, n]));
+  assert.deepEqual(got, CITY_COUNTS);
+  for (const id of CITY_IDS) {
+    assert.ok(got[id].dinner >= 1 && got[id].parking >= 1, id + ' has dinner and parking');
+    assert.equal(got[id].total, got[id].dinner + got[id].drinks + got[id].parking, id);
+  }
+});
+
+test('out-of-town places never duplicate a Grand Rapids place and only add unnamed lots up to the cap', async () => {
+  const { ANON_PARKING_CAP, cityCounts } = await import('./refresh-places-gr.mjs');
+  assert.equal(new Set(feed.places.map((p) => p.id)).size, feed.places.length);
+  const outside = feed.places.filter((p) => !inGrBox(p));
+  assert.equal(outside.length, feed.places.length - 926);
+  assert.equal(outside.filter((p) => CURATED.some((k) => k in p)).length, 31, 'exactly the 31 out-of-town curated spots carry curated fields outside Grand Rapids');
+  for (const c of feed.coverage) {
+    const anon = feed.places.filter((p) => p.kind === 'PARKING' && /^(Public parking|Parking lot)$/.test(p.name) && c.rings.some((r) => distanceM(p.lat, p.lon, r.lat, r.lon) <= r.radiusM));
+    assert.ok(anon.length <= ANON_PARKING_CAP * 4, c.id + ' unnamed lots stay bounded');
+  }
+  assert.equal(cityCounts(feed.places, feed.coverage).length, 10);
+});
+
+test('ring helpers: anonymous lots, selectRingPlaces cap, distance, rings-only base wins', async () => {
+  const { toPlace, selectRingPlaces, distanceM: dm, inCity, buildFeed, buildRingQuery, cityCounts, withCoverage } = await import('./refresh-places-gr.mjs');
+  const lot = (id, lat, lon, tags = {}) => ({ type: 'way', id, center: { lat, lon }, tags: { amenity: 'parking', ...tags } });
+  assert.equal(toPlace(lot(1, 42.6, -85.6)), null, 'GR rule drops a bare unnamed lot');
+  assert.equal(toPlace(lot(1, 42.6, -85.6), { anonParking: true }).name, 'Public parking');
+  assert.equal(toPlace(lot(2, 42.6, -85.6, { parking: 'surface' }), { anonParking: true }).name, 'Parking lot');
+  assert.equal(toPlace(lot(3, 42.6, -85.6, { parking: 'street_side' }), { anonParking: true }), null, 'street side stays out');
+  assert.equal(toPlace(lot(4, 42.6, -85.6, { access: 'private' }), { anonParking: true }), null, 'private stays out');
+
+  const city = { id: 't', name: 'T', rings: [{ name: 'r', lat: 42.6, lon: -85.6, radiusM: 3000 }] };
+  assert.ok(Math.abs(dm(42.6, -85.6, 42.627, -85.6) - 3002) < 10, 'about 3 km per 0.027 deg lat');
+  const els = [];
+  for (let i = 0; i < 50; i++) els.push(lot(100 + i, 42.6 + i * 0.0004, -85.6)); // 50 anonymous lots, i=0 nearest
+  els.push(lot(900, 42.6, -85.6, { name: 'City Ramp' }));
+  els.push({ type: 'node', id: 901, lat: 42.601, lon: -85.6, tags: { amenity: 'restaurant', name: 'In' } });
+  els.push({ type: 'node', id: 902, lat: 42.7, lon: -85.6, tags: { amenity: 'restaurant', name: 'Out of ring' } });
+  const picked = selectRingPlaces(els, city, 5);
+  assert.equal(picked.length, 5 + 2, '5 nearest anonymous + named lot + in-ring restaurant');
+  assert.ok(picked.every((p) => inCity(p, city)));
+  assert.ok(!picked.some((p) => p.id === 'node/902'));
+  assert.deepEqual(picked.filter((p) => p.name === 'Public parking').map((p) => p.id), ['way/100', 'way/101', 'way/102', 'way/103', 'way/104']);
+
+  // rings-only: base places win and a second run adds nothing
+  const base = buildFeed([], 'https://example.test/api/interpreter', new Date('2026-12-12T20:00:00Z'), picked);
+  const again = buildFeed([], 'https://example.test/api/interpreter', new Date('2026-12-12T20:00:00Z'), [...picked, ...picked]);
+  assert.deepEqual(again.places, base.places);
+  assert.deepEqual(base.counts, { total: 7, dinner: 1, drinks: 0, parking: 6 });
+  assert.deepEqual(cityCounts(base.places, [city]), [{ id: 't', total: 7, dinner: 1, drinks: 0, parking: 6 }]);
+  assert.match(buildRingQuery(city.rings), /\(around:3000,42\.6,-85\.6\)/);
+  assert.deepEqual(Object.keys(withCoverage({ a: 1, bbox: [], counts: {} })), ['a', 'bbox', 'coverage', 'counts']);
+});
+
+// ---- Out-of-town curated overlay (Pepper's 31 verified spots) ----
+const CITY_OF = { 'Wayland': 'wayland-gun-lake', 'Holland': 'holland', 'Mt. Pleasant': 'mt-pleasant-soaring-eagle', 'New Buffalo': 'new-buffalo-four-winds', 'Lowell': 'lowell', 'Saugatuck': 'saugatuck', 'Battle Creek': 'battle-creek-firekeepers', 'Allendale': 'allendale-gvsu', 'Fennville': 'fennville-crane-orchards', 'Zeeland': 'zeeland' };
+
+test('out-of-town overlay is committed verbatim: 31 entries across all 10 cities (20 OSM ids, 11 curated/ ids; 2 of those are existing OSM places)', () => {
+  assert.equal(crypto.createHash('sha1').update(ootRaw).digest('hex'), OOT_OVERLAY_SHA1);
+  assert.equal(ootOverlay.schemaVersion, 1);
+  assert.equal(ootOverlay.entries.length, 31);
+  assert.equal(new Set(ootOverlay.entries.map((e) => e.id)).size, 31);
+  assert.equal(ootOverlay.entries.filter((e) => e.id.startsWith('curated/')).length, 11);
+  assert.deepEqual([...new Set(ootOverlay.entries.map((e) => CITY_OF[e.city]))].sort(), [...CITY_IDS].sort(), 'every city has curated spots');
+  const grIds = new Set(overlay.entries.map((e) => e.id));
+  assert.ok(ootOverlay.entries.every((e) => !grIds.has(e.id)), 'no overlap with the Grand Rapids overlay');
+});
+
+test('all 31 out-of-town curated entries are in the feed with their curated fields (22 on OSM places, 9 added)', async () => {
+  const { CURATED_ALIASES } = await import('./refresh-places-gr.mjs');
+  assert.deepEqual(CURATED_ALIASES, { 'curated/allendale/main-st-pub-allendale': 'way/555303914', 'curated/battle-creek/territorial-brewing-company': 'way/758205756' });
+  let added = 0;
+  for (const e of ootOverlay.entries) {
+    const id = CURATED_ALIASES[e.id] || e.id;
+    const p = byId.get(id);
+    assert.ok(p, id + ' is in the feed');
+    for (const k of CURATED) assert.deepEqual(p[k], e[k], id + ' ' + k);
+    assert.ok(!('mergeNote' in p) && !('city' in p) && !('nearVenue' in p), id + ' optional overlay metadata is not copied');
+    if (id.startsWith('curated/')) {
+      added++;
+      assert.deepEqual(Object.keys(p), ['id', 'name', 'lat', 'lon', 'kind', 'amenity', 'openingHours', 'phone', 'website', 'cuisine', 'address', ...CURATED], id + ' standard place shape');
+      assert.deepEqual([p.name, p.lat, p.lon, p.kind, p.amenity, p.website, p.address], [e.name, e.lat, e.lon, e.kind, e.amenity, e.website, e.address]);
+      assert.deepEqual([p.openingHours, p.phone, p.cuisine], [null, null, null]);
+      const c = feed.coverage.find((x) => x.id === CITY_OF[e.city]);
+      assert.ok(c.rings.some((r) => distanceM(p.lat, p.lon, r.lat, r.lon) <= r.radiusM), id + ' lies inside its city rings');
+    }
+  }
+  assert.equal(added, 9);
+  assert.equal(feed.places.filter(isCuratedPlace).length, 9);
+});
+
+test('curated/ places never duplicate an OSM place (same name within 150 m)', () => {
+  const norm = (n) => n.toLowerCase().split(' - ')[0].replace(/\bstreet\b/g, 'st').replace(/[^a-z0-9]/g, '');
+  for (const c of feed.places.filter(isCuratedPlace)) {
+    for (const p of feed.places) {
+      if (isCuratedPlace(p) || p.kind === 'PARKING') continue;
+      if (distanceM(c.lat, c.lon, p.lat, p.lon) < 150) assert.notEqual(norm(c.name), norm(p.name), c.id + ' duplicates ' + p.id);
+    }
+  }
+});
+
+test('parseOutOfTownOverlay and mergeAllCurated: validation, idempotency, stale curated/ places dropped', async () => {
+  const { parseOutOfTownOverlay, mergeAllCurated, buildFeed } = await import('./refresh-places-gr.mjs');
+  const base = { id: 'curated/x/y', name: 'N', kind: 'DINNER', amenity: 'restaurant', lat: 42.9, lon: -85.6, address: '1 Main St', website: 'https://x.test', summary: 'S', knownFor: [{ item: 'i', note: 'n' }], curatedSource: 'https://x.test', curatedAt: '2026-12-12' };
+  const wrap = (e) => ({ schemaVersion: 1, entries: [e] });
+  assert.equal(parseOutOfTownOverlay(wrap(base)).length, 1);
+  assert.throws(() => parseOutOfTownOverlay({ schemaVersion: 2, entries: [] }), /schemaVersion/);
+  assert.throws(() => parseOutOfTownOverlay({ schemaVersion: 1, entries: [base, base] }), /duplicate/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, id: 'Curated/X' })), /bad id/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, kind: 'PARKING' })), /kind/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, amenity: 'pub' })), /amenity/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, lat: null })), /lat\/lon/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, address: '' })), /address/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, website: 'ftp://x' })), /website/);
+  assert.throws(() => parseOutOfTownOverlay(wrap({ ...base, knownFor: [] })), /knownFor/);
+
+  const feed0 = buildFeed([{ type: 'node', id: 1, lat: 42.9, lon: -85.6, tags: { amenity: 'bar', name: 'Zed Bar' } }], 'https://example.test/api/interpreter', new Date('2026-12-12T20:00:00Z'));
+  const osmEntry = { id: 'node/1', name: 'Zed Bar', summary: 'Z', knownFor: [{ item: 'a', note: 'b' }], curatedSource: 'https://z.test', curatedAt: '2026-12-12' };
+  const entries = parseOutOfTownOverlay({ schemaVersion: 1, entries: [osmEntry, base] });
+  const once = mergeAllCurated(feed0, [], entries);
+  assert.deepEqual([once.matched, once.added, once.curatedTotal], [1, 1, 2]);
+  assert.deepEqual(once.feed.counts, { total: 2, dinner: 1, drinks: 1, parking: 0 });
+  assert.equal(JSON.stringify(mergeAllCurated(once.feed, [], entries).feed), JSON.stringify(once.feed));
+  const dropped = mergeAllCurated(once.feed, [], entries.slice(0, 1));
+  assert.deepEqual(dropped.feed.places.map((p) => p.id), ['node/1'], 'a curated/ place removed from the overlay disappears');
+  assert.throws(() => mergeAllCurated(feed0, [osmEntry], entries), /overlap/);
 });
