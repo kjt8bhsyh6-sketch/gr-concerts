@@ -1,0 +1,1333 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12",
+  "sourceFeed": "https://grhappenings.com/places-gr.json",
+  "entries": [
+    {
+      "id": "way/317417950",
+      "name": "Brewery Vivant",
+      "summary": "Belgian-inspired brewery and from-scratch European kitchen in a historic East Hills chapel since 2010, billed as America's first LEED-certified brewery.",
+      "knownFor": [
+        {
+          "item": "Duck Nachos",
+          "note": "Duck confit, Brie cream, tomatoes, caramelized onions, scallions, duck cracklin, and lemon zest"
+        },
+        {
+          "item": "Beer Cheese",
+          "note": "Herbs, rotating draft beers, and fried soft pretzels"
+        },
+        {
+          "item": "Vivant Burger",
+          "note": "Half-pound local beef blend"
+        },
+        {
+          "item": "Mushroom Bourguignon",
+          "note": "A hearty stew of King Trumpet, Oyster, and Alba mushrooms over creamy mashed potatoes"
+        }
+      ],
+      "curatedSource": "https://breweryvivant.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/11931765897",
+      "name": "K-ROK Korean BBQ & Karaoke",
+      "summary": "Downtown Korean BBQ and karaoke soju cocktail bar serving Korean food the way 'your Korean Mama (Oma) makes it,' including an all-you-can-eat menu.",
+      "knownFor": [
+        {
+          "item": "Galbi",
+          "note": "Korean short ribs"
+        },
+        {
+          "item": "Japchae",
+          "note": "Sweet potato noodle stir-fry"
+        },
+        {
+          "item": "Buldak",
+          "note": "Spicy chicken & cheese"
+        },
+        {
+          "item": "Lapokee",
+          "note": "Spicy rice cake and ramen stir-fry"
+        },
+        {
+          "item": "K-Rok Chicken",
+          "note": "Medium spicy, slightly sweet/crispy"
+        }
+      ],
+      "curatedSource": "https://krokgr.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9786993591",
+      "name": "Hopcat",
+      "summary": "The original HopCat, serving local beer and burgers on Ionia since 2008, steps from Van Andel Arena and GLC Live at 20 Monroe.",
+      "knownFor": [
+        {
+          "item": "Meathead Pizza Rolls",
+          "note": "Pepperoni, Italian sausage, applewood-smoked bacon, mozzarella & our secret spice blend rolled up & fried crispy in a wonton"
+        },
+        {
+          "item": "Mama Mia Dip",
+          "note": "Garlic & herb Boursin nestled in house-made marinara with a pesto drizzle"
+        },
+        {
+          "item": "Crispy Brussels",
+          "note": "Fried brussel sprouts with shaved parmesan, haystack onions, balsamic glaze & garlic aioli"
+        },
+        {
+          "item": "App Sampler",
+          "note": "Pretzel Nuggz, boneless wings, Space Curds & elote queso"
+        }
+      ],
+      "curatedSource": "https://www.hopcat.com/grand-rapids/food",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9187952017",
+      "name": "ATO Sushi",
+      "summary": "Family-owned sushi spot blending Korean and Japanese cuisine ('Ato' means gift in Korean); seating is first come, first served, with daily lunch specials.",
+      "knownFor": [
+        {
+          "item": "Green River Roll",
+          "note": "Eel, avocado, and cucumber roll with seaweed powder and eel sauce on top"
+        },
+        {
+          "item": "Alaska Roll",
+          "note": "Salmon, Avocado, Cucumber"
+        },
+        {
+          "item": "Special California Roll",
+          "note": "Crab salad & avocado roll"
+        }
+      ],
+      "curatedSource": "https://www.atosushigr.com/menu-1",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/11462742601",
+      "name": "Testa Rossa Pizzeria",
+      "summary": "Neighborhood Italian joint on Wealthy Street, opened summer 2023, serving crispy-crust New Haven-style pizza, pasta, sandwiches, and desserts.",
+      "knownFor": [
+        {
+          "item": "Burrata Fritta",
+          "note": "Burrata balls filled with our fall pesto, breaded and fried"
+        },
+        {
+          "item": "Calamari Fritti",
+          "note": "Flash fried squid, homemade spicy marinara"
+        },
+        {
+          "item": "Bocce Balls",
+          "note": "A giant meatball with marinara and parm"
+        },
+        {
+          "item": "Arancini",
+          "note": "A butternut squash risotto ball stuffed with Burrata"
+        }
+      ],
+      "curatedSource": "https://testarossagr.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/317022930",
+      "name": "Hancock",
+      "summary": "Nashville hot chicken and made-from-scratch picnic sides in a remodeled historic space: 'Nashville Heat meets Michigan Neat.'",
+      "knownFor": [
+        {
+          "item": "Fried Chicken Sandwich",
+          "note": "Country fried chicken tenders, mayo, iceberg, american cheese, b&b pickles, golden bun"
+        },
+        {
+          "item": "Loaded Fries",
+          "note": "Waffle fries, cheese sauce, chicken tender, bacon, hot ranch, scallions"
+        },
+        {
+          "item": "Jalapeño Cheddar Cornbread",
+          "note": "Served with honey butter"
+        },
+        {
+          "item": "Pimento Cheese Dip",
+          "note": "Served with saltines"
+        }
+      ],
+      "curatedSource": "https://www.hancockgr.com/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/275441300",
+      "name": "The Electric Cheetah",
+      "summary": "Wealthy Street neighborhood favorite known for its root beer selection, famous mac and cheese, and hearty meals made with love.",
+      "knownFor": [
+        {
+          "item": "Hot Goat Blast",
+          "note": "Goat & cream cheese, Peppadew peppers, toasted garlic, spinach"
+        },
+        {
+          "item": "The Peter Pooter",
+          "note": "Crisp fried Brussels sprouts tossed with hot honey mustard cream"
+        },
+        {
+          "item": "Shorsey Fries",
+          "note": "Poutine! Fries, veal gravy, cheese curds, chives"
+        },
+        {
+          "item": "Holy Macaroni!",
+          "note": "Choose between yellow or white mac sauce for any specialty mac"
+        }
+      ],
+      "curatedSource": "https://www.electriccheetah.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9353709339",
+      "name": "Global Street Food - Roam",
+      "summary": "Eclectic little spot serving global street food, with power-packed plates and paratha wraps inspired by cuisines from around the world.",
+      "knownFor": [
+        {
+          "item": "Smoky Havana",
+          "note": "Paratha, mojo braised jerk chicken, onions, cilantro, pico de gallo, & queso fresco"
+        },
+        {
+          "item": "Seoul Street",
+          "note": "Paratha bread, teriyaki pork, kimchi, & pickled daikon"
+        },
+        {
+          "item": "Baja Bliss",
+          "note": "Paratha bread, potato chips & panko fried cod, cilantro lime aioli"
+        }
+      ],
+      "curatedSource": "https://roambysanchez.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/162918597",
+      "name": "The B.O.B.",
+      "summary": "Downtown entertainment complex with restaurants, Bobarino's, Dr. Grins Comedy Club, and BOB's Brewery, which serves a barbecue menu.",
+      "knownFor": [
+        {
+          "item": "Smoked Wings",
+          "note": "8 house smoked wings, flash fried"
+        },
+        {
+          "item": "Pimento Cheese Dip",
+          "note": "Housemade cheese dip, pickled red onions, served with bob's brewery spent grain crackers"
+        },
+        {
+          "item": "Buffalo Chicken Egg Rolls",
+          "note": "House smoked chicken, cheese blend, buffalo sauce"
+        },
+        {
+          "item": "Crispy Truffle Brussels",
+          "note": "Crispy brussels sprouts tossed in truffle salt, chopped bacon, drizzled with hot honey"
+        }
+      ],
+      "curatedSource": "https://www.thebob.com/brewery/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/12769370312",
+      "name": "Brick & Porter",
+      "summary": "Monroe Center restaurant and bar that's 'big fans of porter beers, it's in our name,' serving pub appetizers, entrees, and dinner specials.",
+      "knownFor": [
+        {
+          "item": "Greek Fries",
+          "note": "Crispy, beer battered fries smothered in tangy goat cheese and lemon garlic butter"
+        },
+        {
+          "item": "Chili Cheese fries",
+          "note": "Crispy, beer-battered fries loaded with our signature cheese sauce"
+        },
+        {
+          "item": "Parmesan Garlic Shrimp",
+          "note": "Crispy fried shrimp, tossed in a savory parmesan garlic sauce"
+        },
+        {
+          "item": "Garlic Breaded Cheese Curds",
+          "note": "Breaded garlic herb white cheddar cheese curds served with marinara"
+        }
+      ],
+      "curatedSource": "https://www.brickandportergr.com/grand-rapids-downtown-brick-and-porter-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/2685516808",
+      "name": "Bangkok Taste Cuisine",
+      "summary": "Family-owned Thai restaurant committed to serving quality Thai food, with dine-in, curbside pickup, and delivery.",
+      "knownFor": [
+        {
+          "item": "Chicken Satay",
+          "note": "Marinated chicken on a skewer, served with peanut sauce"
+        },
+        {
+          "item": "Crispy Tofu (Tod Hoo Tod)",
+          "note": "Freshly fried tofu served with cucumber sauce topped with crushed peanuts"
+        },
+        {
+          "item": "Thai Chicken Wings",
+          "note": "Crispy Thai seasoned wings served with sweet wing sauce"
+        },
+        {
+          "item": "Crab Rangoon",
+          "note": "Crispy wonton filled with imitation crabmeat and cream cheese"
+        }
+      ],
+      "curatedSource": "https://grbangkoktastecuisine.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/2724708879",
+      "name": "The Garage Bar",
+      "summary": "Monroe North bar and grill making real food from fresh ingredients; it likes to say it 'runs a good party.'",
+      "knownFor": [
+        {
+          "item": "Garage Fries",
+          "note": "Fresh-cut fries, cheese sauce, thick-cut bacon, diced tomatoes, jalapenos, scallions"
+        },
+        {
+          "item": "Pub Caps",
+          "note": "Hemi-sized 'shrooms, hand-battered deep fried, ranch"
+        },
+        {
+          "item": "Squeaky Wheels",
+          "note": "White cheddar curd, hand-battered, deep fried, ranch"
+        },
+        {
+          "item": "Roadhouse French Onion",
+          "note": "Classic French onion soup, Brisket, house crouton"
+        }
+      ],
+      "curatedSource": "https://www.garagebargr.com/grand-rapids-monroe-north-district-garage-bar-grand-rapids-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/5716038022",
+      "name": "Rezervoir Lounge",
+      "summary": "Creston neighborhood lounge with a Cajun- and Creole-spiced menu of fritters, hush puppies, and wings: 'Where Flavor Meets Fun in Grand Rapids!'",
+      "knownFor": [
+        {
+          "item": "Cajun Fritters",
+          "note": "Deep fried potato croquettes infused with andouille sausage, cheddar jack cheese, and green onion"
+        },
+        {
+          "item": "Cajun Candied Bacon",
+          "note": "A house-made sweet and spicy treat"
+        },
+        {
+          "item": "Hush Puppies",
+          "note": "Golden fried cornmeal bites packed with shrimp, andouille sausage, and Cajun spices"
+        },
+        {
+          "item": "Cauliflower Wings",
+          "note": "Tossed with a Creole dry rub and served with Rez sauce"
+        }
+      ],
+      "curatedSource": "https://rezlounge.com/grand-rapids-creston-rezervoir-lounge-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/302362767",
+      "name": "Vitale's Italian Restaurant",
+      "summary": "Leonard Street pizza restaurant with an extensive menu of salads, burgers, seafood, subs, pasta, and pizza.",
+      "knownFor": [
+        {
+          "item": "Cheesy Breadsticks",
+          "note": "Freshly baked breadsticks brushed with garlic butter, topped with mozzarella and Romano cheese"
+        },
+        {
+          "item": "Bruschetta",
+          "note": "Marinated diced tomatoes, sprinkled with parmesan and basil"
+        },
+        {
+          "item": "Potato Skins",
+          "note": "Crispy potato skins with bacon, scallions, Romano, and Colby cheese"
+        },
+        {
+          "item": "Vitale's Homemade Meatballs",
+          "note": "Vitale's hand-rolled meatballs"
+        }
+      ],
+      "curatedSource": "https://theoriginalvitales.com/grand-rapids-vitale-s-leonard-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/11462742599",
+      "name": "Mi Pueblito",
+      "summary": "Mexican restaurant whose story begins in a small hometown in Oaxaca, cooking recipes passed through generations of family tradition.",
+      "knownFor": [
+        {
+          "item": "Flautas",
+          "note": "4 shredded chicken flautas, topped with black beans, fresco cheese"
+        },
+        {
+          "item": "Gordita",
+          "note": "Served with beans, cheese, tomato, cilantro, onion, lettuce, and sour cream"
+        },
+        {
+          "item": "Pollo a la Plancha",
+          "note": "Grilled chicken served with lettuce, tomato, avocado, and sour cream"
+        },
+        {
+          "item": "Veggie Quesadilla",
+          "note": "Large flour tortilla with cheese, onion, tomato, cilantro, bell peppers, and sour cream"
+        }
+      ],
+      "curatedSource": "https://mipueblitogr.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/13060996402",
+      "name": "7 Monks Taproom",
+      "summary": "Craft beer taproom with a long rotating draft list of Michigan, American, and Belgian beers; current lineup per its live menu.",
+      "knownFor": [
+        {
+          "item": "Two Hearted",
+          "note": "Brewed with 100% Centennial hops"
+        },
+        {
+          "item": "Huma Lupa Licious",
+          "note": "Exceptionally bitter and piney"
+        },
+        {
+          "item": "Spruce Pilsner",
+          "note": "Imperial Pilsner, fermented with hand-picked blue spruce tips"
+        },
+        {
+          "item": "Tangerine Space Machine",
+          "note": "Huge tangerine nose, with a juicy full body mouthfeel"
+        }
+      ],
+      "curatedSource": "https://www.7monkstap.com/grand-rapids/menu-desktop/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/2685406063",
+      "name": "Cherie Inn",
+      "summary": "European-style café in the East Hills business district at 969 Cherry St. SE, billed as one of West Michigan's best kept secrets.",
+      "knownFor": [
+        {
+          "item": "Eggs Benedict",
+          "note": "2 Poached eggs atop shaved ham on an English muffin"
+        },
+        {
+          "item": "Crab Cake Benedict",
+          "note": "2 Poached eggs atop blue crab cakes on an English muffin"
+        },
+        {
+          "item": "Lumberperson",
+          "note": "3 buttermilk pancakes, 2 eggs (any style)"
+        },
+        {
+          "item": "Eggs Florentine",
+          "note": "2 Poached eggs atop a mound of fresh spinach, tomato slices & melted Swiss cheese"
+        }
+      ],
+      "curatedSource": "https://cherieinn.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/4835881924",
+      "name": "The Knickerbocker - New Holland Brewing",
+      "summary": "New Holland Brewing's second brewpub, 'The Knickerbocker,' on Bridge Street, with indoor and outdoor beer gardens.",
+      "knownFor": [
+        {
+          "item": "Pepperoni Pinwheels",
+          "note": "House specialty dough, mozzarella cheese, pepperoni, pizza sauce, chipotle ranch"
+        },
+        {
+          "item": "Hot Honey Pinwheels",
+          "note": "Tossed in garlic butter, topped with hot honey & parmesan seasoning"
+        },
+        {
+          "item": "Pretzels & Beer Cheese",
+          "note": "Three soft pretzel sticks, warm Full Circle beer cheese sauce"
+        },
+        {
+          "item": "Hog In A Hammock",
+          "note": "House kielbasa wrapped in puff pastry, maple bacon dijonaise, and everything spice"
+        }
+      ],
+      "curatedSource": "https://www.newhollandbrew.com/location/grand-rapids/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/1950977786",
+      "name": "Maru Sushi & Grill",
+      "summary": "Grand Rapids location of Maru Sushi & Grill, serving sushi rolls and sharing plates, with weekday lunch specials and happy hour.",
+      "knownFor": [
+        {
+          "item": "Crab Rangoon Dip",
+          "note": "Cream cheese, fried onion, sweet chili, scallion, wonton chips"
+        },
+        {
+          "item": "Gyoza",
+          "note": "Deep fried chicken dumplings, maru dressing"
+        },
+        {
+          "item": "Kimchi & Rice",
+          "note": "Kimchi, premium sushi rice, pickled cucumber"
+        },
+        {
+          "item": "Fried Tofu",
+          "note": "Sweet or spicy tofu, toasted sesame seeds"
+        }
+      ],
+      "curatedSource": "https://www.marusushi.com/location/grand-rapids/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/10671105286",
+      "name": "Fratelli's Kitchen & Bar",
+      "summary": "Italian kitchen and bar serving handcrafted pastas, pizza, and housemade favorites.",
+      "knownFor": [
+        {
+          "item": "Burrata al Pomodoro",
+          "note": "Warm cherry tomato sauce, burrata, basil"
+        },
+        {
+          "item": "Fritto Misto",
+          "note": "Calamari, shrimp, and peppers"
+        },
+        {
+          "item": "Diavolo Shrimp",
+          "note": "Breaded shrimp, tossed in calabrian aioli"
+        },
+        {
+          "item": "Antipasto Board",
+          "note": "Italian meats, cheeses, olives, nuts"
+        }
+      ],
+      "curatedSource": "https://fratellisgr.com/grand-rapids/dinner-menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/13343134201",
+      "name": "El Cerrito Cocina Mexicana",
+      "summary": "Family-focused Mexican restaurant in Eastown with hand-crafted margaritas made with Milagro Tequila Reposado and an extensive beer list.",
+      "knownFor": [
+        {
+          "item": "Garlic Asada Fries",
+          "note": "Garlic Parmesan fries, steak strips, queso"
+        },
+        {
+          "item": "Chorizo Con Queso",
+          "note": "Queso, mexican chorizo sausage, diced tomato"
+        },
+        {
+          "item": "Guacamole",
+          "note": "Hand made fresh, creamy avocado, jalapeño, garlic"
+        },
+        {
+          "item": "Nachos Borrachos",
+          "note": "Chorizo, steak, grilled chicken, beans"
+        }
+      ],
+      "curatedSource": "https://www.elcerritogr.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/505665994",
+      "name": "Schnitz Deli",
+      "summary": "Deli serving stacked classic sandwiches: Reubens, clubs, hoagies, and cheesesteaks on rye, sourdough, and pumpernickel.",
+      "knownFor": [
+        {
+          "item": "Schnitzel Ruben",
+          "note": "Corned beef, Swiss cheese, sauerkraut, & 1,000 island dressing on rye"
+        },
+        {
+          "item": "Brooklyn Ruben",
+          "note": "Pastrami, Swiss cheese, sauerkraut, & 1,000 island on pumpernickel"
+        },
+        {
+          "item": "Corned Beef Special",
+          "note": "Corned beef, Swiss cheese, coleslaw"
+        },
+        {
+          "item": "Hair of the (Mrs.) Dog",
+          "note": "Smoked ham, dill havarti, lettuce, tomato"
+        }
+      ],
+      "curatedSource": "https://schnitzdeli.com/menu/feedme/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9957437080",
+      "name": "Küsterer Brauhaus",
+      "summary": "Bavarian-style beer hall on Bridge Street (brauhaus, small winery, distiller tasting room, and deli) honoring a brewing tradition founded in 1847.",
+      "knownFor": [
+        {
+          "item": "German Pretzel",
+          "note": "Munich Bierhall style"
+        },
+        {
+          "item": "Bar Cheese",
+          "note": "With mild horseradish"
+        },
+        {
+          "item": "Döner Kebap",
+          "note": "German-Turkish treat, similar to a Gyro or a Schwarma"
+        },
+        {
+          "item": "\"Südtirol Art\" Pizza",
+          "note": "Bake fresh to order"
+        }
+      ],
+      "curatedSource": "https://grbrauhaus.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/8085886357",
+      "name": "Field & Fire Cafe",
+      "summary": "Bakery-café that began as a wood-fired oven bakery and still bakes in it daily, focused on long fermentation, organic breads, and local food.",
+      "knownFor": [
+        {
+          "item": "French Baguette",
+          "note": "Our wood fired, rustic baguettes levened with yeast"
+        },
+        {
+          "item": "Tordu",
+          "note": "Our baguette dough with a twist"
+        },
+        {
+          "item": "Levain",
+          "note": "A French sourdough made from the bakery's wild-yeast starter"
+        },
+        {
+          "item": "Herbed Green Olive Bread",
+          "note": "Fluffy on the inside with herbs de provence"
+        }
+      ],
+      "curatedSource": "https://fieldandfire.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/940733055",
+      "name": "Quinn & Tuite's",
+      "summary": "Irish pub with roots to 1984, named Grand Rapids' best neighborhood bar in 2014, pouring Guinness and over 90 Irish whiskeys.",
+      "knownFor": [
+        {
+          "item": "Guinness Nitro Draught",
+          "note": "Guinness is more than just a pint of the plain"
+        },
+        {
+          "item": "Irish Whiskeys",
+          "note": "Uisce Beatha, Irish Gaelic for 'Water of Life'"
+        },
+        {
+          "item": "Smithwick’s Irish Ale",
+          "note": "The 'w' may be silent, but the flavor isn't"
+        },
+        {
+          "item": "Magner’s Cider",
+          "note": "Known as Bulmers in Ireland"
+        }
+      ],
+      "curatedSource": "https://www.quinnandtuites.com/drinks",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/11075320556",
+      "name": "Sheshco Mediterranean Grill",
+      "summary": "Mediterranean and Middle Eastern grill pairing rich Mediterranean flavors with a commitment to health and quality, using Halal meats.",
+      "knownFor": [
+        {
+          "item": "Authentic Shawarma",
+          "note": "Expertly seasoned shawarma, made with tender Halal meats"
+        },
+        {
+          "item": "Fresh Falafel",
+          "note": "Crispy falafel, crafted from fresh chickpeas and herbs"
+        },
+        {
+          "item": "Grilled Kebabs",
+          "note": "Succulent kebabs, grilled to perfection"
+        },
+        {
+          "item": "Mediterranean Salads",
+          "note": "A medley of fresh vegetables"
+        }
+      ],
+      "curatedSource": "https://sheshcogrill.com/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/2686935757",
+      "name": "Black Napkin",
+      "summary": "Smash burger and buttermilk fried chicken sando shop from the founders of Any Colour You Like popsicles, on Nantucket sesame challah buns.",
+      "knownFor": [
+        {
+          "item": "Big Malcolm",
+          "note": "Special sauce, American cheese, shredduce, pickles"
+        },
+        {
+          "item": "Le College Dropout",
+          "note": "Herb de Provence mayo, peppercorn tomato jam, Grand Cru cheese"
+        },
+        {
+          "item": "Hot, Sweet & Sticky",
+          "note": "Thai basil mayo, turmeric slaw, sweet n spicy chili glaze"
+        },
+        {
+          "item": "Classic",
+          "note": "Ketchup, mustard, American cheese, shredduce, tomato, pickles"
+        }
+      ],
+      "curatedSource": "https://www.blacknapkingr.com/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9024883517",
+      "name": "The Omelette Shoppe",
+      "summary": "Michigan Street breakfast and lunch spot with scratch-made cinnamon rolls, pecan rolls, waffles, pancakes, sausage gravy, and soups.",
+      "knownFor": [
+        {
+          "item": "Meat Lover's",
+          "note": "Ham, bacon, sausage and cheddar cheese folded into scrambled eggs"
+        },
+        {
+          "item": "Leelanau",
+          "note": "Spinach, wild mushroom and scallions folded into scrambled eggs"
+        },
+        {
+          "item": "Prime Rib",
+          "note": "Shaved prime rib, spinach, poached eggs and roasted red pepper hollandaise sauce"
+        },
+        {
+          "item": "Chorizo",
+          "note": "Chorizo, roasted red peppers, spinach, wild mushrooms and mozzarella cheese"
+        }
+      ],
+      "curatedSource": "https://www.omeletteshoppe.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/12801091601",
+      "name": "Grand Coney",
+      "summary": "Classic diner famous for custom Coney Dogs, traditional breakfast items, and comfort food.",
+      "knownFor": [
+        {
+          "item": "Country Gravy",
+          "note": "Sausage, onions, Colby, sausage gravy, hashbrowns"
+        },
+        {
+          "item": "Greek",
+          "note": "Gyro meat, feta, spinach, tomatoes, red onions, black olives"
+        },
+        {
+          "item": "Pig Pile",
+          "note": "Sausage, ham, bacon, Colby, tater tots"
+        },
+        {
+          "item": "Western",
+          "note": "Ham, green peppers, onions, Colby"
+        }
+      ],
+      "curatedSource": "https://www.thegrandconey.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/1745135242",
+      "name": "Yesterdog",
+      "summary": "Eastown hot dog institution known for the Ultradog, homemade kraut, and in-house chili made from a secret recipe guarded for decades.",
+      "knownFor": [
+        {
+          "item": "Ultradog",
+          "note": "Chili, cheese, onion, pickle, ketchup, mustard"
+        },
+        {
+          "item": "Cheddardog",
+          "note": "Chili, cheese"
+        },
+        {
+          "item": "Krautdog",
+          "note": "Homemade kraut, pickle, mustard"
+        },
+        {
+          "item": "Veggie (no dog)",
+          "note": "Cheese, kraut, onion, pickle, ketchup, mustard"
+        }
+      ],
+      "curatedSource": "https://yesterdoggr.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/5655147527",
+      "name": "The Old Goat",
+      "summary": "Alger Heights spot since 2015 serving simple, seasonal fare and authentic Neapolitan pizza, with live music at dinner Monday through Saturday.",
+      "knownFor": [
+        {
+          "item": "Bubbly Brown",
+          "note": "Goat cheese & artichoke house-made boursin dip, tomato pepper jam"
+        },
+        {
+          "item": "Smoked Salmon Crostini",
+          "note": "Crostinis, red pepper spread, house gravlax, cured egg yolk"
+        },
+        {
+          "item": "Pretzel Panther",
+          "note": "Nantucket soft pretzels, served with white cheddar mornay and grainy mustard"
+        },
+        {
+          "item": "Deviled Eggs",
+          "note": "Rotating deviled egg flavors"
+        }
+      ],
+      "curatedSource": "https://oldgoatgr.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/12911698001",
+      "name": "Ju Sushi and Lounge",
+      "summary": "Sushi restaurant and lounge on E Paris Ave with a glass-enclosed private room, rotating art, and a drink list of Japanese whiskies and sakes.",
+      "knownFor": [
+        {
+          "item": "Jalapeño Yellowtail",
+          "note": "Yellowtail carpaccio · sliced jalapeños · spicy garlic · yuzu ponzu sauce"
+        },
+        {
+          "item": "Garlic Tuna Carpaccio",
+          "note": "Bluefin tuna · garlic mayo · garlic chips · green onion · spicy ponzu"
+        },
+        {
+          "item": "Sushi Tacos",
+          "note": "Mini sushi tacos topped with avocado, furikake and sosu sauce"
+        },
+        {
+          "item": "Kani Kama Rangoons",
+          "note": "House-made rangoons served with coconut amai sauce"
+        }
+      ],
+      "curatedSource": "https://jusushi.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/625863639",
+      "name": "Bud & Stanley's",
+      "summary": "Independent North End favorite on 4 Mile Road just east of Plainfield Ave for over 20 years.",
+      "knownFor": [
+        {
+          "item": "Deep Fried Pickles",
+          "note": "Crispy fried pickles served with ranch dressing"
+        },
+        {
+          "item": "Nachos Deluxe",
+          "note": "Homemade tortilla chips with seasoned ground beef, refried beans, tomatoes and onions"
+        },
+        {
+          "item": "Chips ’N Cheese",
+          "note": "Homemade nacho chips piled high"
+        }
+      ],
+      "curatedSource": "https://budandstanleys.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/4039387228",
+      "name": "Broad Leaf Brewery & Spirits",
+      "summary": "Brewery and distillery making beer and small-batch spirits, from botanical-driven gin to bourbon, with a kitchen serving smash burgers and Korean-fusion dishes.",
+      "knownFor": [
+        {
+          "item": "D - Lux Burger",
+          "note": "Duo of 3oz beef smash patties on a brioche bun, American cheese, house aioli"
+        },
+        {
+          "item": "Olive Burger",
+          "note": "Duo of 3oz beef smash patties on a brioche bun, Provolone cheese, house olive"
+        },
+        {
+          "item": "Buldak Carbo",
+          "note": "Fusion between a Korean buldak & an Italian carbonara"
+        },
+        {
+          "item": "House Kimchi",
+          "note": "Portion of our authentic kimchi"
+        }
+      ],
+      "curatedSource": "https://broadleafbeer.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/949475670",
+      "name": "Blue Water Grill",
+      "summary": "Gilmore Collection restaurant serving fresh seafood, premium steaks, seasonal produce, wood-fired pizzas, and chef-driven specialties.",
+      "knownFor": [
+        {
+          "item": "Sesame Crusted Ahi Tuna",
+          "note": "Pan-seared sesame crusted ahi tuna, pickled peppers & onions"
+        },
+        {
+          "item": "Classic Smoked Whitefish Dip",
+          "note": "Fresh vegetables, tomato basil jam, assorted crackers"
+        },
+        {
+          "item": "Blue Water Chips",
+          "note": "Housemade chips, goat cheese fondue, red pepper aioli"
+        },
+        {
+          "item": "Apple Cranberry Brie Dip",
+          "note": "Roasted apple, cranberry focaccia, cider poached cranberries"
+        }
+      ],
+      "curatedSource": "https://www.thegilmorecollection.com/bluewater/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/889973433",
+      "name": "Michigan Moonshine Distillery",
+      "summary": "Distillery offering a wide range of moonshine flavors, including apple pie, blueberry, and cinnamon, plus BBQ prepared in-house.",
+      "knownFor": [
+        {
+          "item": "Moonshine Mule",
+          "note": "Moonshine, Citrus Juice, Brown Sugar Syrup, and Ginger Beer"
+        },
+        {
+          "item": "Irish Kiss",
+          "note": "Peppermint Moonshine, Vanilla, and Cream"
+        },
+        {
+          "item": "Cran Apple Shine",
+          "note": "Apple Pie Moonshine, Cranberry Juice"
+        },
+        {
+          "item": "The Shine Abides",
+          "note": "Moonshine, Coffee Syrup, Cream, Vanilla"
+        }
+      ],
+      "curatedSource": "https://mimoonshine.com/drinks/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/8570294192",
+      "name": "Red Geranium Cafe",
+      "summary": "Classic breakfast and lunch spot known for omelettes, burgers, and sandwiches, with locations in Grand Rapids and Wyoming.",
+      "knownFor": [
+        {
+          "item": "Sausage Gravy",
+          "note": "Sausage, onion, monterey jack, hash browns, sausage gravy"
+        },
+        {
+          "item": "California",
+          "note": "Avocado, tomato, spinach, cream cheese"
+        },
+        {
+          "item": "Gardener",
+          "note": "Mushroom, onion, green pepper, tomato, spinach, cheddar"
+        },
+        {
+          "item": "Michigan",
+          "note": "Bacon, mushroom, tomato, cheddar"
+        }
+      ],
+      "curatedSource": "https://www.redgeraniumcafe.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/14142265101",
+      "name": "Bagel Beanery",
+      "summary": "Bagel and coffee shop that originated in Grand Rapids in May 1995, baking classic and signature bagels with house cream cheeses.",
+      "knownFor": [
+        {
+          "item": "Signature Bagels",
+          "note": "Asiago Cheese, Salsa Pepper Jack, Cheddar Herb"
+        },
+        {
+          "item": "Denver Omelette",
+          "note": "Honey cured ham, green pepper, red onion, scrambled egg"
+        },
+        {
+          "item": "The Bagel Bundle",
+          "note": "A bakers dozen with two 8 oz. tubs of cream cheese"
+        },
+        {
+          "item": "Cream Cheese & Spreads",
+          "note": "Plain, Veggie, Honey Brown Sugar"
+        }
+      ],
+      "curatedSource": "https://www.bagelbeanery.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/13386914454",
+      "name": "El Agave Mexican Grill & Bar",
+      "summary": "Family-rooted Mexican grill and bar promising 'The Real Taste of México, Right Here in Grand Rapids!'",
+      "knownFor": [
+        {
+          "item": "Southwestern Chimichanga",
+          "note": "Two rolled flour tortillas filled with chicken, black beans, corn, spinach, green onions, and Jack cheese"
+        },
+        {
+          "item": "Burro",
+          "note": "12-inch flour tortilla rolled with chicken, steak, pork, or chorizo, covered with cheese and ranchero sauce"
+        },
+        {
+          "item": "Pollo Chipotle",
+          "note": "Chicken and onions marinated in chipotle sauce"
+        }
+      ],
+      "curatedSource": "https://elagavegrandrapids.com/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/4590281703",
+      "name": "Cabana Tres Amigos",
+      "summary": "Authentic Mexican restaurant in Grand Rapids with lunch specials, homemade soups, and a full drink menu.",
+      "knownFor": [
+        {
+          "item": "Homemade Chicken & Rice Soup",
+          "note": "Tender chicken, pico de gallo and rice in a savory broth"
+        },
+        {
+          "item": "Red Pozole",
+          "note": "Red chili peppers (rojo style), pork chunks and hominy"
+        },
+        {
+          "item": "Chicken Tortilla Soup",
+          "note": "Chicken breast, with corn, black beans, tomatoes"
+        }
+      ],
+      "curatedSource": "https://cabanatresamigos.com/grand-rapids-cabana-tres-amigos-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/1011554758",
+      "name": "Tamales Mary",
+      "summary": "Eastown Mexican restaurant known for handmade, gluten-free tamales in 8 varieties, including vegan and vegetarian options.",
+      "knownFor": [
+        {
+          "item": "Tamales Supreme",
+          "note": "Includes Sour Cream and Cheese"
+        },
+        {
+          "item": "Wet Burrito",
+          "note": "Topped with Our Mild Sauce"
+        },
+        {
+          "item": "Quesabirrias",
+          "note": "Order of four, with consomé available as an add-on"
+        },
+        {
+          "item": "Strawberry tamales",
+          "note": "Sweet tamale offered alongside savory flavors like spicy chicken and pork"
+        }
+      ],
+      "curatedSource": "https://tamales-mary.com/eastown-menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/1004806754",
+      "name": "Russ' Restaurants",
+      "summary": "Family-owned West Michigan restaurant group, 'The Homemade Goodness People,' founded in Holland in 1934, with no franchises.",
+      "knownFor": [
+        {
+          "item": "Onion Rings",
+          "note": "Freshly sliced sweet Spanish onions, hand battered for your order"
+        },
+        {
+          "item": "East Coast Fried Clams",
+          "note": "A mound of sweet and tender breaded clam strips"
+        },
+        {
+          "item": "Fried Mushrooms",
+          "note": "Russ’ own breaded tasty morsels"
+        },
+        {
+          "item": "Loaded Potato Wedges",
+          "note": "Potato wedges generously topped with melted cheddar cheese, crispy bacon bits"
+        }
+      ],
+      "curatedSource": "https://www.russrestaurants.com/lunch-dinner-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/12740575448",
+      "name": "Nu-thai Bistro",
+      "summary": "Thai bistro sharing Thailand's culinary heritage with soups, noodle dishes, curries, and handcrafted dumplings, with spice levels from none to extra hot.",
+      "knownFor": [
+        {
+          "item": "Crab Ragoons",
+          "note": "Crispy fried pastry filled with imitation crab meat and cream cheese"
+        },
+        {
+          "item": "Thai Chicken Wings",
+          "note": "Deep fried crispy chicken wings served with sweet chili sauce"
+        },
+        {
+          "item": "Potstickers",
+          "note": "Pork or chicken and vegetable served with Shumai sauce"
+        },
+        {
+          "item": "Shrimp with Chicken Spring Rolls",
+          "note": "Deep fried shrimp, chicken, clear rice noodles, basil, white onions"
+        }
+      ],
+      "curatedSource": "https://www.nuthaibistro.com/menu-1",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/9982318442",
+      "name": "Mikado Sushi",
+      "summary": "Traditional Japanese restaurant on 28th Street, open since 1995 and one of the first sushi restaurants in Grand Rapids.",
+      "knownFor": [
+        {
+          "item": "Sumo Avocado",
+          "note": "Deep fried avocado stuffed with crab & cream cheese topped with sweet eel sauce"
+        },
+        {
+          "item": "Tuna Taco",
+          "note": "3 deep fried mini tacos with chili tuna & avocado"
+        },
+        {
+          "item": "Goma Ae",
+          "note": "Boiled spinach with sweet sesame sauce"
+        },
+        {
+          "item": "Big Shumai",
+          "note": "Steamed big shrimp dumplings"
+        }
+      ],
+      "curatedSource": "https://www.mikadogr.com/menus",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/1042467527",
+      "name": "Adobé In & Out",
+      "summary": "Mexican kitchen serving greater Grand Rapids for over 50 years, one of the area's first Mexican restaurants, with every menu item made in house daily.",
+      "knownFor": [
+        {
+          "item": "Supreme Nachos",
+          "note": "Our homemade chips with melted cheese, black beans, tomatoes, onions, and jalapeños"
+        },
+        {
+          "item": "4 oz Dips",
+          "note": "Choose from chicken dip, bean dip, or cactus queso"
+        },
+        {
+          "item": "Beef Tostada",
+          "note": "Beef, beans, lettuce, cheese, and tomato"
+        }
+      ],
+      "curatedSource": "https://adobemexicankitchen.com/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/14404706495",
+      "name": "Boardwalk Subs",
+      "summary": "Family-run sub shop whose story began with the Tallarico family in Lansing, serving 15-inch subs on fresh bakery bread with premium meats.",
+      "knownFor": [
+        {
+          "item": "Capicola",
+          "note": "Spicy Italian ham, but not too hot"
+        },
+        {
+          "item": "Prostitini",
+          "note": "Ham baked in a black pepper crust, mild smokey flavor"
+        },
+        {
+          "item": "The Lettwich",
+          "note": "Your favorite sub wrapped in Romaine Lettuce"
+        },
+        {
+          "item": "Go Rogue",
+          "note": "Option that turns your favorite sub's flavor inside out"
+        }
+      ],
+      "curatedSource": "https://www.boardwalksubs.net/menu/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/14404706491",
+      "name": "Tacos El Cuñado",
+      "summary": "Jenison taqueria serving authentic Mexican cuisine and catering: 'Authentic Tacos. Good Vibes.'",
+      "knownFor": [
+        {
+          "item": "Milanesa de Pollo",
+          "note": "Breaded Chicken Breast. Served with rice and beans"
+        },
+        {
+          "item": "Fajitas Mix",
+          "note": "Beef, Chicken and Shrimp Fajitas"
+        },
+        {
+          "item": "Cocktel de Camaron",
+          "note": "Shrimp cocktail in light tomato sauce"
+        },
+        {
+          "item": "Taco Trio",
+          "note": "One steak, one chicken, and one marinated pork taco"
+        }
+      ],
+      "curatedSource": "https://tacoselcunadojenisonmi.com/food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/275399829",
+      "name": "Vitalies",
+      "summary": "Comstock Park location of Vitale's, serving pizza crafted with passion alongside Italian appetizers and daily specials.",
+      "knownFor": [
+        {
+          "item": "Vitale's Italian Meatballs",
+          "note": "Large homemade meatballs with melted mozzarella and Vitale's homemade meat sauce"
+        },
+        {
+          "item": "Calamari Fritti",
+          "note": "Fresh calamari, flash fried and served with Vitale’s tomato sauce"
+        },
+        {
+          "item": "Spicy Mussels",
+          "note": "Fresh Atlantic mussels, chili peppers, white wine"
+        },
+        {
+          "item": "Sports Sampler",
+          "note": "A generous portion of potato skins, chicken tenders, quesadillas, and mozzarella sticks"
+        }
+      ],
+      "curatedSource": "https://vitalescomstockpark.com/comstock-park-comstock-park-vitale-s-of-comstock-park-food-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/8570294180",
+      "name": "Wing Doozy",
+      "summary": "Wing shop serving West Michigan since 2013 with jumbo traditional and boneless wings tossed in sauces made in-house.",
+      "knownFor": [
+        {
+          "item": "Spicy Garlic Parm",
+          "note": "The award winner. High-medium heat loaded with garlic and parmesan"
+        },
+        {
+          "item": "Tennessee Bourbon",
+          "note": "Sweet, high-mild bourbon barbecue with a whisper of spice"
+        },
+        {
+          "item": "Mardi Gras",
+          "note": "Louisiana spice meets house-made Cajun buffalo heat"
+        },
+        {
+          "item": "Hot Honey",
+          "note": "Sticky-sweet with a low-medium hum of heat"
+        }
+      ],
+      "curatedSource": "https://www.wingdoozy.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/302362768",
+      "name": "Vitale's Sports Bar",
+      "summary": "Sports bar at Vitale's on Leonard Street, pouring Michigan and national craft drafts alongside the restaurant's pizza menu.",
+      "knownFor": [
+        {
+          "item": "Two Hearted",
+          "note": "American IPA by Bell's"
+        },
+        {
+          "item": "All Day",
+          "note": "Session IPA by Founders Brewing"
+        },
+        {
+          "item": "Kusterer Original",
+          "note": "Hefeweizen Wheat Beer by Cedar Springs Brewing Co"
+        },
+        {
+          "item": "Jai Alai",
+          "note": "American IPA by Cigar City Brewing"
+        }
+      ],
+      "curatedSource": "https://theoriginalvitales.com/grand-rapids-vitale-s-leonard-drink-menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/3232346997",
+      "name": "San Chez",
+      "summary": "Bistro blending authentic European, Mediterranean, and Latin American cuisine, known for tapas and Spanish favorites in an artful, laid-back setting.",
+      "knownFor": [
+        {
+          "item": "Queso con Hierbas",
+          "note": "Herbed goat cheese, pesto, piquillo peppers, grilled bread"
+        },
+        {
+          "item": "Ajo al Horno",
+          "note": "Whole roasted garlic cloves, olive oil, roasted red peppers"
+        },
+        {
+          "item": "Pan con Tomate",
+          "note": "Grilled baguette slices with tomato & garlic spread, & olive oil"
+        },
+        {
+          "item": "Potage de Chorizo",
+          "note": "Spanish-style tomato broth with chorizo, pork belly, & white beans"
+        },
+        {
+          "item": "Almendras",
+          "note": "Spanish marcona almonds, garlic olive oil, smoked paprika"
+        }
+      ],
+      "curatedSource": "https://www.sanchezbistro.com/menu/tapas",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/262910964",
+      "name": "The Winchester",
+      "summary": "Wealthy Street neighborhood pub pairing award-winning food with handcrafted cocktails, plus private event space.",
+      "knownFor": [
+        {
+          "item": "Mala Spice Chicken Wings",
+          "note": "Fermented chili glaze, scallion-sesame ranch"
+        },
+        {
+          "item": "Crab Rangoon Nachos",
+          "note": "Crab cheese queso, smashed cucumber pico, hunan sweet chili sauce, sesame wonton chips"
+        },
+        {
+          "item": "Pork Bo Ssam",
+          "note": "Ssam-glazed pork, romaine, kimchi, ssam sauce, sesame-peanut crunch"
+        },
+        {
+          "item": "Feta Fries",
+          "note": "Whipped feta, za'atar, roasted garlic zhoug, parmesan, house fries"
+        }
+      ],
+      "curatedSource": "https://www.winchestergr.com/",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "node/4833836095",
+      "name": "Mojo's Piano Bar",
+      "summary": "Downtown piano bar and nightclub with dueling pianos and DJs; no kitchen, but guests may bring takeout or have food delivered.",
+      "knownFor": [
+        {
+          "item": "The Mojo",
+          "note": "Vodka, gin, amaretto, melon liqueur, grenadine, orange juice & sour"
+        },
+        {
+          "item": "Caramel Apple",
+          "note": "Vodka, sour apple and butterscotch schnapps; garnished with a caramel drizzle"
+        },
+        {
+          "item": "Dirty Tom",
+          "note": "Vodka, or gin, dry or dirty; garnished with olives"
+        }
+      ],
+      "curatedSource": "https://www.mojospianobar.com/menu",
+      "curatedAt": "2026-12-12"
+    },
+    {
+      "id": "way/245482626",
+      "name": "Harmony Brewing Company",
+      "summary": "Lake Drive brewpub serving house Harmony beer with pizza, sandwiches, and snacks sourced from local food partners.",
+      "knownFor": [
+        {
+          "item": "Soft Pretzel",
+          "note": "Jumbo soft pretzel served with house beer cheese or whole grain mustard"
+        },
+        {
+          "item": "Chip Dips",
+          "note": "Pickled pepper chip dip, roasted red pepper dip, black pepper, garlic and parm dip"
+        },
+        {
+          "item": "Breadsticks",
+          "note": "Topped with balsamic glaze, garlic oil, and oregano"
+        }
+      ],
+      "curatedSource": "https://harmonybeer.com/menu/",
+      "curatedAt": "2026-12-12"
+    }
+  ]
+}
