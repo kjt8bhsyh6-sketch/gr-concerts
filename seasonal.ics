@@ -183,23 +183,6 @@ URL:https://www.windmillisland.com/magic-at-the-mill
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-05-sensory-friendly-santa-meet-and-greet-at-meijer-g@gr-season
- al
-DTSTAMP:20261102T120000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261213
-SUMMARY:Sensory-Friendly Santa Meet and Greet at Meijer Gardens
-LOCATION:Frederik Meijer Gardens\, 1000 E Beltline Ave NE\, Grand Rapids\,
-  MI
-DESCRIPTION:Santa Visit. Sat Dec 5 & Sat Dec 12 · 10 AM–12 PM · calmer San
- ta visit designed for children with autism or sensory-processing disabili
- ties. Info: https://www.meijergardens.org/events/sensory-friendly-santa-m
- eet-and-greet/?occurrence=2026-12-05 (confirm details with the organizer)
-URL:https://www.meijergardens.org/events/sensory-friendly-santa-meet-and-g
- reet/?occurrence=2026-12-05
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-06-a-dramatic-reading-of-charles-dickens-a-christmas@gr-season
  al
 DTSTAMP:20261023T120000Z
