@@ -77,9 +77,9 @@ test('Concerts, Sports and Seasonal footers link to /submit; nav.time-tabs stays
   }
 });
 
-test('privacy.html has the final event-submissions text, the salted-hash line, and the Dec 13 date', () => {
+test('privacy.html has the final event-submissions text, the salted-hash line, and the Dec 14 date', () => {
   const html = read('privacy.html');
-  assert.ok(html.includes('Last updated December 13, 2026'));
+  assert.ok(html.includes('Last updated December 14, 2026'));
   assert.ok(!html.includes('Google Forms'));
   const turn = html.indexOf('Turnstile privacy addendum</a>.</p>');
   const salt = html.indexOf('the counter is deleted within 2 hours.');

@@ -2164,7 +2164,7 @@
       .m-slim-date { font-size: 0.875rem !important; padding-left: 6px; }
       .mast-type { column-gap: 6px; }
       .m-filters-btn { padding: 0 10px; }
-      .section-nav { flex-wrap: nowrap !important; gap: 0 14px !important; }
+      .section-nav { flex-wrap: wrap !important; row-gap: 4px !important; column-gap: 8px !important; }
       .section-nav a, .section-nav button { padding-left: 2px !important; padding-right: 2px !important; font-size: 0.9375rem; }
     }
 
@@ -2699,7 +2699,45 @@
     .sp-actions-sheet { padding: 0; background: transparent; border: 0; }
     @media (max-width: 699px) { #listings .show-item { cursor: pointer; } }
 
+    /* App link: one row at default text on a phone. Wrap when text is enlarged
+       so the five labels cannot overlap or force a sideways scroll. */
+    @media (max-width: 480px) {
+      .section-nav {
+        flex-wrap: wrap !important;
+        justify-content: space-between;
+        row-gap: 4px !important;
+        column-gap: 2px !important;
+      }
+      .section-nav a,
+      .section-nav button {
+        min-width: 44px;
+        justify-content: center;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        font-size: 0.875rem;
+      }
+      .section-nav .nav-account { margin-left: 0; }
+    }
+    @media (max-width: 340px) {
+      .section-nav a,
+      .section-nav button { font-size: 0.8125rem; }
+    }
+
 
     /* Result count after the tab bar was removed */
     .chapter-bar-count { justify-content: flex-end; border-bottom: 0; margin-top: 20px; }
     .chapter-bar-count .result-count { margin: 0; }
+
+    /* Short labels (App, Sports) still need a 44px tap target after the App link.
+       flex-shrink: 0 so a tight row cannot squeeze them under that floor. */
+    .section-nav a,
+    .section-nav button {
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      min-width: 44px;
+      justify-content: center;
+    }
+    @media (min-width: 481px) {
+      .section-nav a,
+      .section-nav button { padding-left: 12px; padding-right: 12px; }
+    }

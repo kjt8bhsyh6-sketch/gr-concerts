@@ -124,7 +124,7 @@ footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.9rem}
 /* footer links + text pages (privacy / terms) */
 footer p{margin:.3rem 0}.mail-addr,.disclosure{font-size:.82rem}
 .footlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;margin-top:.8rem}
-.footlinks a{color:var(--navy);font-weight:700;text-decoration:none}.footlinks a:hover{text-decoration:underline}
+.footlinks a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;color:var(--navy);font-weight:700;text-decoration:none}.footlinks a:hover{text-decoration:underline}
 /* X account only: https://x.com/GRHappen17. Never @grhappenings (Visit Grand Rapids, MN). */
 .xfoot{margin:.9rem 0 0}
 .xfoot a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;padding:.4rem 1rem;border-radius:99px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;line-height:1.2;text-decoration:none}

@@ -6,7 +6,7 @@
   const API = /^(www\.)?grhappenings\.com$/.test(location.hostname) ? "/api" : (window.GRH_API || "https://grh-profiles.grhappenings.workers.dev");
   const KS = "grh-session", KP = "grh-profile";
   const hdr = document.querySelector("body > header, header"); if (!hdr) return;
-  const INFO = /privacy|terms/.test(location.pathname);
+  const INFO = /privacy|terms|\/app(?:\.html)?\/?$/.test(location.pathname);
   const pg = /sports/.test(location.pathname) ? "sports" : /seasonal/.test(location.pathname) ? "seasonal" : "concerts";
   const OPT = {
     genres: ["Rock", "Indie", "Comedy", "Country", "Folk", "Punk", "Metal", "Electronic", "Hip-Hop", "Jazz", "Classical", "Musical", "Theater"],

@@ -44,6 +44,7 @@ const PAGES = [
   { name: 'privacy', path: '/privacy' },
   { name: 'submit', path: '/submit' },
   { name: 'terms', path: '/terms' },
+  { name: 'app', path: '/app' },
 ];
 const ISSUE_TITLE = 'After-merge live check failed';
 

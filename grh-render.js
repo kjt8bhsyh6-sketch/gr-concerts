@@ -825,6 +825,7 @@
           '<a href="index.html' + h(VER) + '"' + (page === 'concerts' ? ' aria-current="page"' : '') + '>Concerts</a>' +
           '<a href="sports.html' + h(VER) + '"' + (page === 'sports' ? ' aria-current="page"' : '') + '>Sports</a>' +
           '<a href="seasonal.html' + h(VER) + '"' + (page === 'seasonal' ? ' aria-current="page"' : '') + '>Seasonal</a>' +
+          '<a href="app.html' + h(VER) + '">App</a>' +
           '<button type="button" class="nav-account" id="nav-account">Sign in</button>' +
         '</nav>' +
       '</div>';
