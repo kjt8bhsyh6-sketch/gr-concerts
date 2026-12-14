@@ -103,12 +103,20 @@ test('listing header nav is rendered with an App link', () => {
   assert.match(js, /<a href="app\.html' \+ h\(VER\) \+ '">App<\/a>/);
 });
 
-test('banner dismiss state is fixed-height, pre-paint, and allowed by the CSP hash', () => {
+test('banner dismiss state reserves default height, grows instead of clipping, and is allowed by the CSP hash', () => {
   const css = read('app-banner.css');
-  assert.match(css, /\.app-banner \{[^}]*height: 76px/);
-  assert.match(css, /min-width: 821px\) \{\s*\.app-banner \{ height: 52px; \}/);
+  const blocks = [...css.matchAll(/\.app-banner \{[^}]*\}/g)].map((m) => m[0]);
+  assert.ok(blocks.some((b) => /min-height:\s*76px/.test(b)));
+  assert.ok(blocks.every((b) => !/(^|[^-\w])height\s*:/.test(b)), 'banner box uses min-height, not a fixed height');
+  assert.ok(!/\.app-banner \{[^}]*overflow\s*:\s*hidden/.test(css));
+  assert.match(css, /min-width: 821px\) \{\s*\.app-banner \{ min-height: 52px; \}/);
   assert.match(css, /html\.grh-no-app-banner \.app-banner \{ display: none; \}/);
   assert.ok(!/position:\s*sticky/.test(css));
+  assert.match(read('app.css'), /:where\(body\.app-page\) a \{/);
+  assert.match(read('app.css'), /:where\(body\.app-page\) h2 \{/);
+  assert.ok(!/\.section-nav[^{]*\{[^}]*flex-wrap:\s*nowrap/.test(read('grh.css')));
+  assert.match(read('privacy.html'), /grh-app-banner-dismissed/);
+  assert.match(read('profiles.js'), /\/app\(\?:\\.html\)\?\\\/\?\$/);
   const headers = read('_headers');
   assert.ok(headers.includes("'sha256-" + BANNER_HASH + "'"), BANNER_HASH);
   assert.ok(headers.includes("'sha256-K7+sZA6IULUugyK3q+IEN/jFfOG0jfw/k0hZf1lslj0='"));

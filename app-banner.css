@@ -1,19 +1,21 @@
-/* App promo strip. Fixed height so the page does not shift when it is in the
-   document. Returning visitors get html.grh-no-app-banner from the head script
-   before first paint, which removes the strip with no flash. Not sticky. */
+/* App promo strip. min-height reserves the default-size box (76px phone, 52px
+   desktop) so nothing shifts, and the strip grows instead of clipping when
+   text is enlarged. Returning visitors get html.grh-no-app-banner from the
+   head script before first paint. Not sticky. */
 .app-banner {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
   background: #0F4C5C;
   color: #FFFDF9;
   border-bottom: 3px solid #E36414;
-  height: 76px;
-  overflow: hidden;
+  min-height: 76px;
 }
 .app-banner-in {
   box-sizing: border-box;
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  height: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -93,7 +95,7 @@ html.grh-no-app-banner .app-banner { display: none; }
   .app-banner-learn { padding: 0 10px; font-size: 0.875rem; }
 }
 @media (min-width: 821px) {
-  .app-banner { height: 52px; }
+  .app-banner { min-height: 52px; }
   .app-banner-in { gap: 14px; }
   .app-banner-txt { font-size: 1rem; line-height: 1.3; }
   .app-banner-long { display: inline; }
