@@ -4,8 +4,8 @@
   "timezone": "America/Detroit",
   "week_start": "2026-12-14",
   "week_end": "2026-12-20",
-  "generated": "2026-12-14T06:10:11-05:00",
-  "commit": "94b8923",
+  "generated": "2026-12-14T09:18:56-05:00",
+  "commit": "8684450",
   "status": "checked",
   "events": [
     {
@@ -33,6 +33,19 @@
       "end": "2026-12-19",
       "when": "Select Fri–Sat Nov 20–Dec 19 · Fri 3–8 PM, Sat 9 AM–7 PM · free admission, 45 artisan & food booths",
       "id": "seasonal|2026-11-20|8th Street Marketplace, 150 W 8th St, Holland|Holland Kerstmarkt (European Outdoor Christmas Market)"
+    },
+    {
+      "corridor": "seasonal",
+      "title": "Happiness Is Christmas (Peanuts holiday event)",
+      "venue": "Michigan's Adventure, 1198 Riley Thompson Road, Muskegon",
+      "date": "2026-11-27",
+      "genre": "Holiday Celebration",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-11-27-happiness-is-christmas-peanuts-holiday-event",
+      "source": "https://miadventure.enchantedparks.com/rides-and-experiences/events/happiness-is-christmas/",
+      "status": "verified",
+      "end": "2026-12-19",
+      "when": "Nov 27–Dec 19 · Thu–Fri 4–8 PM, Sat 2–8 PM · free Peanuts holiday event; rides not operating",
+      "id": "seasonal|2026-11-27|Michigan's Adventure, 1198 Riley Thompson Road, Muskegon|Happiness Is Christmas (Peanuts holiday event)"
     },
     {
       "corridor": "seasonal",
@@ -239,6 +252,19 @@
       "source": "https://soaringeaglecasino.com/events/rachelle-rae/2026-12-18/",
       "status": "verified",
       "id": "concerts|2026-12-18|Soaring Eagle Casino & Resort|Rachelle Rae (Ascend Lounge)"
+    },
+    {
+      "corridor": "seasonal",
+      "title": "Jurassic Quest",
+      "venue": "DeVos Place, 303 Monroe Ave NW",
+      "date": "2026-12-18",
+      "genre": "Holiday Exhibit",
+      "url": "https://grhappenings.com/seasonal?event=ev-2026-12-18-jurassic-quest",
+      "source": "https://www.jurassicquest.com/events/1XJ593",
+      "status": "verified",
+      "end": "2026-12-20",
+      "when": "Fri–Sun Dec 18–20 · Fri 1–6 PM, Sat 8 AM–8 PM, Sun 9 AM–5 PM · holiday-themed touring dinosaur exhibit with Santa photos",
+      "id": "seasonal|2026-12-18|DeVos Place, 303 Monroe Ave NW|Jurassic Quest"
     },
     {
       "corridor": "concerts",

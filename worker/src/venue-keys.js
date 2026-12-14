@@ -98,4 +98,5 @@ export const VENUE_KEYS = [
   "Riverside Pavilion, 48 Water St, Saugatuck",
   "Downtown Fennville, 100 S Maple St, Fennville",
   "Eastown Community Association office, 415 Ethel Ave SE, Eastown",
+  "Michigan's Adventure, 1198 Riley Thompson Road, Muskegon",
 ];

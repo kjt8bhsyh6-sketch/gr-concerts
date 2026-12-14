@@ -102,6 +102,7 @@ const VENUES = {
   "Riverside Pavilion, 48 Water St, Saugatuck": "Riverside Pavilion, 48 Water St, Saugatuck, MI 49453",
   "Downtown Fennville, 100 S Maple St, Fennville": "Downtown Fennville, 100 S Maple St, Fennville, MI 49408",
   "Eastown Community Association office, 415 Ethel Ave SE, Eastown": "Eastown Community Association, 415 Ethel Ave SE, Grand Rapids, MI 49506",
+  "Michigan's Adventure, 1198 Riley Thompson Road, Muskegon": "Michigan's Adventure, 1198 Riley Thompson Road, Muskegon, MI 49445",
 };
 (function (root) {
   const NEAR = /\b(MI|Michigan|Grand Rapids|Grandville|Walker|Wyoming|Kentwood|Ada|Comstock Park|Rockford|Lowell|Allendale|Jenison|Hudsonville|Cascade|East Grand Rapids|Byron Center|Caledonia|Holland|Zeeland|Sparta|Cedar Springs|Belmont|Standale|Coopersville|Grand Haven|Dorr|Saugatuck|Douglas|Fennville|Wayland|Battle Creek|New Buffalo|Mt\.? Pleasant|Mount Pleasant)\b/;

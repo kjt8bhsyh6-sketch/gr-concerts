@@ -120,6 +120,22 @@ URL:https://www.craneorchards.com/lightshow
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-11-27-happiness-is-christmas-peanuts-holiday-event@gr-seasonal
+DTSTAMP:20261214T120000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261220
+SUMMARY:Happiness Is Christmas (Peanuts holiday event)
+LOCATION:Michigan's Adventure\, 1198 Riley Thompson Road\, Muskegon\, Gran
+ d Rapids\, MI
+DESCRIPTION:Holiday Celebration. Nov 27–Dec 19 · Thu–Fri 4–8 PM\, Sat 2–8 
+ PM · free Peanuts holiday event\; rides not operating. Info: https://miad
+ venture.enchantedparks.com/rides-and-experiences/events/happiness-is-chri
+ stmas/ (confirm details with the organizer)
+URL:https://miadventure.enchantedparks.com/rides-and-experiences/events/ha
+ ppiness-is-christmas/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-11-28-santa-claus-meet-greet-at-meijer-gardens@gr-seasonal
 DTSTAMP:20261023T120000Z
 DTSTART;VALUE=DATE:20261128
@@ -226,6 +242,20 @@ DESCRIPTION:Nutcracker. Dec 11–13 & 18–20 · Fri 7:30 PM\, Sat 2 & 7:30 PM\
  , Sun 2 PM. Info: https://grballet.com/grb_performance/the-nutcracker-202
  6/ (confirm details with the organizer)
 URL:https://grballet.com/grb_performance/the-nutcracker-2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-jurassic-quest@gr-seasonal
+DTSTAMP:20261214T120000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:Jurassic Quest
+LOCATION:DeVos Place\, 303 Monroe Ave NW\, Grand Rapids\, MI
+DESCRIPTION:Holiday Exhibit. Fri–Sun Dec 18–20 · Fri 1–6 PM\, Sat 8 AM–8 P
+ M\, Sun 9 AM–5 PM · holiday-themed touring dinosaur exhibit with Santa ph
+ otos. Info: https://www.jurassicquest.com/events/1XJ593 (confirm details 
+ with the organizer)
+URL:https://www.jurassicquest.com/events/1XJ593
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
