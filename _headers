@@ -1,7 +1,9 @@
 # Security headers for every page (Cloudflare Pages). The /api/* Worker sets its own headers.
 # CSP ships as Report-Only first: violations only show in the browser console. Once a week of
 # clean consoles (all pages, signed in + out, iPhone home-screen), rename it to Content-Security-Policy.
-# The sha256 is the one-line inline redirect <script> in the <head> of every page; if that script
+# The second sha256 (sha256-lLXUpl7ooxOa3pONu7sLQKiAEd7XXgWZ41Avz7uDGT4=) is the app-banner
+# dismiss check in the <head> of every page except /app. scripts/test-app-page.js recomputes it.
+# The first sha256 is the one-line inline redirect <script> in the <head> of every page; if that script
 # changes, recompute: python3 -c "import re,hashlib,base64;print(base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',open('index.html').read(),re.S).group(1).encode()).digest()).decode())"
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -9,7 +11,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-K7+sZA6IULUugyK3q+IEN/jFfOG0jfw/k0hZf1lslj0=' https://gc.zgo.at https://static.cloudflareinsights.com https://giscus.app https://challenges.cloudflare.com; connect-src 'self' https://grhappenings.goatcounter.com https://cloudflareinsights.com https://grh-profiles.grhappenings.workers.dev; img-src 'self' data: https://grhappenings.goatcounter.com; style-src 'self' 'unsafe-inline' https://giscus.app; frame-src https://giscus.app https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://buttondown.com
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-K7+sZA6IULUugyK3q+IEN/jFfOG0jfw/k0hZf1lslj0=' 'sha256-lLXUpl7ooxOa3pONu7sLQKiAEd7XXgWZ41Avz7uDGT4=' https://gc.zgo.at https://static.cloudflareinsights.com https://giscus.app https://challenges.cloudflare.com; connect-src 'self' https://grhappenings.goatcounter.com https://cloudflareinsights.com https://grh-profiles.grhappenings.workers.dev; img-src 'self' data: https://grhappenings.goatcounter.com; style-src 'self' 'unsafe-inline' https://giscus.app; frame-src https://giscus.app https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://buttondown.com
 
 # Cached Grand Rapids places feed for the Android app (OpenStreetMap data, ODbL). Public, read-only.
 /places-gr.json

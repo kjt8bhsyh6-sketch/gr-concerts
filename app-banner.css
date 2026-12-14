@@ -1,0 +1,104 @@
+/* App promo strip. Fixed height so the page does not shift when it is in the
+   document. Returning visitors get html.grh-no-app-banner from the head script
+   before first paint, which removes the strip with no flash. Not sticky. */
+.app-banner {
+  box-sizing: border-box;
+  background: #0F4C5C;
+  color: #FFFDF9;
+  border-bottom: 3px solid #E36414;
+  height: 76px;
+  overflow: hidden;
+}
+.app-banner-in {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 16px;
+}
+.app-banner-txt {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #FFFDF9;
+}
+.app-banner-long { display: none; }
+.app-banner-txt strong { font-weight: 800; color: #fff; }
+.app-banner-learn {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #F4A261;
+  color: #1A1206;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid #F4A261;
+}
+.app-banner-learn:hover { background: #F8B77C; color: #1A1206; }
+.app-banner-close {
+  box-sizing: border-box;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #FFFDF9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+.app-banner-close:hover { background: rgba(255, 253, 249, 0.14); }
+.app-banner a:focus-visible,
+.app-banner button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.app-banner-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+html.grh-no-app-banner .app-banner { display: none; }
+@media (max-width: 390px) {
+  .app-banner-in { gap: 6px; padding-left: 12px; }
+  .app-banner-txt { font-size: 0.8125rem; }
+  .app-banner-learn { padding: 0 10px; font-size: 0.875rem; }
+}
+@media (min-width: 821px) {
+  .app-banner { height: 52px; }
+  .app-banner-in { gap: 14px; }
+  .app-banner-txt { font-size: 1rem; line-height: 1.3; }
+  .app-banner-long { display: inline; }
+  .app-banner-short { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-banner, .app-banner * { transition: none !important; }
+}
