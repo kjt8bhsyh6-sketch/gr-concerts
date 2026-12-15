@@ -89,10 +89,10 @@ test('the strip stylesheet keeps a 44px target and hides the desktop signup link
   assert.doesNotMatch(css, /\.sponsor-disclosure \{[^}]*display:\s*none/);
 });
 
-test('terms and privacy use the memo text, without the held Featured sentence', () => {
+test('terms and privacy use the memo text, including the Featured sentence', () => {
   const terms = read('terms.html');
   const privacy = read('privacy.html');
-  const what = "Community Sponsor ($10 per month): your name and a link to your website at the top of our events pages, labeled as a paid sponsorship. We may change the placement, layout, size or order of sponsor listings as the site changes. We don't guarantee any number of views, clicks, visitors or sales. Sponsorship doesn't affect which events we list.";
+  const what = "Community Sponsor ($10 per month): your name and a link to your website at the top of our events pages, labeled as a paid sponsorship. Featured Sponsor ($25 per month): everything in Community, plus your name is listed first and shown larger. We may change the placement, layout, size or order of sponsor listings as the site changes, but Featured Sponsors will always be listed before, and shown larger than, Community Sponsors. We don't guarantee any number of views, clicks, visitors or sales. Sponsorship doesn't affect which events we list.";
   const stripe = 'Stripe\'s use of your information is covered by the Stripe Privacy Policy: <a href="https://stripe.com/privacy">https://stripe.com/privacy</a>.';
   assert.ok(terms.includes('id="sponsor-terms"'));
   assert.ok(terms.includes('<h2>Sponsor Terms</h2>'));
@@ -100,7 +100,7 @@ test('terms and privacy use the memo text, without the held Featured sentence', 
   assert.ok(terms.includes("Cancellation takes effect at the end of the month you've already paid for."));
   assert.ok(terms.includes('The Canasta Club LLC, P.O. Box 140186, Grand Rapids, MI 49504.'));
   assert.ok(terms.indexOf('id="sponsor-terms"') < terms.indexOf('Limitation of liability'));
-  assert.equal(terms.includes('Featured Sponsor ($25 per month)'), false);
+  assert.ok(terms.includes('Featured Sponsor ($25 per month): everything in Community, plus your name is listed first and shown larger.'));
   assert.equal(terms.includes('Add only after Bill confirms'), false);
   assert.ok(terms.includes('Last updated Dec 15, 2026'));
   assert.ok(privacy.includes('<h2>Sponsors and payments (Stripe)</h2>'));

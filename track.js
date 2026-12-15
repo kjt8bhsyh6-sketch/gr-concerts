@@ -182,11 +182,13 @@
       if (!navigator.sendBeacon || !/(^|\.)grhappenings\.com$/.test(location.hostname)) return;
       var host = new URL(a.href).hostname; if (!host || host === location.hostname) return;
       var rc = a.closest('article.read-card'), c = rc || card(a);
+      var sponsor = a.classList && a.classList.contains('sponsor-link');
       var tickets = a.matches('a.primary, .read-tickets'), aff = /sponsored/.test(a.getAttribute('rel') || '');
-      if (!tickets && !aff && !(c && TICKET_HOST.test(host))) return;
+      if (!sponsor && !tickets && !aff && !(c && TICKET_HOST.test(host))) return;
       var tEl = c && c.querySelector('.read-title, h3'), vEl = c && c.querySelector('.read-place, h3 + p');
       var ev = tEl ? tEl.textContent.replace(/\s*NEW\s*$/, '').trim() : '';
-      var payload = { e: ev, v: (c && c.getAttribute('data-venue')) || (vEl ? vEl.textContent.trim() : ''), u: a.href, c: aff ? 'affiliate' : tickets ? 'tickets' : 'venue', p: page };
+      var kind = sponsor ? 'sponsor' : aff ? 'affiliate' : tickets ? 'tickets' : 'venue';
+      var payload = { e: ev, v: (c && c.getAttribute('data-venue')) || (vEl ? vEl.textContent.trim() : ''), u: a.href, c: kind, p: page };
       navigator.sendBeacon('/api/public/click', new Blob([JSON.stringify(payload)], { type: 'text/plain' }));
     } catch (e) {}
   };

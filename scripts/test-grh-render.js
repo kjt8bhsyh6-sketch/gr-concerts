@@ -2,6 +2,8 @@
 // Uses small made-up listings (scripts/grh-page-env.js); no network. Run: node scripts/test-grh-render.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
 const { loadPage, concert } = require('./grh-page-env.js');
 
 const count = (s, re) => (s.match(re) || []).length;
@@ -323,6 +325,40 @@ test('one real sponsor renders in the concerts list, and a placeholder does not'
   assert.doesNotMatch(html, /sponsor-cta/);
   assert.doesNotMatch(html, /sponsor-link[^>]*target=/);
   assert.doesNotMatch(html, /Your Business Name|example\.com/);
+});
+
+test('a sponsor name and url with HTML are escaped', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [{ name: '<img src=x onerror=alert(1)> & "q"', url: 'https://evil.test/?q=<script>', tier: 'community' }]
+  }).els.root.innerHTML;
+  assert.doesNotMatch(html, /<img src=x/);
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt; &amp; &quot;q&quot;/);
+  assert.match(html, /href="https:\/\/evil\.test\/\?q=&lt;script&gt;"/);
+  assert.doesNotMatch(html, /<aside/);
+});
+
+test('community written before featured still renders featured first and larger', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [
+      { name: 'Community First', url: 'https://community.test/a', tier: 'community' },
+      { name: 'Featured Second', url: 'https://featured.test/b', tier: 'featured' }
+    ]
+  }).els.root.innerHTML;
+  const links = [...html.matchAll(/class="sponsor-link (sponsor-featured|sponsor-community)" href="[^"]+" rel="sponsored noopener">([^<]+)/g)];
+  assert.deepEqual(links.map((m) => m[1] + ' ' + m[2]), [
+    'sponsor-featured Featured Second',
+    'sponsor-community Community First'
+  ]);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'grh.css'), 'utf8');
+  const feat = css.match(/\.sponsor-featured \{ font-size: ([^;]+);/);
+  const comm = css.match(/\.sponsor-community \{ font-size: ([^;]+);/);
+  assert.ok(feat && comm);
+  assert.ok(parseFloat(feat[1]) > parseFloat(comm[1]));
 });
 
 test('featured sponsors sort first and use the larger name; placeholders are dropped', () => {

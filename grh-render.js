@@ -1562,14 +1562,14 @@
       return '<li class="sponsor-tile"><a class="sponsor-link ' + cls + '" href="' + h(s.url) + '" rel="sponsored noopener">' +
         h(s.name) + '<span class="sr-only">, ' + kind + '</span></a><span class="sponsor-tag">Sponsor</span></li>';
     }).join('');
-    return '<aside class="sponsor-block" aria-labelledby="sponsor-strip-label">' +
+    return '<div class="sponsor-block" aria-labelledby="sponsor-strip-label">' +
       '<h2 class="sponsor-heading" id="sponsor-strip-label">Sponsors</h2>' +
       '<p class="sponsor-disclosure">Paid sponsorships. These businesses pay to be listed here. Sponsorship doesn\'t affect which events we list.</p>' +
       '<div class="sponsor-strip">' +
         '<ul class="sponsor-list">' + items + '</ul>' +
         '<a class="sponsor-become" href="sponsors.html">Become a sponsor</a>' +
       '</div>' +
-    '</aside>';
+    '</div>';
   }
 
   // ---- Mount everything into the page ----

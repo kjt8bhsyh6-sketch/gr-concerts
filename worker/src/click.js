@@ -1,6 +1,6 @@
 // Privacy-friendly outbound ticket/affiliate click log. No cookies, no IP, no user agent stored.
 // POST /api/public/click  body: {e: event title/id, v: venue, u: destination URL, c: category, p: page}
-const CATS = new Set(['tickets', 'affiliate', 'venue', 'outbound']);
+const CATS = new Set(['tickets', 'affiliate', 'sponsor', 'venue', 'outbound']);
 const s = (x, n) => String(x ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 const ok = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 export async function publicClick(req, env) {
