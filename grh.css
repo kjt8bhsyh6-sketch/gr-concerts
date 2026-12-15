@@ -2728,7 +2728,15 @@
     .chapter-bar-count { justify-content: flex-end; border-bottom: 0; margin-top: 20px; }
     .chapter-bar-count .result-count { margin: 0; }
 
-    /* Empty-list call to action at the top of the events list. */
+    /* Empty-list call to action at the top of the events list.
+       On a phone the tile board is still in the document flow until grh-ui.js
+       moves it. That move runs after the first paint, so the events list would
+       jump from under the tall board up to the swipe row and the sponsor line
+       would count as a layout shift. Hold the list out of that first paint.
+       grh-ui.js adds grh-laid-out once the move has run. */
+    @media (max-width: 600px) {
+      html:not(.grh-laid-out) #listings { display: none; }
+    }
     .sponsor-cta { margin: 0 0 12px; max-width: 100%; min-width: 0; }
     .sponsor-cta a {
       display: flex;

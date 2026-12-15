@@ -84,6 +84,8 @@ test('the strip stylesheet keeps a 44px target and hides the desktop signup link
   assert.match(css, /\.sponsor-become \{[^}]*min-height: 44px/);
   assert.match(css, /\.sponsor-tile \{[^}]*min-height: 44px/);
   assert.match(css, /@media \(max-width: 600px\) \{\s*\.sponsor-become \{ display: none; \}/);
+  assert.match(css, /@media \(max-width: 600px\) \{\s*html:not\(\.grh-laid-out\) #listings \{ display: none; \}/);
+  assert.match(read('grh-ui.js'), /document\.documentElement\.classList\.add\('grh-laid-out'\)/);
   assert.match(css, /\.sponsor-heading \{[^}]*text-transform: none/);
   assert.doesNotMatch(css, /\.sponsor-heading \{[^}]*display:\s*none/);
   assert.doesNotMatch(css, /\.sponsor-disclosure \{[^}]*display:\s*none/);

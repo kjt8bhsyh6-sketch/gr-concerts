@@ -3,8 +3,156 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
+const http = require('http');
+const os = require('os');
 const path = require('path');
+const { spawn, spawnSync } = require('child_process');
 const { loadPage, concert } = require('./grh-page-env.js');
+
+const CHROME = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].find((c) => spawnSync('which', [c]).status === 0);
+
+// Last font-size for .sponsor-featured and .sponsor-community in each media context,
+// including the max-width:600px override. A later rule in the same context wins.
+function sponsorFontSizes(css) {
+  const src = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const stack = ['base'];
+  const last = new Map();
+  let i = 0;
+  while (i < src.length) {
+    while (i < src.length && /\s/.test(src[i])) i++;
+    if (i >= src.length) break;
+    if (src[i] === '}') {
+      if (stack.length > 1) stack.pop();
+      i++;
+      continue;
+    }
+    if (src.startsWith('@media', i)) {
+      const open = src.indexOf('{', i);
+      stack.push(src.slice(i, open).replace(/\s+/g, ' ').trim());
+      i = open + 1;
+      continue;
+    }
+    if (src[i] === '@') {
+      const open = src.indexOf('{', i);
+      const semi = src.indexOf(';', i);
+      if (open === -1 || (semi !== -1 && semi < open)) { i = semi + 1; continue; }
+      i = open + 1;
+      let depth = 1;
+      while (i < src.length && depth) {
+        if (src[i] === '{') depth++;
+        else if (src[i] === '}') depth--;
+        i++;
+      }
+      continue;
+    }
+    const open = src.indexOf('{', i);
+    const sel = src.slice(i, open);
+    i = open + 1;
+    let depth = 1;
+    let body = '';
+    while (i < src.length && depth) {
+      if (src[i] === '{') depth++;
+      else if (src[i] === '}') { depth--; if (!depth) { i++; break; } }
+      if (depth) body += src[i];
+      i++;
+    }
+    for (const which of ['featured', 'community']) {
+      if (!new RegExp('\\.sponsor-' + which + '\\b').test(sel)) continue;
+      const m = body.match(/(?:^|[;{])\s*font-size\s*:\s*([^;]+)/);
+      if (m) last.set(stack[stack.length - 1] + '\n' + which, { media: stack[stack.length - 1], which, size: parseFloat(m[1]) });
+    }
+  }
+  const byMedia = new Map();
+  for (const row of last.values()) {
+    if (!byMedia.has(row.media)) byMedia.set(row.media, {});
+    byMedia.get(row.media)[row.which] = row.size;
+  }
+  return byMedia;
+}
+
+function assertSponsorOrderCss(css) {
+  const src = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const blocks = src.split('}');
+  for (const block of blocks) {
+    const parts = block.split('{');
+    if (parts.length < 2) continue;
+    const sel = parts[0];
+    const body = parts[1];
+    if (!/sponsor-(tile|list|strip|link|featured|community)/.test(sel)) continue;
+    const order = body.match(/(?:^|;)\s*order\s*:\s*([^;]+)/);
+    if (order) {
+      const value = order[1].trim();
+      assert.ok(value === '0' || value === 'initial' || value === 'unset', 'sponsor visual order stays source order, got order: ' + value + ' on ' + sel.trim());
+    }
+    const flow = body.match(/(?:^|;)\s*flex-direction\s*:\s*([^;]+)/);
+    if (flow) assert.doesNotMatch(flow[1], /reverse/, 'sponsor row does not reverse: ' + sel.trim());
+  }
+}
+
+// Lay out the real rendered strip. DOM order alone misses a CSS `order` override.
+async function visualSponsorOrder(html) {
+  assert.ok(CHROME, 'rendered sponsor order needs headless Chrome');
+  const root = path.join(__dirname, '..');
+  const mime = { '.html': 'text/html', '.css': 'text/css' };
+  const srv = await new Promise((resolve) => {
+    const s = http.createServer((req, res) => {
+      const url = decodeURIComponent(req.url.split('?')[0]);
+      if (url === '/strip.html') {
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/grh.css"><section id="listings">' + html + '</section>');
+        return;
+      }
+      const file = path.join(root, url);
+      if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
+      fs.createReadStream(file).pipe(res);
+    }).listen(0, '127.0.0.1', () => resolve(s));
+  });
+  const port = 9600 + Math.floor(Math.random() * 300);
+  const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'grh-sponsor-order-'));
+  const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--user-data-dir=' + prof, '--remote-debugging-port=' + port, 'about:blank'], { stdio: 'ignore' });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  try {
+    let targets;
+    for (let n = 0; n < 40; n++) {
+      try { targets = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); if (targets.length) break; } catch (e) { /* booting */ }
+      await sleep(200);
+    }
+    const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
+    await new Promise((r) => { ws.onopen = r; });
+    let id = 0;
+    const pend = {};
+    ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
+    const send = (method, params) => new Promise((r) => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    const ev = async (expr) => {
+      const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true });
+      if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
+      return r.result.result.value;
+    };
+    await send('Page.enable');
+    const measure = `(() => [...document.querySelectorAll('.sponsor-link')].map(a => {
+      const r = a.getBoundingClientRect();
+      const tile = a.closest('.sponsor-tile');
+      return { cls: a.classList.contains('sponsor-featured') ? 'featured' : 'community', x: r.x, y: r.y, fontSize: parseFloat(getComputedStyle(a).fontSize), order: parseFloat(getComputedStyle(tile).order) || 0 };
+    }).sort((a, b) => a.y - b.y || a.x - b.x))()`;
+    const out = {};
+    for (const width of [390, 1280]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 700 });
+      await send('Page.navigate', { url: 'http://127.0.0.1:' + srv.address().port + '/strip.html?w=' + width });
+      for (let n = 0; n < 30; n++) { await sleep(50); if (await ev("document.querySelectorAll('.sponsor-link').length===2")) break; }
+      out[width] = await ev(measure);
+    }
+    ws.close();
+    return out;
+  } finally {
+    chrome.kill();
+    srv.close();
+    for (let n = 0; n < 10; n++) {
+      try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); break; }
+      catch (e) { await sleep(100); }
+    }
+  }
+}
 
 const count = (s, re) => (s.match(re) || []).length;
 
@@ -340,7 +488,7 @@ test('a sponsor name and url with HTML are escaped', () => {
   assert.doesNotMatch(html, /<aside/);
 });
 
-test('community written before featured still renders featured first and larger', () => {
+test('community written before featured still renders featured first and larger', async () => {
   const html = loadPage({
     page: 'concerts',
     concerts: [concert({})],
@@ -355,10 +503,23 @@ test('community written before featured still renders featured first and larger'
     'sponsor-community Community First'
   ]);
   const css = fs.readFileSync(path.join(__dirname, '..', 'grh.css'), 'utf8');
-  const feat = css.match(/\.sponsor-featured \{ font-size: ([^;]+);/);
-  const comm = css.match(/\.sponsor-community \{ font-size: ([^;]+);/);
-  assert.ok(feat && comm);
-  assert.ok(parseFloat(feat[1]) > parseFloat(comm[1]));
+  const sizes = sponsorFontSizes(css);
+  const phone = [...sizes.keys()].find((media) => /max-width:\s*600px/.test(media));
+  assert.ok(phone, 'featured size is checked inside the max-width:600px override');
+  for (const [media, row] of sizes) {
+    assert.equal(typeof row.featured, 'number', 'featured font-size in ' + media);
+    assert.equal(typeof row.community, 'number', 'community font-size in ' + media);
+    assert.ok(row.featured > row.community, media + ' featured ' + row.featured + ' is larger than community ' + row.community);
+  }
+  assertSponsorOrderCss(css);
+  const start = html.indexOf('<div class="sponsor-block"');
+  const block = html.slice(start, html.indexOf('<div class="week-panel"', start));
+  const visual = await visualSponsorOrder(block);
+  for (const width of [390, 1280]) {
+    assert.deepEqual(visual[width].map((row) => row.cls), ['featured', 'community'], width + ' visual order');
+    assert.ok(visual[width][0].fontSize > visual[width][1].fontSize, width + ' computed featured size');
+    assert.ok(visual[width][0].order <= visual[width][1].order, width + ' computed order');
+  }
 });
 
 test('featured sponsors sort first and use the larger name; placeholders are dropped', () => {

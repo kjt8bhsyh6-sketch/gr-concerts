@@ -1850,6 +1850,9 @@
       }
       syncProxyAndBadge();
       syncChipScroll();
+      // The phone move (or the desktop path, which does not move the list) has
+      // run. The events list may paint now, already in its final place.
+      document.documentElement.classList.add('grh-laid-out');
     }
 
     onUpdateHooks.push(function (counts) {
