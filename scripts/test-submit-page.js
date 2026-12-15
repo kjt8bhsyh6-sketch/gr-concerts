@@ -77,9 +77,9 @@ test('Concerts, Sports and Seasonal footers link to /submit; nav.time-tabs stays
   }
 });
 
-test('privacy.html has the final event-submissions text, the salted-hash line, and the Dec 14 date', () => {
+test('privacy.html has the final event-submissions text, the salted-hash line, and the Dec 15 date', () => {
   const html = read('privacy.html');
-  assert.ok(html.includes('Last updated December 14, 2026'));
+  assert.ok(html.includes('Last updated December 15, 2026'));
   assert.ok(!html.includes('Google Forms'));
   const turn = html.indexOf('Turnstile privacy addendum</a>.</p>');
   const salt = html.indexOf('the counter is deleted within 2 hours.');
@@ -121,7 +121,7 @@ test('submit.js manages focus, keeps the button focusable, resets the spam check
 });
 
 test('every public page footer links to /submit', () => {
-  for (const f of ['index.html', 'sports.html', 'seasonal.html', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'app-privacy.html']) {
+  for (const f of ['index.html', 'sports.html', 'seasonal.html', 'privacy.html', 'about.html', 'terms.html', 'support.html', 'app-privacy.html', 'sponsors.html']) {
     assert.match(read(f), /<nav class="foot(?:links|-nav)"[^>]*>[^]*?<a href="submit\.html">Submit an event<\/a>/, f);
   }
 });

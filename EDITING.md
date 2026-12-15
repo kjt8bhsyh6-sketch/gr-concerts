@@ -46,6 +46,19 @@ To turn it on:
 3. Go to **Settings > Actions > General > Workflow permissions** and choose **Read and write** (needed so the job can save its files).
 4. Run it once from the **Actions** tab to test. Follow Ticketmaster's terms: link to their ticket pages and don't copy their images.
 
+## Founding sponsors
+The signup page is `sponsors.html` (https://grhappenings.com/sponsors). The Concerts events list can show a sponsor block above that day's heading. When the list below has at least one sponsor, the block shows the heading "Sponsors", the line "Paid sponsorships. These businesses pay to be listed here. Sponsorship doesn't affect which events we list.", and the names. You do not type that heading or that line. The names come from `SPONSORS` in `sponsors.js`. That list starts empty. While it is empty, the events list shows "Support GR Happenings — become a sponsor" instead of the block. The concerts footer also links to the signup page.
+
+To add a sponsor, append one object:
+```
+{ name: "The business name", url: "https://the-sponsors-own-site", tier: "featured" },
+```
+- `name` is the words shown in the strip.
+- `url` is that sponsor's own site. It must be `https://` or `http://`. The link opens in the same tab with `rel="sponsored noopener"`.
+- `tier` is `"featured"` or `"community"`. Featured sponsors sort first and use the larger name. Community sponsors follow, in the order they are written.
+
+Use a real business and its real site. Do not add a placeholder name or a placeholder address. Those entries are ignored, because showing a fake sponsor would be false. After editing `sponsors.js`, bump its `?v=` stamp in `index.html`.
+
 ## Legal pages and affiliate links
 `privacy.html` and `terms.html` are linked from the footer on every page. The footer also has the line "Some ticket links may earn us a small commission at no extra cost to you." Edit the wording in those files directly, and update the "Last updated" date when you do. Privacy questions go to bill.jenkins+gr@mail.grokbot.com.
 

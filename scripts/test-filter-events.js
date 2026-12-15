@@ -170,3 +170,45 @@ test('search settles once, and only the concerts controls emit', () => {
     console.debug = orig;
   }
 });
+
+test('sponsor clicks log as sponsor and affiliate ticket clicks stay affiliate', async () => {
+  const vm = require('vm');
+  const listeners = [];
+  const beacons = [];
+  const document = {
+    addEventListener(type, fn) { listeners.push({ type, fn }); },
+    referrer: ''
+  };
+  const ctx = {
+    document,
+    location: { hostname: 'grhappenings.com', search: '', href: 'https://grhappenings.com/', pathname: '/' },
+    navigator: { sendBeacon(url, blob) { beacons.push(blob); return true; } },
+    URL, URLSearchParams, Blob, setInterval() { return 0; }, clearInterval() {},
+    sessionStorage: { getItem() { return '1'; }, setItem() {} },
+    matchMedia() { return { matches: false }; },
+    console
+  };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'track.js'), 'utf8'), ctx);
+  function link(spec) {
+    return {
+      href: spec.href,
+      classList: { contains(name) { return (spec.classes || []).indexOf(name) !== -1; } },
+      matches(sel) { return sel === 'a.primary, .read-tickets' && !!spec.ticket; },
+      getAttribute(name) { return name === 'rel' ? (spec.rel || '') : null; },
+      closest(sel) { return sel === 'article.card' || sel === 'article.read-card' ? (spec.card || null) : null; }
+    };
+  }
+  function click(anchor) {
+    listeners.filter(l => l.type === 'click').forEach(l => l.fn({ target: { closest(sel) { return sel === 'a[href]' ? anchor : null; } } }));
+  }
+  click(link({ href: 'https://harbor.test/night', classes: ['sponsor-link'], rel: 'sponsored noopener' }));
+  click(link({ href: 'https://www.ticketmaster.com/e/1', ticket: true, rel: 'noopener sponsored' }));
+  click(link({ href: 'https://venue.example/show', ticket: true, rel: 'noopener' }));
+  assert.equal(beacons.length, 3);
+  const bodies = [];
+  for (const blob of beacons) bodies.push(JSON.parse(await blob.text()));
+  assert.equal(bodies[0].c, 'sponsor');
+  assert.equal(bodies[1].c, 'affiliate');
+  assert.equal(bodies[2].c, 'tickets');
+});

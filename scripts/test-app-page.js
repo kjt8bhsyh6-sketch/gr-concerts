@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const BANNER_JS = 'try{if(localStorage.getItem("grh-app-banner-dismissed")==="1")document.documentElement.classList.add("grh-no-app-banner")}catch(e){}';
 const BANNER_HASH = crypto.createHash('sha256').update(BANNER_JS).digest('base64');
-const PUBLIC = ['index.html', 'sports.html', 'seasonal.html', 'about.html', 'terms.html', 'privacy.html', 'app-privacy.html', 'support.html', 'submit.html'];
+const PUBLIC = ['index.html', 'sports.html', 'seasonal.html', 'about.html', 'terms.html', 'privacy.html', 'app-privacy.html', 'support.html', 'submit.html', 'sponsors.html'];
 const IMAGE = 'https://grhappenings.com/assets/app/feature-graphic.png';
 
 test('app.html has its own title, description, canonical, and Play feature graphic share tags', () => {

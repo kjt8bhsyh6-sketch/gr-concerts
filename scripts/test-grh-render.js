@@ -2,6 +2,8 @@
 // Uses small made-up listings (scripts/grh-page-env.js); no network. Run: node scripts/test-grh-render.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
 const { loadPage, concert } = require('./grh-page-env.js');
 
 const count = (s, re) => (s.match(re) || []).length;
@@ -285,6 +287,96 @@ test('action-row icons come from one inline symbol sprite per page, not repeated
     assert.doesNotMatch(panel, /<svg[^>]*>(?:(?!<\/svg>)[\s\S])*<(?:path|circle|rect)\b/, page + ' rows carry no inline icon shapes');
     for (const m of panel.matchAll(/<use href="#(grh-qa-[a-z-]+)"/g)) assert.ok(root.includes('id="' + m[1] + '"'), 'use target exists: ' + m[1]);
   }
+});
+
+test('an empty sponsor list draws the events-list call to action, not a sponsor strip', () => {
+  const concerts = loadPage({ page: 'concerts', concerts: [concert({})] }).els.root.innerHTML;
+  assert.equal((concerts.match(/sponsor-block|sponsor-strip|Paid sponsorships/g) || []).length, 0);
+  assert.match(concerts, /<p class="sponsor-cta sponsor-cta-events"><a href="sponsors\.html"><span class="sponsor-cta-long">Support GR Happenings \u2014 become a sponsor<\/span><span class="sponsor-cta-short">Become a sponsor<\/span><\/a><\/p>/);
+  assert.equal((concerts.match(/class="sponsor-cta sponsor-cta-events"/g) || []).length, 1);
+  assert.doesNotMatch(concerts, /sponsor-cta-hero|cta=hero/);
+  assert.doesNotMatch(concerts, /sponsor-cta[^>]*target=/);
+  const ctaAt = concerts.indexOf('class="sponsor-cta');
+  assert.ok(concerts.indexOf('id="listings"') < ctaAt && ctaAt < concerts.indexOf('class="week-panel"'));
+  assert.doesNotMatch(concerts, /Your Business Name|example\.com/);
+  const sports = loadPage({
+    page: 'sports',
+    games: [{ team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g' }],
+    sponsors: [{ name: 'Real Co', url: 'https://realco.test/', tier: 'featured' }]
+  }).els.root.innerHTML;
+  assert.doesNotMatch(sports, /sponsor-strip|sponsor-cta/);
+});
+
+test('one real sponsor renders in the concerts list, and a placeholder does not', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [{ name: 'Real Co', url: 'https://realco.test/night', tier: 'community' }]
+  }).els.root.innerHTML;
+  const stripAt = html.indexOf('class="sponsor-strip"');
+  const dayAt = html.indexOf('class="day-header"');
+  assert.ok(stripAt > 0 && html.indexOf('id="listings"') < stripAt);
+  assert.equal(dayAt, -1, 'day headers are drawn later, inside a week panel');
+  assert.ok(html.indexOf('id="listings"') < stripAt && stripAt < html.indexOf('class="week-panel"'));
+  assert.match(html, /<h2 class="sponsor-heading" id="sponsor-strip-label">Sponsors<\/h2>/);
+  assert.match(html, /Paid sponsorships\. These businesses pay to be listed here\. Sponsorship doesn't affect which events we list\./);
+  assert.match(html, /<a class="sponsor-link sponsor-community" href="https:\/\/realco\.test\/night" rel="sponsored noopener">Real Co<span class="sr-only">, Community sponsor<\/span><\/a><span class="sponsor-tag">Sponsor<\/span>/);
+  assert.match(html, /<a class="sponsor-become" href="sponsors\.html">Become a sponsor<\/a>/);
+  assert.doesNotMatch(html, /sponsor-cta/);
+  assert.doesNotMatch(html, /sponsor-link[^>]*target=/);
+  assert.doesNotMatch(html, /Your Business Name|example\.com/);
+});
+
+test('a sponsor name and url with HTML are escaped', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [{ name: '<img src=x onerror=alert(1)> & "q"', url: 'https://evil.test/?q=<script>', tier: 'community' }]
+  }).els.root.innerHTML;
+  assert.doesNotMatch(html, /<img src=x/);
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt; &amp; &quot;q&quot;/);
+  assert.match(html, /href="https:\/\/evil\.test\/\?q=&lt;script&gt;"/);
+  assert.doesNotMatch(html, /<aside/);
+});
+
+test('community written before featured still renders featured first and larger', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [
+      { name: 'Community First', url: 'https://community.test/a', tier: 'community' },
+      { name: 'Featured Second', url: 'https://featured.test/b', tier: 'featured' }
+    ]
+  }).els.root.innerHTML;
+  const links = [...html.matchAll(/class="sponsor-link (sponsor-featured|sponsor-community)" href="[^"]+" rel="sponsored noopener">([^<]+)/g)];
+  assert.deepEqual(links.map((m) => m[1] + ' ' + m[2]), [
+    'sponsor-featured Featured Second',
+    'sponsor-community Community First'
+  ]);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'grh.css'), 'utf8');
+  const feat = css.match(/\.sponsor-featured \{ font-size: ([^;]+);/);
+  const comm = css.match(/\.sponsor-community \{ font-size: ([^;]+);/);
+  assert.ok(feat && comm);
+  assert.ok(parseFloat(feat[1]) > parseFloat(comm[1]));
+});
+
+test('featured sponsors sort first and use the larger name; placeholders are dropped', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [
+      { name: 'Community Co', url: 'https://community.test/', tier: 'community' },
+      { name: 'Your Business Name', url: 'https://real.test/', tier: 'featured' },
+      { name: 'Featured Co', url: 'https://example.com/', tier: 'featured' },
+      { name: 'Featured Real', url: 'https://featured.test/a', tier: 'featured' },
+      { name: 'Second Community', url: 'https://second.test/', tier: 'community' },
+      { name: 'Nope', url: 'javascript:alert(1)', tier: 'community' }
+    ]
+  }).els.root.innerHTML;
+  const names = [...html.matchAll(/class="sponsor-link ([^"]+)" href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => m[1] + ' ' + m[3]);
+  assert.deepEqual(names, ['sponsor-featured Featured Real', 'sponsor-community Community Co', 'sponsor-community Second Community']);
+  assert.doesNotMatch(html, /Your Business Name|example\.com|javascript:/);
 });
 
 test('a listing with a bio but no summary line shows a one-line teaser of the bio; no duplicate lines', () => {

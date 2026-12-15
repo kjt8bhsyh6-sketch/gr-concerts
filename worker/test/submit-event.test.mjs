@@ -268,7 +268,7 @@ await t("submit handler never publishes listings or sends the visitor IP to Site
 
 await t("privacy.html has Sue's event-submissions text before Other sites, and Children under 13 stays below", () => {
   const html = fs.readFileSync(path.join(root, "privacy.html"), "utf8");
-  assert.match(html, /Last updated December 13, 2026/);
+  assert.match(html, /Last updated December 15, 2026/);
   const salt = "To stop repeat spam, the form briefly keeps a one-way scrambled (salted hash) version of your IP address to count submissions. We never store the IP address itself, and the counter is deleted within 2 hours.";
   assert.ok(html.indexOf(salt) > html.indexOf("Turnstile privacy addendum</a>.</p>"));
   assert.ok(html.indexOf(salt) < html.indexOf("Submissions go into a private review queue"));
