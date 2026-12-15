@@ -5334,6 +5334,19 @@ DESCRIPTION:Choral\, 7:30 PM. Tickets/info: https://www.grcc.edu/schools-d
 URL:https://www.grcc.edu/schools-departments/music/ensembles
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-16-jordan-moore-too-good-to-let-go@gr-concerts
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/Detroit:20270416T190000
+DTEND;TZID=America/Detroit:20270416T220000
+SUMMARY:Jordan Moore – Too Good To Let Go
+LOCATION:The Stache (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 7:00 PM. Tickets/info: https://www.etix.com/ticke
+ t/p/89617721/jordan-moore-grand-rapids-the-intersection-the-stache (confi
+ rm details with the venue)
+URL:https://www.etix.com/ticket/p/89617721/jordan-moore-grand-rapids-the-i
+ ntersection-the-stache
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-17-gr-symphony-barber-bernstein@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270417T190000
