@@ -1546,11 +1546,16 @@
     });
     return out;
   }
+  function sponsorCtaHTML() {
+    return '<p class="sponsor-cta sponsor-cta-events"><a href="sponsors.html">' +
+      '<span class="sponsor-cta-long">Support GR Happenings \u2014 become a sponsor</span>' +
+      '<span class="sponsor-cta-short">Become a sponsor</span></a></p>';
+  }
   function sponsorStripHTML() {
     var list, items;
     if (page !== 'concerts') return '';
     list = sponsorList();
-    if (!list.length) return '';
+    if (!list.length) return sponsorCtaHTML();
     items = list.map(function (s) {
       var cls = s.tier === 'featured' ? 'sponsor-featured' : 'sponsor-community';
       var kind = s.tier === 'featured' ? 'Featured sponsor' : 'Community sponsor';

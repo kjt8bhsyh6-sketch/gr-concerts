@@ -47,7 +47,7 @@ To turn it on:
 4. Run it once from the **Actions** tab to test. Follow Ticketmaster's terms: link to their ticket pages and don't copy their images.
 
 ## Founding sponsors
-The signup page is `sponsors.html` (https://grhappenings.com/sponsors). The Concerts events list can show a sponsor block above that day's heading. When the list below has at least one sponsor, the block shows the heading "Sponsors", the line "Paid sponsorships. These businesses pay to be listed here. Sponsorship doesn't affect which events we list.", and the names. You do not type that heading or that line. The names come from `SPONSORS` in `sponsors.js`. That list starts empty, and an empty list draws no block at all.
+The signup page is `sponsors.html` (https://grhappenings.com/sponsors). The Concerts events list can show a sponsor block above that day's heading. When the list below has at least one sponsor, the block shows the heading "Sponsors", the line "Paid sponsorships. These businesses pay to be listed here. Sponsorship doesn't affect which events we list.", and the names. You do not type that heading or that line. The names come from `SPONSORS` in `sponsors.js`. That list starts empty. While it is empty, the events list shows "Support GR Happenings — become a sponsor" instead of the block. The concerts footer also links to the signup page.
 
 To add a sponsor, append one object:
 ```

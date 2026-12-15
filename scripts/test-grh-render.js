@@ -287,16 +287,22 @@ test('action-row icons come from one inline symbol sprite per page, not repeated
   }
 });
 
-test('an empty sponsor list draws no strip, on concerts or anywhere else', () => {
+test('an empty sponsor list draws the events-list call to action, not a sponsor strip', () => {
   const concerts = loadPage({ page: 'concerts', concerts: [concert({})] }).els.root.innerHTML;
   assert.equal((concerts.match(/sponsor-block|sponsor-strip|Paid sponsorships/g) || []).length, 0);
+  assert.match(concerts, /<p class="sponsor-cta sponsor-cta-events"><a href="sponsors\.html"><span class="sponsor-cta-long">Support GR Happenings \u2014 become a sponsor<\/span><span class="sponsor-cta-short">Become a sponsor<\/span><\/a><\/p>/);
+  assert.equal((concerts.match(/class="sponsor-cta sponsor-cta-events"/g) || []).length, 1);
+  assert.doesNotMatch(concerts, /sponsor-cta-hero|cta=hero/);
+  assert.doesNotMatch(concerts, /sponsor-cta[^>]*target=/);
+  const ctaAt = concerts.indexOf('class="sponsor-cta');
+  assert.ok(concerts.indexOf('id="listings"') < ctaAt && ctaAt < concerts.indexOf('class="week-panel"'));
   assert.doesNotMatch(concerts, /Your Business Name|example\.com/);
   const sports = loadPage({
     page: 'sports',
     games: [{ team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g' }],
     sponsors: [{ name: 'Real Co', url: 'https://realco.test/', tier: 'featured' }]
   }).els.root.innerHTML;
-  assert.doesNotMatch(sports, /sponsor-strip/);
+  assert.doesNotMatch(sports, /sponsor-strip|sponsor-cta/);
 });
 
 test('one real sponsor renders in the concerts list, and a placeholder does not', () => {
@@ -314,6 +320,7 @@ test('one real sponsor renders in the concerts list, and a placeholder does not'
   assert.match(html, /Paid sponsorships\. These businesses pay to be listed here\. Sponsorship doesn't affect which events we list\./);
   assert.match(html, /<a class="sponsor-link sponsor-community" href="https:\/\/realco\.test\/night" rel="sponsored noopener">Real Co<span class="sr-only">, Community sponsor<\/span><\/a><span class="sponsor-tag">Sponsor<\/span>/);
   assert.match(html, /<a class="sponsor-become" href="sponsors\.html">Become a sponsor<\/a>/);
+  assert.doesNotMatch(html, /sponsor-cta/);
   assert.doesNotMatch(html, /sponsor-link[^>]*target=/);
   assert.doesNotMatch(html, /Your Business Name|example\.com/);
 });

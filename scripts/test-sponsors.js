@@ -64,12 +64,17 @@ test('the sponsor list ships empty and documents the three fields', () => {
   assert.ok(read('index.html').includes('src="sponsors.js?'));
 });
 
-test('no public page footer links to a sponsor call to action', () => {
+test('the concerts footer links to /sponsors, and other footers do not', () => {
+  const home = read('index.html');
+  const foot = home.slice(home.lastIndexOf('<footer'));
+  assert.match(foot, /<a href="sponsors\.html">Become a sponsor<\/a>/);
+  assert.doesNotMatch(foot, /Support GR Happenings/);
   for (const f of PAGES) {
+    if (f === 'index.html') continue;
     const html = read(f);
-    const foot = html.slice(html.lastIndexOf('<footer'));
-    assert.doesNotMatch(foot, /Become a sponsor/, f);
-    assert.doesNotMatch(foot, /Support GR Happenings/, f);
+    const other = html.slice(html.lastIndexOf('<footer'));
+    assert.doesNotMatch(other, /Become a sponsor/, f);
+    assert.doesNotMatch(other, /Support GR Happenings/, f);
   }
 });
 
