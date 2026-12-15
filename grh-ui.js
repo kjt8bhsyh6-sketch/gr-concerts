@@ -1841,15 +1841,21 @@
     }
 
     function applyPhoneMode() {
-      if (mqPhone.matches) {
-        buildPhone();
-      } else {
-        restoreAll();
-        closeSheet(true);
-        if (typeof reinitTiles === 'function') reinitTiles();
+      try {
+        if (mqPhone.matches) {
+          buildPhone();
+        } else {
+          restoreAll();
+          closeSheet(true);
+          if (typeof reinitTiles === 'function') reinitTiles();
+        }
+        syncProxyAndBadge();
+        syncChipScroll();
+      } finally {
+        // The phone move has run, or it threw. Either way the events list may
+        // paint now. A head-script timeout is the backup if this never runs.
+        document.documentElement.classList.add('grh-laid-out');
       }
-      syncProxyAndBadge();
-      syncChipScroll();
     }
 
     onUpdateHooks.push(function (counts) {

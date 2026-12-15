@@ -2,6 +2,7 @@
 // Run: node scripts/test-sponsors.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -84,6 +85,8 @@ test('the strip stylesheet keeps a 44px target and hides the desktop signup link
   assert.match(css, /\.sponsor-become \{[^}]*min-height: 44px/);
   assert.match(css, /\.sponsor-tile \{[^}]*min-height: 44px/);
   assert.match(css, /@media \(max-width: 600px\) \{\s*\.sponsor-become \{ display: none; \}/);
+  assert.match(css, /@media \(max-width: 600px\) \{\s*html\.grh-js:not\(\.grh-laid-out\) #listings:not\(\.noscript-box\) \{ display: none; \}/);
+  assert.doesNotMatch(css, /html:not\(\.grh-laid-out\) #listings \{ display: none/);
   assert.match(css, /\.sponsor-heading \{[^}]*text-transform: none/);
   assert.doesNotMatch(css, /\.sponsor-heading \{[^}]*display:\s*none/);
   assert.doesNotMatch(css, /\.sponsor-disclosure \{[^}]*display:\s*none/);
@@ -108,4 +111,41 @@ test('terms and privacy use the memo text, including the Featured sentence', () 
   assert.ok(privacy.includes('Last updated December 15, 2026'));
   assert.ok(privacy.indexOf('<h2>Event submissions</h2>') < privacy.indexOf('<h2>Sponsors and payments (Stripe)</h2>'));
   assert.ok(privacy.indexOf('<h2>Sponsors and payments (Stripe)</h2>') < privacy.indexOf('<h2>Other sites</h2>'));
+});
+
+const GATE_JS = '(function(){var d=document.documentElement;d.classList.add("grh-js");function arm(){setTimeout(function(){if(!d.classList.contains("grh-laid-out"))d.classList.add("grh-laid-out")},1500)}if(document.getElementById("listings"))arm();else{var o=new MutationObserver(function(){if(document.getElementById("listings")){o.disconnect();arm()}});o.observe(d,{childList:true,subtree:true})}})();';
+
+test('the phone hide needs the js gate and cannot match the noscript list', () => {
+  const css = read('grh.css');
+  assert.match(css, /html\.grh-js:not\(\.grh-laid-out\) #listings:not\(\.noscript-box\) \{ display: none; \}/);
+  assert.doesNotMatch(css, /html:not\(\.grh-laid-out\)\s+#listings/);
+  assert.doesNotMatch(css, /#listings\s*\{[^}]*display:\s*none/);
+  for (const f of ['index.html', 'sports.html', 'seasonal.html']) {
+    assert.match(read(f), /<noscript><section id="listings" class="noscript-box">/, f);
+    assert.ok(read(f).includes('<script>' + GATE_JS + '</script>'), f);
+  }
+  assert.match(GATE_JS, /setTimeout\(function\(\)\{if\(!d\.classList\.contains\("grh-laid-out"\)\)d\.classList\.add\("grh-laid-out"\)\},1500\)/);
+  const hash = crypto.createHash('sha256').update(GATE_JS).digest('base64');
+  assert.ok(read('_headers').includes("'sha256-" + hash + "'"), hash);
+  assert.ok(!/script-src[^;]*unsafe-inline/.test(read('_headers')));
+});
+
+test('a throw inside applyPhoneMode still reveals the list', () => {
+  const src = read('grh-ui.js');
+  const body = src.match(/function applyPhoneMode\(\) \{([\s\S]*?)\n    \}/);
+  assert.ok(body, 'applyPhoneMode exists');
+  assert.match(body[1], /finally \{[\s\S]*classList\.add\('grh-laid-out'\)/);
+  const fn = new Function('mqPhone', 'buildPhone', 'restoreAll', 'closeSheet', 'reinitTiles', 'syncProxyAndBadge', 'syncChipScroll', 'document', body[1]);
+  const html = { classes: new Set(), add(c) { this.classes.add(c); }, contains(c) { return this.classes.has(c); } };
+  assert.throws(() => fn(
+    { matches: true },
+    () => { throw new Error('layout failed'); },
+    () => {},
+    () => {},
+    () => {},
+    () => { throw new Error('should not sync after the throw'); },
+    () => {},
+    { documentElement: { classList: html } }
+  ), /layout failed/);
+  assert.equal(html.contains('grh-laid-out'), true);
 });

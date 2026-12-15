@@ -2728,7 +2728,18 @@
     .chapter-bar-count { justify-content: flex-end; border-bottom: 0; margin-top: 20px; }
     .chapter-bar-count .result-count { margin: 0; }
 
-    /* Empty-list call to action at the top of the events list. */
+    /* Empty-list call to action at the top of the events list.
+       On a phone the tile board is still in the document flow until grh-ui.js
+       moves it. That move runs after the first paint, so the events list would
+       jump from under the tall board up to the swipe row and the sponsor line
+       would count as a layout shift. Hold the rendered list out of that first
+       paint only while JavaScript is running (html.grh-js, set from the head)
+       and the move has not finished (.grh-laid-out). No JavaScript means no
+       hide, so the noscript list stays visible. The noscript box is also
+       excluded by class, so this rule cannot match it. */
+    @media (max-width: 600px) {
+      html.grh-js:not(.grh-laid-out) #listings:not(.noscript-box) { display: none; }
+    }
     .sponsor-cta { margin: 0 0 12px; max-width: 100%; min-width: 0; }
     .sponsor-cta a {
       display: flex;
