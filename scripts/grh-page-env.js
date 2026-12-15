@@ -24,7 +24,7 @@ function loadPage(opts) {
   const ctx = {
     document,
     location: { href: 'https://x.test/', search: '?today=' + (opts.today || '2026-12-08'), hostname: 'x.test', hash: '' },
-    URLSearchParams, console, setTimeout, clearTimeout, Date, Object, Array, JSON, Math, String, RegExp, Number
+    URL, URLSearchParams, console, setTimeout, clearTimeout, Date, Object, Array, JSON, Math, String, RegExp, Number
   };
   ctx.window = ctx;
   vm.createContext(ctx);
@@ -38,7 +38,8 @@ function loadPage(opts) {
     'var SEASONAL = ' + JSON.stringify(opts.seasonal || []) + ';',
     'var BIOS = {};',
     'var SPORTS_BIOS = ' + JSON.stringify(opts.sportsBios || {}) + ';',
-    'var SUMMARIES = ' + JSON.stringify(opts.summaries || {}) + ';'
+    'var SUMMARIES = ' + JSON.stringify(opts.summaries || {}) + ';',
+    'var SPONSORS = ' + JSON.stringify(opts.sponsors || []) + ';'
   ].join('\n');
   vm.runInContext(inject, ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'grh-render.js'), 'utf8'), ctx);

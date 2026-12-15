@@ -1,5 +1,5 @@
 // GRH redesign v1.3 — runtime DOM builder for index.html, sports.html, seasonal.html.
-// Reads CONCERTS/BIOS, TEAMS/GAMES/SEASON_NOTES/SPORTS_BIOS, SEASONAL, SUMMARIES, VENUES, CONFIG, GRICS, Marks.
+// Reads CONCERTS/BIOS, TEAMS/GAMES/SEASON_NOTES/SPORTS_BIOS, SEASONAL, SUMMARIES, VENUES, CONFIG, GRICS, Marks, SPONSORS.
 // Builds the v1.3 DOM before grh-ui.js attaches interactions.
 (function () {
   'use strict';
@@ -1517,6 +1517,56 @@
     }
   }
 
+  // Concerts-only strip. An empty or missing SPONSORS list draws nothing.
+  // Featured names sort first and use the larger type. Placeholder names and
+  // placeholder hosts are dropped so a fake sponsor cannot render.
+  function sponsorTierRank(tier) {
+    if (tier === 'featured') return 0;
+    if (tier === 'community') return 1;
+    return 2;
+  }
+  function sponsorList() {
+    var raw = (typeof SPONSORS !== 'undefined' && SPONSORS && typeof SPONSORS.forEach === 'function') ? SPONSORS : [];
+    var out = [];
+    raw.forEach(function (s, i) {
+      if (!s || typeof s !== 'object') return;
+      var name = String(s.name == null ? '' : s.name).replace(/\s+/g, ' ').trim();
+      var url = safeUrl(s.url);
+      var tier = String(s.tier == null ? '' : s.tier).trim().toLowerCase();
+      var host = '';
+      if (!name || url === '#') return;
+      if (tier !== 'featured' && tier !== 'community') return;
+      if (/^your business name$/i.test(name)) return;
+      try { host = new URL(url).hostname.replace(/^www\./i, '').toLowerCase(); } catch (e) { return; }
+      if (host === 'example.com') return;
+      out.push({ name: name, url: url, tier: tier, i: i });
+    });
+    out.sort(function (a, b) {
+      return sponsorTierRank(a.tier) - sponsorTierRank(b.tier) || (a.i - b.i);
+    });
+    return out;
+  }
+  function sponsorStripHTML() {
+    var list, items;
+    if (page !== 'concerts') return '';
+    list = sponsorList();
+    if (!list.length) return '';
+    items = list.map(function (s) {
+      var cls = s.tier === 'featured' ? 'sponsor-featured' : 'sponsor-community';
+      var kind = s.tier === 'featured' ? 'Featured sponsor' : 'Community sponsor';
+      return '<li class="sponsor-tile"><a class="sponsor-link ' + cls + '" href="' + h(s.url) + '" rel="sponsored noopener">' +
+        h(s.name) + '<span class="sr-only">, ' + kind + '</span></a><span class="sponsor-tag">Sponsor</span></li>';
+    }).join('');
+    return '<aside class="sponsor-block" aria-labelledby="sponsor-strip-label">' +
+      '<h2 class="sponsor-heading" id="sponsor-strip-label">Sponsors</h2>' +
+      '<p class="sponsor-disclosure">Paid sponsorships. These businesses pay to be listed here. Sponsorship doesn\'t affect which events we list.</p>' +
+      '<div class="sponsor-strip">' +
+        '<ul class="sponsor-list">' + items + '</ul>' +
+        '<a class="sponsor-become" href="sponsors.html">Become a sponsor</a>' +
+      '</div>' +
+    '</aside>';
+  }
+
   // ---- Mount everything into the page ----
   renderMasthead();
 
@@ -1535,6 +1585,7 @@
         '<div class="phone-strip"></div>' +
         '<div class="applied-row" hidden aria-live="polite"></div>' +
         '<section class="ledger" id="listings" aria-label="' + h(CFG.listingsAria) + '" tabindex="-1">' +
+          sponsorStripHTML() +
           ledgerBody +
           '<div class="empty-box" data-filter-empty hidden>' +
             '<p>' + h(CFG.emptyFilterTitle) + '</p>' +

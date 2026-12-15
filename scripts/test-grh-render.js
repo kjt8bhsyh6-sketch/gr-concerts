@@ -287,6 +287,55 @@ test('action-row icons come from one inline symbol sprite per page, not repeated
   }
 });
 
+test('an empty sponsor list draws no strip, on concerts or anywhere else', () => {
+  const concerts = loadPage({ page: 'concerts', concerts: [concert({})] }).els.root.innerHTML;
+  assert.equal((concerts.match(/sponsor-block|sponsor-strip|Paid sponsorships/g) || []).length, 0);
+  assert.doesNotMatch(concerts, /Your Business Name|example\.com/);
+  const sports = loadPage({
+    page: 'sports',
+    games: [{ team: 'Grand Rapids Griffins', opponent: 'Chicago Wolves', date: '2026-12-10', time: '7:00 PM', venue: 'Van Andel Arena', link: 'https://example.com/g' }],
+    sponsors: [{ name: 'Real Co', url: 'https://realco.test/', tier: 'featured' }]
+  }).els.root.innerHTML;
+  assert.doesNotMatch(sports, /sponsor-strip/);
+});
+
+test('one real sponsor renders in the concerts list, and a placeholder does not', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [{ name: 'Real Co', url: 'https://realco.test/night', tier: 'community' }]
+  }).els.root.innerHTML;
+  const stripAt = html.indexOf('class="sponsor-strip"');
+  const dayAt = html.indexOf('class="day-header"');
+  assert.ok(stripAt > 0 && html.indexOf('id="listings"') < stripAt);
+  assert.equal(dayAt, -1, 'day headers are drawn later, inside a week panel');
+  assert.ok(html.indexOf('id="listings"') < stripAt && stripAt < html.indexOf('class="week-panel"'));
+  assert.match(html, /<h2 class="sponsor-heading" id="sponsor-strip-label">Sponsors<\/h2>/);
+  assert.match(html, /Paid sponsorships\. These businesses pay to be listed here\. Sponsorship doesn't affect which events we list\./);
+  assert.match(html, /<a class="sponsor-link sponsor-community" href="https:\/\/realco\.test\/night" rel="sponsored noopener">Real Co<span class="sr-only">, Community sponsor<\/span><\/a><span class="sponsor-tag">Sponsor<\/span>/);
+  assert.match(html, /<a class="sponsor-become" href="sponsors\.html">Become a sponsor<\/a>/);
+  assert.doesNotMatch(html, /sponsor-link[^>]*target=/);
+  assert.doesNotMatch(html, /Your Business Name|example\.com/);
+});
+
+test('featured sponsors sort first and use the larger name; placeholders are dropped', () => {
+  const html = loadPage({
+    page: 'concerts',
+    concerts: [concert({})],
+    sponsors: [
+      { name: 'Community Co', url: 'https://community.test/', tier: 'community' },
+      { name: 'Your Business Name', url: 'https://real.test/', tier: 'featured' },
+      { name: 'Featured Co', url: 'https://example.com/', tier: 'featured' },
+      { name: 'Featured Real', url: 'https://featured.test/a', tier: 'featured' },
+      { name: 'Second Community', url: 'https://second.test/', tier: 'community' },
+      { name: 'Nope', url: 'javascript:alert(1)', tier: 'community' }
+    ]
+  }).els.root.innerHTML;
+  const names = [...html.matchAll(/class="sponsor-link ([^"]+)" href="([^"]+)"[^>]*>([^<]+)/g)].map((m) => m[1] + ' ' + m[3]);
+  assert.deepEqual(names, ['sponsor-featured Featured Real', 'sponsor-community Community Co', 'sponsor-community Second Community']);
+  assert.doesNotMatch(html, /Your Business Name|example\.com|javascript:/);
+});
+
 test('a listing with a bio but no summary line shows a one-line teaser of the bio; no duplicate lines', () => {
   const longBio = 'The Griffins are the AHL team of Grand Rapids. ' + 'They play home games at Van Andel Arena and have for many seasons. '.repeat(6);
   const games = [
