@@ -57,19 +57,6 @@ DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/20
 URL:https://www.crowdwork.com/e/2026-winter-sketch-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-14-the-meateater-christmas-tour@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261214T193000
-DTEND;TZID=America/Detroit:20261214T223000
-SUMMARY:The MeatEater Christmas Tour
-LOCATION:GLC Live at 20 Monroe\, Grand Rapids\, MI
-DESCRIPTION:Live Show\, 7:30 PM. Tickets/info: https://www.ticketmaster.co
- m/the-meateater-christmas-tour-grand-rapids-michigan-12-14-2026/event/080
- 06511D43BAD1C (confirm details with the venue)
-URL:https://www.ticketmaster.com/the-meateater-christmas-tour-grand-rapids
- -michigan-12-14-2026/event/08006511D43BAD1C
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-15-jonas-brothers-the-burning-up-tour@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261215T193000
@@ -751,6 +738,19 @@ DESCRIPTION:Dance Party\, 9:00 PM. Tickets/info: https://www.ticketweb.com
  ails with the venue)
 URL:https://www.ticketweb.com/event/a-night-of-rb-and-the-pyramid-scheme-t
  ickets/15083183
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-free-show-friday-the-moonrays-cosmic-surf-rock@gr-concerts
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/Detroit:20261226T200000
+DTEND;TZID=America/Detroit:20261226T230000
+SUMMARY:Free Show Friday: The Moonrays (cosmic surf rock)
+LOCATION:Speciation Artisan Ales\, Grand Rapids\, MI
+DESCRIPTION:Rock\, 8:00 PM. Tickets/info: https://speciationartisanales.co
+ m/events/the-moonrays-fun-times-in-space-2026-dec (confirm details with t
+ he venue)
+URL:https://speciationartisanales.com/events/the-moonrays-fun-times-in-spa
+ ce-2026-dec
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-27-pinball-disco-ft-the-dj-bob-marino-drop-ca-wr3ogo@gr-concer
@@ -2832,6 +2832,17 @@ URL:https://www.ticketweb.com/event/club-carter-jay-z-the-pyramid-scheme-t
  ickets/15088583
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-06-the-spazmatics-80-s-hits@gr-concerts
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/Detroit:20270206T210000
+DTEND;TZID=America/Detroit:20270207T000000
+SUMMARY:The Spazmatics – 80's Hits
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Party Band\, 9:00 PM. Tickets/info: https://gunlakecasino.com/
+ event/the-spazmatics-3/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/the-spazmatics-3/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-07-all-things-equal-the-life-trials-of-ruth-b-hidbwa@gr-concer
  ts
 DTSTAMP:20261019T120000Z
@@ -3991,6 +4002,17 @@ DESCRIPTION:Country\, 8:00 PM. Tickets/info: https://www.etix.com/ticket/p
  ils with the venue)
 URL:https://www.etix.com/ticket/p/80158265/josh-turner-battle-creek-fireke
  epers-casino-hotel
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-05-hairbanger-s-ball-80-s-hair-rock-tribute@gr-concerts
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/Detroit:20270305T210000
+DTEND;TZID=America/Detroit:20270306T000000
+SUMMARY:Hairbanger's Ball – 80's Hair Rock Tribute
+LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, 9:00 PM. Tickets/info: https://gunlakecasino.com/eve
+ nt/hairbangers-ball-4/ (confirm details with the venue)
+URL:https://gunlakecasino.com/event/hairbangers-ball-4/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-06-matt-schuster-acoustic-nights-tour@gr-concerts

@@ -4,7 +4,7 @@
 //   link = the team's OFFICIAL ticket page, added = the date you added it (NEW badge for 7 days).
 // SEASON_NOTES: teams not playing right now get a short note card instead of games.
 // Remove a team's note once its games are listed in GAMES.
-const SPORTS_UPDATED = "Dec 14, 2026";
+const SPORTS_UPDATED = "Dec 15, 2026";
 const TEAMS = [
   { name:"Grand Rapids Griffins", sport:"Hockey (AHL)", site:"https://griffinshockey.com/schedule/home-schedule" },
   { name:"Grand Rapids Gold", sport:"Basketball (NBA G League)", site:"https://grandrapids.gleague.nba.com/schedule" },
@@ -137,5 +137,5 @@ const GAMES = [
   { team:"Grand Rapids Rise", opponent:"DC Flight", date:"2027-04-18", time:"Time TBA", venue:"Van Andel Arena", link:"https://mlvb.com/teams/grand-rapids-rise/schedule", added:"2026-10-31" },
 ];
 const SEASON_NOTES = [
-  { team:"AC Grand Rapids", venue:"Amway Stadium", text:"New pro soccer club (MLS NEXT Pro). The first home match is Friday, March 19, 2027, at the new Amway Stadium (230 Winter Ave NW, downtown Westside). Opponent TBA.", link:"https://www.acgrandrapids.com/friday-night-lights-inaugural-home-opener-set-for-friday-march-19-2027/", added:"2026-10-19" },
+  { team:"AC Grand Rapids", venue:"Amway Stadium", text:"New pro soccer club (MLS NEXT Pro). The first home match is Friday, March 19, 2027, at the new Amway Stadium (230 Winter Ave NW, downtown Westside). Opponent TBA.", link:"https://www.mlsnextpro.com/news/friday-night-lights-inaugural-home-opener-set-for-friday-march-19-2027", added:"2026-10-19" },
 ];

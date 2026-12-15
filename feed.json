@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-14",
+  "week_start": "2026-12-15",
   "week_end": "2026-12-20",
-  "generated": "2026-12-14T09:18:56-05:00",
-  "commit": "8684450",
+  "generated": "2026-12-15T06:03:19-05:00",
+  "commit": "24128cc",
   "status": "checked",
   "events": [
     {

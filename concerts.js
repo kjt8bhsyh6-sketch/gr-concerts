@@ -5,10 +5,9 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 14, 2026";
+const LAST_UPDATED = "Dec 15, 2026";
 const CONCERTS = [
   { week:"this", artist:"Annie (Civic Theatre production, Nov 20–Dec 20)", venue:"Grand Rapids Civic Theatre", date:"2026-11-20", time:"7:30 PM", genre:"Musical", link:"https://www.grct.org/annie/", added:"2026-10-19" },
-  { week:"this", artist:"The MeatEater Christmas Tour", venue:"GLC Live at 20 Monroe", date:"2026-12-14", time:"7:30 PM", genre:"Live Show", link:"https://www.ticketmaster.com/the-meateater-christmas-tour-grand-rapids-michigan-12-14-2026/event/08006511D43BAD1C", added:"2026-10-19" },
   { week:"this", artist:"Jonas Brothers – The Burning Up Tour", venue:"Van Andel Arena", date:"2026-12-15", time:"7:30 PM", genre:"Pop", link:"https://www.ticketmaster.com/jonas-brothers-the-burning-up-tour-grand-rapids-michigan-12-15-2026/event/0800650EB9E3B051", added:"2026-10-19" },
   { week:"this", artist:"Founders Open Mic – hosted by Big Jake Bootstrap", venue:"Founders Brewing Taproom", date:"2026-12-15", time:"6:30 PM", genre:"Open Mic", link:"https://foundersbrewing.com/visit-connect/grand-rapids-taproom/", added:"2026-11-19" },
   { week:"this", artist:"GR Symphony: The Muppet Christmas Carol in Concert", venue:"DeVos Performance Hall", date:"2026-12-16", time:"7:30 PM", genre:"Orchestral", link:"https://www.devosperformancehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in-concert-live-to-film", added:"2026-10-19" },
@@ -510,4 +509,7 @@ const CONCERTS = [
   { week:"later", artist:"The Price Is Right LIVE! (May 7, 8 PM; Wawyé Oasis)", venue:"Gun Lake Casino Resort", date:"2027-05-07", time:"8:00 PM", genre:"Live Show", link:"https://gunlakecasino.com/event/the-price-is-right-live-2/", added:"2026-12-11" },
   { week:"later", artist:"The Price Is Right LIVE! (May 8, 2 PM; Wawyé Oasis)", venue:"Gun Lake Casino Resort", date:"2027-05-08", time:"2:00 PM", genre:"Live Show", link:"https://gunlakecasino.com/event/the-price-is-right-live-4/", added:"2026-12-11" },
   { week:"later", artist:"The Price Is Right LIVE! (May 8, 8 PM; Wawyé Oasis)", venue:"Gun Lake Casino Resort", date:"2027-05-08", time:"8:00 PM", genre:"Live Show", link:"https://gunlakecasino.com/event/the-price-is-right-live-3/", added:"2026-12-11" },
+  { week:"later", artist:"Hairbanger's Ball – 80's Hair Rock Tribute", venue:"Gun Lake Casino Resort", date:"2027-03-05", time:"9:00 PM", genre:"Tribute", link:"https://gunlakecasino.com/event/hairbangers-ball-4/", added:"2026-12-15" },
+  { week:"later", artist:"The Spazmatics – 80's Hits", venue:"Gun Lake Casino Resort", date:"2027-02-06", time:"9:00 PM", genre:"Party Band", link:"https://gunlakecasino.com/event/the-spazmatics-3/", added:"2026-12-15" },
+  { week:"next", artist:"Free Show Friday: The Moonrays (cosmic surf rock)", venue:"Speciation Artisan Ales", date:"2026-12-26", time:"8:00 PM", genre:"Rock", link:"https://speciationartisanales.com/events/the-moonrays-fun-times-in-space-2026-dec", added:"2026-12-15" },
 ];
