@@ -146,8 +146,8 @@ DTSTART;TZID=America/Detroit:20270107T190000
 DTEND;TZID=America/Detroit:20270107T220000
 SUMMARY:Grand Rapids Rise vs. Orlando Valkyries
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -190,8 +190,8 @@ DTSTART;TZID=America/Detroit:20270114T190000
 DTEND;TZID=America/Detroit:20270114T220000
 SUMMARY:Grand Rapids Rise vs. Columbus Fury
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -245,8 +245,8 @@ DTSTART;TZID=America/Detroit:20270128T190000
 DTEND;TZID=America/Detroit:20270128T220000
 SUMMARY:Grand Rapids Rise vs. Minnesota Forge
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -263,12 +263,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-30-grand-rapids-rise-vs-atlanta-vibe@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270130T190000
-DTEND;TZID=America/Detroit:20270130T220000
+DTSTART;TZID=America/Detroit:20270130T160000
+DTEND;TZID=America/Detroit:20270130T190000
 SUMMARY:Grand Rapids Rise vs. Atlanta Vibe
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 4:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -373,12 +373,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-14-grand-rapids-rise-vs-omaha-supernovas@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270214T190000
-DTEND;TZID=America/Detroit:20270214T220000
+DTSTART;TZID=America/Detroit:20270214T140000
+DTEND;TZID=America/Detroit:20270214T170000
 SUMMARY:Grand Rapids Rise vs. Omaha Supernovas
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 2:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -388,19 +388,19 @@ DTSTART;TZID=America/Detroit:20270224T190000
 DTEND;TZID=America/Detroit:20270224T220000
 SUMMARY:Grand Rapids Rise vs. DC Flight
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-26-grand-rapids-rise-vs-dallas-pulse@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270226T190000
-DTEND;TZID=America/Detroit:20270226T220000
+DTSTART;TZID=America/Detroit:20270226T200000
+DTEND;TZID=America/Detroit:20270226T230000
 SUMMARY:Grand Rapids Rise vs. Dallas Pulse
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 8:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -487,8 +487,8 @@ DTSTART;TZID=America/Detroit:20270317T190000
 DTEND;TZID=America/Detroit:20270317T220000
 SUMMARY:Grand Rapids Rise vs. Atlanta Vibe
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -527,12 +527,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-21-grand-rapids-rise-vs-los-angeles-thunder@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270321T190000
-DTEND;TZID=America/Detroit:20270321T220000
+DTSTART;TZID=America/Detroit:20270321T140000
+DTEND;TZID=America/Detroit:20270321T170000
 SUMMARY:Grand Rapids Rise vs. Los Angeles Thunder
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 2:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -629,12 +629,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-04-grand-rapids-rise-vs-indy-ignite@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270404T190000
-DTEND;TZID=America/Detroit:20270404T220000
+DTSTART;TZID=America/Detroit:20270404T140000
+DTEND;TZID=America/Detroit:20270404T170000
 SUMMARY:Grand Rapids Rise vs. Indy Ignite
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 2:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -644,8 +644,8 @@ DTSTART;TZID=America/Detroit:20270407T190000
 DTEND;TZID=America/Detroit:20270407T220000
 SUMMARY:Grand Rapids Rise vs. NorCal Rumble
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -655,8 +655,8 @@ DTSTART;TZID=America/Detroit:20270410T190000
 DTEND;TZID=America/Detroit:20270410T220000
 SUMMARY:Grand Rapids Rise vs. Vegas Thrill
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -686,11 +686,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-15-west-michigan-whitecaps-vs-south-bend-cubs@gr-concerts
 DTSTAMP:20261025T120000Z
-DTSTART;TZID=America/Detroit:20270415T120700
-DTEND;TZID=America/Detroit:20270415T150700
+DTSTART;TZID=America/Detroit:20270415T120500
+DTEND;TZID=America/Detroit:20270415T150500
 SUMMARY:West Michigan Whitecaps vs. South Bend Cubs
 LOCATION:LMCU Ballpark\, Grand Rapids\, MI
-DESCRIPTION:Baseball (MiLB\, High-A)\, 12:07 PM. Tickets/info: https://www
+DESCRIPTION:Baseball (MiLB\, High-A)\, 12:05 PM. Tickets/info: https://www
  .milb.com/west-michigan/tickets/single-game-tickets (confirm details with
   the venue)
 URL:https://www.milb.com/west-michigan/tickets/single-game-tickets
@@ -734,12 +734,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-18-grand-rapids-rise-vs-dc-flight@gr-concerts
 DTSTAMP:20261031T120000Z
-DTSTART;TZID=America/Detroit:20270418T190000
-DTEND;TZID=America/Detroit:20270418T220000
+DTSTART;TZID=America/Detroit:20270418T140000
+DTEND;TZID=America/Detroit:20270418T170000
 SUMMARY:Grand Rapids Rise vs. DC Flight
 LOCATION:Van Andel Arena\, Grand Rapids\, MI
-DESCRIPTION:Volleyball (MLV)\, Time TBA. Tickets/info: https://mlvb.com/te
- ams/grand-rapids-rise/schedule (confirm details with the venue)
+DESCRIPTION:Volleyball (MLV)\, 2:00 PM. Tickets/info: https://mlvb.com/tea
+ ms/grand-rapids-rise/schedule (confirm details with the venue)
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
@@ -757,11 +757,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-28-west-michigan-whitecaps-vs-lake-county-captains@gr-concerts
 DTSTAMP:20261025T120000Z
-DTSTART;TZID=America/Detroit:20270428T120700
-DTEND;TZID=America/Detroit:20270428T150700
+DTSTART;TZID=America/Detroit:20270428T120500
+DTEND;TZID=America/Detroit:20270428T150500
 SUMMARY:West Michigan Whitecaps vs. Lake County Captains
 LOCATION:LMCU Ballpark\, Grand Rapids\, MI
-DESCRIPTION:Baseball (MiLB\, High-A)\, 12:07 PM. Tickets/info: https://www
+DESCRIPTION:Baseball (MiLB\, High-A)\, 12:05 PM. Tickets/info: https://www
  .milb.com/west-michigan/tickets/single-game-tickets (confirm details with
   the venue)
 URL:https://www.milb.com/west-michigan/tickets/single-game-tickets

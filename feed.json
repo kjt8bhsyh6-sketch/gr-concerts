@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-15",
+  "week_start": "2026-12-16",
   "week_end": "2026-12-20",
-  "generated": "2026-12-15T06:08:46-05:00",
-  "commit": "5ab39b8",
+  "generated": "2026-12-16T06:34:43-05:00",
+  "commit": "3525059",
   "status": "checked",
   "events": [
     {
@@ -72,18 +72,6 @@
       "end": "2026-12-18",
       "when": "Sun Dec 6 (2–4 PM) & Fri Dec 18 (5:30–8 PM)",
       "id": "seasonal|2026-12-06|High Tea GR, 1522 Wealthy St SE|A Dramatic Reading of Charles Dickens' A Christmas Carol at High Tea GR"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Founders Open Mic – hosted by Big Jake Bootstrap",
-      "venue": "Founders Brewing Taproom",
-      "date": "2026-12-15",
-      "time": "6:30 PM",
-      "genre": "Open Mic",
-      "url": "https://grhappenings.com/?event=show-2026-12-15-founders-open-mic-hosted-by-big-jake-bootstrap",
-      "source": "https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
-      "status": "verified",
-      "id": "concerts|2026-12-15|Founders Brewing Taproom|Founders Open Mic – hosted by Big Jake Bootstrap"
     },
     {
       "corridor": "concerts",
@@ -313,6 +301,18 @@
       "source": "https://www.ticketweb.com/event/chris-casello-trio-tip-top-deluxe-bar-tickets/14330584",
       "status": "verified",
       "id": "concerts|2026-12-19|Tip Top Deluxe Bar & Grill|Chris Casello Trio"
+    },
+    {
+      "corridor": "concerts",
+      "title": "THE HOLIDAY COMMUNITY COMEDY SHOW!!",
+      "venue": "Wealthy Theatre",
+      "date": "2026-12-19",
+      "time": "8:00 PM",
+      "genre": "Comedy",
+      "url": "https://grhappenings.com/?event=show-2026-12-19-the-holiday-community-comedy-show",
+      "source": "https://grcmc.org/event/the-holiday-community-comedy-show/1846",
+      "status": "verified",
+      "id": "concerts|2026-12-19|Wealthy Theatre|THE HOLIDAY COMMUNITY COMEDY SHOW!!"
     },
     {
       "corridor": "concerts",

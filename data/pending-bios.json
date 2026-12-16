@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15",
-  "count": 175,
+  "generated": "2026-12-16",
+  "count": 231,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -165,6 +165,26 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "Ghost Pipe, Cavalcade, Tongue (free, 21+)",
+      "week": "this",
+      "dates": [
+        "2026-12-18"
+      ],
+      "venue": "Mulligan's Pub",
+      "link": "https://mulliganspubgr.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "REVAMP Presents: Alt Night ($10 cover)",
+      "week": "this",
+      "dates": [
+        "2026-12-18"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Conflict For A Cause (with Annex Void, From This Point On, The Harbor Divide)",
       "week": "this",
       "dates": [
@@ -245,6 +265,57 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "Hot Girls, Red Belly, Ugly Boys (free, 21+)",
+      "week": "this",
+      "dates": [
+        "2026-12-19"
+      ],
+      "venue": "Mulligan's Pub",
+      "link": "https://mulliganspubgr.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Try N' See Love R&B",
+      "week": "this",
+      "dates": [
+        "2026-12-19"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "THE HOLIDAY COMMUNITY COMEDY SHOW!!",
+      "week": "this",
+      "dates": [
+        "2026-12-19"
+      ],
+      "venue": "Wealthy Theatre",
+      "link": "https://grcmc.org/event/the-holiday-community-comedy-show/1846",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "80's Night (Back to the 80's)",
+      "week": "this",
+      "dates": [
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "BassBin: Mellow, DatGuyBlue, Driz",
+      "week": "next",
+      "dates": [
+        "2026-12-21"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "6th Annual Park Theatre Open Mic Red & Green Party",
       "week": "next",
       "dates": [
@@ -295,6 +366,46 @@
       "added": "2026-12-10"
     },
     {
+      "artist": "Free Show Friday: The Moonrays (cosmic surf rock)",
+      "week": "next",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "Speciation Artisan Ales",
+      "link": "https://speciationartisanales.com/events/the-moonrays-fun-times-in-space-2026-dec",
+      "added": "2026-12-15"
+    },
+    {
+      "artist": "The Bloody Pickups, TBD (free, 21+)",
+      "week": "next",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "Mulligan's Pub",
+      "link": "https://mulliganspubgr.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "MGP Presents: DJ Dogfood & Friends",
+      "week": "next",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Psychoblab Showcase 13: Revenge of the Nog 2",
+      "week": "next",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/psychoblab-showcase-13-revenge-of-tip-top-deluxe-bar-tickets/15064923",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Pinball Disco ft. The DJ Bob Marino + Drop Catch + Slim Buddha + The Seventh",
       "week": "next",
       "dates": [
@@ -323,6 +434,16 @@
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/west-michigan-theatre-company-presents-cast-miscast-caberet-8pm/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "BassBin: DJ Phazer, AltoH, ODYS",
+      "week": "later",
+      "dates": [
+        "2026-12-28"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
     },
     {
       "artist": "Hypakritz (Ascend Lounge)",
@@ -405,6 +526,36 @@
       "added": "2026-11-19"
     },
     {
+      "artist": "New Year's Eve: Fermented Plague, Furnace Winds, Cast the Veil (free, 21+)",
+      "week": "later",
+      "dates": [
+        "2026-12-31"
+      ],
+      "venue": "Mulligan's Pub",
+      "link": "https://mulliganspubgr.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "New Year's Eve Bash: DJ Money Mike & Friends",
+      "week": "later",
+      "dates": [
+        "2026-12-31"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Hannah Rose Graves Band wsg Stevie Reidz & Co",
+      "week": "later",
+      "dates": [
+        "2026-12-31"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/hannah-rose-graves-band-stevie-tip-top-deluxe-bar-tickets/14450144",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Cultura Group presents FIESTA HOUSE",
       "week": "later",
       "dates": [
@@ -435,6 +586,36 @@
       "added": "2026-10-20"
     },
     {
+      "artist": "The Kennedy Affair Blues Band",
+      "week": "later",
+      "dates": [
+        "2027-01-02"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Unity in Music (free, 21+)",
+      "week": "later",
+      "dates": [
+        "2027-01-02"
+      ],
+      "venue": "Mulligan's Pub",
+      "link": "https://mulliganspubgr.com/",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Starfarm",
+      "week": "later",
+      "dates": [
+        "2027-01-02"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Lie. + ATJ + Zudocks + The Capstone Volunteers",
       "week": "later",
       "dates": [
@@ -443,6 +624,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/lie-atj-zudocks-the-pyramid-scheme-tickets/15070263",
       "added": "2026-11-27"
+    },
+    {
+      "artist": "Daniel's Bay Party with The Merrymen, Starchy Rips and The Critters",
+      "week": "later",
+      "dates": [
+        "2027-01-04"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/daniels-bay-party-with-the-tip-top-deluxe-bar-tickets/15089873",
+      "added": "2026-12-16"
     },
     {
       "artist": "Loners Club x Lucid Lyfestyles with WhoTheHellIsCarlo (18+)",
@@ -475,7 +666,7 @@
       "added": "2026-11-12"
     },
     {
-      "artist": "Deric Cahill – Natural Consequences",
+      "artist": "Deric Cahill – Natural Consequences (SOLD OUT)",
       "week": "later",
       "dates": [
         "2027-01-08"
@@ -505,6 +696,36 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "MexiCuba Trio",
+      "week": "later",
+      "dates": [
+        "2027-01-08"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "R&B ONLY LIVE",
+      "week": "later",
+      "dates": [
+        "2027-01-08"
+      ],
+      "venue": "GLC Live at 20 Monroe",
+      "link": "https://www.universe.com/events/r-b-only-live-grand-rapids-mi-tickets-T42C1X",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Elvis Birthday Bash with Sebastien Bordeaux, Kitten & The Tonis, Polyphonics, DJ Savage Matt",
+      "week": "later",
+      "dates": [
+        "2027-01-08"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/elvis-birthday-bash-with-sebastien-tip-top-deluxe-bar-tickets/15102433",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Jordan Rock (with Ricarlo Williams-Winston)",
       "week": "later",
       "dates": [
@@ -513,16 +734,6 @@
       "venue": "Elevation (at The Intersection)",
       "link": "https://www.etix.com/ticket/p/43260591/jordan-rock-grand-rapids-the-intersection-elevation",
       "added": "2026-10-19"
-    },
-    {
-      "artist": "Grand Theft After Dark",
-      "week": "later",
-      "dates": [
-        "2027-01-09"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/grand-theft-after-dark-the-pyramid-scheme-tickets/14377144",
-      "added": "2026-10-22"
     },
     {
       "artist": "Money Soup, with Austin Benzing Band",
@@ -543,6 +754,16 @@
       "venue": "Coral Gables (Saugatuck)",
       "link": "https://www.saugatuckcomedy.com/product/jayson-cross-tba/4RRNCHGAOIH62BPGCBL6ZSQO",
       "added": "2026-11-02"
+    },
+    {
+      "artist": "Blue Jam City",
+      "week": "later",
+      "dates": [
+        "2027-01-09"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
     },
     {
       "artist": "Halfway to Yesterday + Versatile + Julie's Bones + FuzzBuster",
@@ -575,6 +796,16 @@
       "added": "2026-12-10"
     },
     {
+      "artist": "Rachel Scanlon (Jan 14–16)",
+      "week": "later",
+      "dates": [
+        "2027-01-14"
+      ],
+      "venue": "Dr. Grins (at The B.O.B.)",
+      "link": "https://www.thebob.com/drgrins/comedian/index.html?id=1511",
+      "added": "2026-11-12"
+    },
+    {
       "artist": "BbyMutha",
       "week": "later",
       "dates": [
@@ -583,6 +814,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/bbymutha-the-pyramid-scheme-tickets/15088553",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Sunchaser",
+      "week": "later",
+      "dates": [
+        "2027-01-14"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
     },
     {
       "artist": "House Party: A Sweaty Love-Letter To The 2010s Rager",
@@ -615,16 +856,6 @@
       "added": "2026-11-12"
     },
     {
-      "artist": "Rachel Scanlon (Jan 15–16)",
-      "week": "later",
-      "dates": [
-        "2027-01-15"
-      ],
-      "venue": "Dr. Grins (at The B.O.B.)",
-      "link": "https://www.thebob.com/drgrins/comedian/index.html?id=1511",
-      "added": "2026-11-12"
-    },
-    {
       "artist": "Mark Lavengood Band (tickets on sale Nov 13, 9 AM)",
       "week": "later",
       "dates": [
@@ -638,11 +869,32 @@
       "artist": "Gimme Gimme Disco: The Ultimate ABBA & Disco Party",
       "week": "later",
       "dates": [
-        "2027-01-15"
+        "2027-01-15",
+        "2027-01-30"
       ],
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/gimme-gimme-disco-the-ultimate-abba-disco-party/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Hannah Laine",
+      "week": "later",
+      "dates": [
+        "2027-01-15"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "A Benefit for Dancing Daina w/ Nathan Walton & The Remedy, Hazy Past, Hawks & Owls String Band, Serita's Black Rose Duo",
+      "week": "later",
+      "dates": [
+        "2027-01-15"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/a-benefit-for-dancing-daina-tip-top-deluxe-bar-tickets/15105443",
+      "added": "2026-12-16"
     },
     {
       "artist": "Mega 80's – The Ultimate 80's Retro Party (Jan 16)",
@@ -705,6 +957,26 @@
       "added": "2026-12-10"
     },
     {
+      "artist": "The Untrustables",
+      "week": "later",
+      "dates": [
+        "2027-01-16"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Smokin' Dobroleles wsg Eric Langejans",
+      "week": "later",
+      "dates": [
+        "2027-01-16"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/smokin-dobroleles-wsg-eric-langejans-tip-top-deluxe-bar-tickets/15088273",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "The Bloody Pickups + The Ultraviolets + The Mannequins + Dog Skull",
       "week": "later",
       "dates": [
@@ -723,6 +995,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/chvrch-presents-dvsk-the-pyramid-scheme-tickets/15098243",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Ostia World Trio",
+      "week": "later",
+      "dates": [
+        "2027-01-21"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
     },
     {
       "artist": "Shapel Lacey (Jan 22)",
@@ -805,6 +1087,46 @@
       "added": "2026-10-23"
     },
     {
+      "artist": "Midnight Vinyl",
+      "week": "later",
+      "dates": [
+        "2027-01-23"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Emo Night LIVE w/ All American Throwbacks",
+      "week": "later",
+      "dates": [
+        "2027-01-23"
+      ],
+      "venue": "The Big Room",
+      "link": "https://www.eventbrite.com/e/emo-night-live-w-all-american-throwbacks-the-big-room-grand-rapids-mi-tickets-2003643645079",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "MSBOA All-State Band and Orchestra (Michigan Music Conference)",
+      "week": "later",
+      "dates": [
+        "2027-01-23"
+      ],
+      "venue": "DeVos Performance Hall",
+      "link": "https://www.ticketmaster.com/msboa-allstate-band-and-orchestra-grand-rapids-michigan-01-23-2027/event/08006583EF5092EA",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "MSVMA High School Honors Choir (Michigan Music Conference)",
+      "week": "later",
+      "dates": [
+        "2027-01-23"
+      ],
+      "venue": "DeVos Performance Hall",
+      "link": "https://www.ticketmaster.com/msvma-high-school-honors-choir-grand-rapids-michigan-01-23-2027/event/08006583EF5392EE",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "A Conversation with Pete Buttigieg",
       "week": "later",
       "dates": [
@@ -823,6 +1145,26 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/emo-night-karaoke-the-pyramid-scheme-tickets/14320564",
       "added": "2026-10-21"
+    },
+    {
+      "artist": "Edye & Mike",
+      "week": "later",
+      "dates": [
+        "2027-01-29"
+      ],
+      "venue": "Horrocks Market",
+      "link": "https://www.horrocksmarket.com/events",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "The Boltcutters with Julie's Bones",
+      "week": "later",
+      "dates": [
+        "2027-01-29"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/the-boltcutters-julies-bones-tip-top-deluxe-bar-tickets/15075573",
+      "added": "2026-12-16"
     },
     {
       "artist": "KPOP Night: K-Winterland",
@@ -915,6 +1257,26 @@
       "added": "2026-12-01"
     },
     {
+      "artist": "Nightsnake – Whitesnake Tribute (free; Wawyé Oasis Entertainment)",
+      "week": "later",
+      "dates": [
+        "2027-01-30"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/nightsnake/",
+      "added": "2026-12-01"
+    },
+    {
+      "artist": "Crooked Root",
+      "week": "later",
+      "dates": [
+        "2027-01-30"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/crooked-root-tip-top-deluxe-bar-tickets/15062793",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Lily Bomb + Zero Sun + Two Dollar Bills (rescheduled from Dec 9, 2026)",
       "week": "later",
       "dates": [
@@ -933,6 +1295,16 @@
       "venue": "Frederik Meijer Gardens & Sculpture Park",
       "link": "https://www.meijergardens.org/events/winter-nights-grand-rapids-ballet-2/",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Never Enough + Cause For Conflict + Shadehouse + Wavy Awakening",
+      "week": "later",
+      "dates": [
+        "2027-02-03"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/never-enough-cause-for-the-pyramid-scheme-tickets/15102373",
+      "added": "2026-12-16"
     },
     {
       "artist": "Broken Glass (Jewish Theatre Grand Rapids, Feb 4–14)",
@@ -954,6 +1326,16 @@
       "venue": "Gun Lake Casino Resort",
       "link": "https://gunlakecasino.com/event/brena-7/",
       "added": "2026-12-08"
+    },
+    {
+      "artist": "King Ink + WIlson Ave + New Troy + Green Acres",
+      "week": "later",
+      "dates": [
+        "2027-02-05"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/king-ink-wilson-ave-the-pyramid-scheme-tickets/14434694",
+      "added": "2026-12-16"
     },
     {
       "artist": "Smells Like Nirvana (with Dead Original)",
@@ -1046,14 +1428,24 @@
       "added": "2026-10-19"
     },
     {
-      "artist": "Femtronica Pop-Up (with Ganja Girl, Veronica Eileen, Prim, K-Lala)",
+      "artist": "Weird Valentine's Day ft. Spencer LaJoye + Big Kid Fun + Kylee Phillips + Chris DuPont + Kyle Joe + Sammie Hershock",
       "week": "later",
       "dates": [
         "2027-02-11"
       ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/femtronica-pop-up-ft-ganja-the-pyramid-scheme-tickets/14435534",
-      "added": "2026-11-16"
+      "venue": "Wealthy Theatre",
+      "link": "https://www.ticketweb.com/event/weird-valentines-day-ft-spencer-the-wealthy-theatre-tickets/15102723",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Daniel Adam Maltz, pianoforte (free)",
+      "week": "later",
+      "dates": [
+        "2027-02-11"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/daniel-maltz-pianoforte",
+      "added": "2026-12-16"
     },
     {
       "artist": "Kawaii Rave",
@@ -1096,7 +1488,7 @@
       "added": "2026-10-19"
     },
     {
-      "artist": "Nathan Walton & the Remedy, with Y-Not",
+      "artist": "Spuddies",
       "week": "later",
       "dates": [
         "2027-02-13"
@@ -1104,6 +1496,16 @@
       "venue": "Lowell Arts at Sound Check",
       "link": "https://www.lowellarts.org/music-concerts/lowell-arts-at-sound-check",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Femtronica Pop-Up (with Ganja Girl, Veronica Eileen, Prim, K-Lala)",
+      "week": "later",
+      "dates": [
+        "2027-02-13"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/femtronica-pop-up-ft-ganja-the-pyramid-scheme-tickets/14435534",
+      "added": "2026-11-16"
     },
     {
       "artist": "Tate Butts – The Something To Believe In Tour",
@@ -1114,6 +1516,26 @@
       "venue": "The Stache (at The Intersection)",
       "link": "https://www.etix.com/ticket/p/51767331/tate-butts-the-something-to-believe-in-tour-grand-rapids-the-intersection-the-stache",
       "added": "2026-11-12"
+    },
+    {
+      "artist": "Combust + Imposter + Neolithic + The Divide + Shrink Ray",
+      "week": "later",
+      "dates": [
+        "2027-02-15"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/combust-imposter-neolithic-the-pyramid-scheme-tickets/15084243",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Winter Nights: Salsa Night (Amanda Stuart Dance)",
+      "week": "later",
+      "dates": [
+        "2027-02-16"
+      ],
+      "venue": "Frederik Meijer Gardens & Sculpture Park",
+      "link": "https://www.meijergardens.org/events/winter-nights-salsa/",
+      "added": "2026-12-16"
     },
     {
       "artist": "Riley! (with Super Sometimes, Leisure Hour, Shoreline)",
@@ -1144,6 +1566,16 @@
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/small-town-titans-ssmall-town-titans-scotty-austin-formerly-of-saving-abel-w-shallow-sidecotty-austin-formerly-of-saving-abel-w-shallow-side/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Grand Rapids Ballet: Alice in Wonderland (Feb 19–21)",
+      "week": "later",
+      "dates": [
+        "2027-02-19"
+      ],
+      "venue": "DeVos Performance Hall",
+      "link": "https://www.ticketmaster.com/grand-rapids-ballet-alice-in-wonderland-grand-rapids-michigan-02-19-2027/event/08006494D1448DB4",
+      "added": "2026-12-16"
     },
     {
       "artist": "Buffalo Traffic Jam – Pictures of You Tour",
@@ -1194,6 +1626,36 @@
       "venue": "Gun Lake Casino Resort",
       "link": "https://gunlakecasino.com/event/hairmania-4/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "DOOM GONG",
+      "week": "later",
+      "dates": [
+        "2027-02-21"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/doom-gong-the-pyramid-scheme-tickets/15089263",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Beijing Guitar Duo",
+      "week": "later",
+      "dates": [
+        "2027-02-23"
+      ],
+      "venue": "Knickerbocker Theatre (Hope College)",
+      "link": "https://calendar.hope.edu/event/beijing-guitar-duo",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Winter Nights: GreenHOUSE – Hipster Disco (with marsfade)",
+      "week": "later",
+      "dates": [
+        "2027-02-23"
+      ],
+      "venue": "Frederik Meijer Gardens & Sculpture Park",
+      "link": "https://www.meijergardens.org/events/winter-nights-hipster-disco/",
+      "added": "2026-12-16"
     },
     {
       "artist": "(Hed) P.E. + Primer 55",
@@ -1326,6 +1788,16 @@
       "added": "2026-10-19"
     },
     {
+      "artist": "Hairbanger's Ball – 80's Hair Rock Tribute",
+      "week": "later",
+      "dates": [
+        "2027-03-05"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/hairbangers-ball-4/",
+      "added": "2026-12-15"
+    },
+    {
       "artist": "Matt Schuster – Acoustic Nights Tour",
       "week": "later",
       "dates": [
@@ -1354,6 +1826,16 @@
       "venue": "Midtown GR (at Studio Park)",
       "link": "https://www.themidtowngr.com/shows-events/detail/River-City-Improv",
       "added": "2026-11-18"
+    },
+    {
+      "artist": "SPERITAS Concert",
+      "week": "later",
+      "dates": [
+        "2027-03-06"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/chapel-choir-concert-9615",
+      "added": "2026-12-16"
     },
     {
       "artist": "August the Band, with Dave's at 7",
@@ -1546,6 +2028,16 @@
       "added": "2026-12-09"
     },
     {
+      "artist": "Pat Reedy & The Longtime Goners with Rachel Brooke",
+      "week": "later",
+      "dates": [
+        "2027-04-01"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/pat-reedy-the-longtime-tip-top-deluxe-bar-tickets/15102603",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Jason Leech ★ ft. LATE TRACKS, Blüejay & Charlotte Webb",
       "week": "later",
       "dates": [
@@ -1564,6 +2056,16 @@
       "venue": "Calvin University Chapel",
       "link": "https://calvin.edu/events/tiffany-engle-faculty-recital-1806778800",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Blues for Greeny – The Music of Peter Green",
+      "week": "later",
+      "dates": [
+        "2027-04-03"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/blues-for-greeny-the-tip-top-deluxe-bar-tickets/15105563",
+      "added": "2026-12-16"
     },
     {
       "artist": "Calvin Jazz Band Spring Concert",
@@ -1627,6 +2129,16 @@
       "added": "2026-10-23"
     },
     {
+      "artist": "Jordan Moore – Too Good To Let Go",
+      "week": "later",
+      "dates": [
+        "2027-04-16"
+      ],
+      "venue": "The Stache (at The Intersection)",
+      "link": "https://www.etix.com/ticket/p/89617721/jordan-moore-grand-rapids-the-intersection-the-stache",
+      "added": "2026-12-15"
+    },
+    {
       "artist": "River City Improv (Apr 17)",
       "week": "later",
       "dates": [
@@ -1667,6 +2179,16 @@
       "added": "2026-11-17"
     },
     {
+      "artist": "Lituation Tour (Boosie BadAzz, Webbie, Juvenile, Ying Yang Twins & more)",
+      "week": "later",
+      "dates": [
+        "2027-04-23"
+      ],
+      "venue": "Van Andel Arena",
+      "link": "https://www.ticketmaster.com/lituation-tour-grand-rapids-michigan-04-23-2027/event/080065869AE23150",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Roosevelt Diggs",
       "week": "later",
       "dates": [
@@ -1675,6 +2197,26 @@
       "venue": "Lowell Arts at Sound Check",
       "link": "https://www.lowellarts.org/music-concerts/lowell-arts-at-sound-check",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Bed By 10pm – 30+ Daytime Clubbing",
+      "week": "later",
+      "dates": [
+        "2027-04-24"
+      ],
+      "venue": "Elevation (at The Intersection)",
+      "link": "https://www.etix.com/ticket/p/60342416/bed-by-10pm-30daytime-clubbing-grand-rapids-the-intersection-elevation",
+      "added": "2026-12-16"
+    },
+    {
+      "artist": "Chapel Choir with Calvin University Capella: Rachmaninoff All Night Vigil",
+      "week": "later",
+      "dates": [
+        "2027-04-24"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/combined-choral-concert",
+      "added": "2026-12-16"
     },
     {
       "artist": "Calvin Symphonic Band Concert (Apr 27)",
@@ -1695,6 +2237,16 @@
       "venue": "Elevation (at The Intersection)",
       "link": "https://www.etix.com/ticket/p/57478208/southall-hills-and-valleys-tour-grand-rapids-the-intersection-elevation",
       "added": "2026-11-19"
+    },
+    {
+      "artist": "Janice Carissa, Piano",
+      "week": "later",
+      "dates": [
+        "2027-04-30"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/janice-carissa-piano",
+      "added": "2026-12-16"
     },
     {
       "artist": "Revival: The Creedence Clearwater Story",
@@ -1757,6 +2309,16 @@
       "venue": "DeVos Performance Hall",
       "link": "https://www.ticketmaster.com/michael-blaustein-bad-bad-boy-grand-rapids-michigan-05-21-2027/event/08006545D249597E",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Josh Johnson's Comedy Band Camp",
+      "week": "later",
+      "dates": [
+        "2027-06-12"
+      ],
+      "venue": "DeVos Performance Hall",
+      "link": "https://www.ticketmaster.com/josh-johnsons-comedy-band-camp-grand-rapids-michigan-06-12-2027/event/0800656EF05B92C2",
+      "added": "2026-12-16"
     }
   ]
 }

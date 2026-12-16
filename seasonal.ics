@@ -150,23 +150,6 @@ URL:https://www.meijergardens.org/christmas-holiday-traditions/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-01-cultural-sounds-of-the-season-with-santa-at-meije@gr-season
- al
-DTSTAMP:20261102T120000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261216
-SUMMARY:Cultural Sounds of the Season with Santa at Meijer Gardens
-LOCATION:Frederik Meijer Gardens\, 1000 E Beltline Ave NE\, Grand Rapids\,
-  MI
-DESCRIPTION:Santa Visit. Tuesdays Dec 1\, 8 & 15 · 6–8 PM · seasonal music
-  and a visit with Santa. Info: https://www.meijergardens.org/events/cultu
- ral-sounds-of-the-season-with-santa/?occurrence=2026-12-01 (confirm detai
- ls with the organizer)
-URL:https://www.meijergardens.org/events/cultural-sounds-of-the-season-wit
- h-santa/?occurrence=2026-12-01
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-03-victorian-christmas-winter-afternoon-tea-at-high-@gr-season
  al
 DTSTAMP:20261023T120000Z
@@ -301,6 +284,20 @@ DESCRIPTION:Winter Flower Show. Sat Jan 23 (sales 9 AM–5 PM\, display 12–5
  ty/ (confirm details with the organizer)
 URL:https://www.meijergardens.org/events/2027-orchid-show-presented-by-gra
  nd-valley-orchid-society/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-04-beauty-and-the-beast-themed-afternoon-tea-at-high@gr-season
+ al
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270301
+SUMMARY:Beauty and the Beast Themed Afternoon Tea at High Tea GR
+LOCATION:High Tea GR\, 1522 Wealthy St SE\, Grand Rapids\, MI
+DESCRIPTION:Holiday Tea. Feb 4–28\, 2027 · Thu–Sun 10 AM–5:30 PM (last sea
+ ting 4 PM). Info: https://www.highteagr.com/events/beauty-and-the-beast-t
+ hemed-menu (confirm details with the organizer)
+URL:https://www.highteagr.com/events/beauty-and-the-beast-themed-menu
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
