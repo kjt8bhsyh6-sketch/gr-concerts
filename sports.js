@@ -4,7 +4,7 @@
 //   link = the team's OFFICIAL ticket page, added = the date you added it (NEW badge for 7 days).
 // SEASON_NOTES: teams not playing right now get a short note card instead of games.
 // Remove a team's note once its games are listed in GAMES.
-const SPORTS_UPDATED = "Dec 16, 2026";
+const SPORTS_UPDATED = "Dec 17, 2026";
 const TEAMS = [
   { name:"Grand Rapids Griffins", sport:"Hockey (AHL)", site:"https://griffinshockey.com/schedule/home-schedule" },
   { name:"Grand Rapids Gold", sport:"Basketball (NBA G League)", site:"https://grandrapids.gleague.nba.com/schedule" },
@@ -12,6 +12,7 @@ const TEAMS = [
   { name:"West Michigan Whitecaps", sport:"Baseball (MiLB, High-A)", site:"https://www.milb.com/west-michigan/schedule" },
   { name:"AC Grand Rapids", sport:"Soccer (MLS NEXT Pro)", site:"https://www.acgrandrapids.com/" },
   { name:"Great Lakes Invitational", sport:"Hockey (NCAA)", site:"https://www.vanandelarena.com/events/2026/great-lakes-invitational" },
+  { name:"Michigan vs. Michigan State Men's & Women's Soccer Exhibition Doubleheader", sport:"Soccer (NCAA exhibition)", site:"https://www.amwaystadium.com/events/2027/michigan-vs-michigan-state-mens--womens-soccer-exhibition" },
 ];
 const GAMES = [
   { team:"Grand Rapids Griffins", opponent:"Milwaukee Admirals", date:"2026-12-18", time:"7:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },
@@ -135,6 +136,7 @@ const GAMES = [
   { team:"Grand Rapids Rise", opponent:"NorCal Rumble", date:"2027-04-07", time:"7:00 PM", venue:"Van Andel Arena", link:"https://mlvb.com/teams/grand-rapids-rise/schedule", added:"2026-10-31" },
   { team:"Grand Rapids Rise", opponent:"Vegas Thrill", date:"2027-04-10", time:"7:00 PM", venue:"Van Andel Arena", link:"https://mlvb.com/teams/grand-rapids-rise/schedule", added:"2026-10-31" },
   { team:"Grand Rapids Rise", opponent:"DC Flight", date:"2027-04-18", time:"2:00 PM", venue:"Van Andel Arena", link:"https://mlvb.com/teams/grand-rapids-rise/schedule", added:"2026-10-31" },
+  { team:"Michigan vs. Michigan State Men's & Women's Soccer Exhibition Doubleheader", opponent:"Michigan vs. Michigan State", date:"2027-04-10", time:"1:15 PM", venue:"Amway Stadium", link:"https://www.ticketmaster.com/michigan-vs-michigan-state-mens-womens-grand-rapids-michigan-04-10-2027/event/0800656DE87D9B20", added:"2026-12-17" },
 ];
 const SEASON_NOTES = [
   { team:"AC Grand Rapids", venue:"Amway Stadium", text:"New pro soccer club (MLS NEXT Pro). The first home match is Friday, March 19, 2027, at the new Amway Stadium (230 Winter Ave NW, downtown Westside). Opponent TBA.", link:"https://www.mlsnextpro.com/news/friday-night-lights-inaugural-home-opener-set-for-friday-march-19-2027", added:"2026-10-19" },

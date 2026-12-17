@@ -5,11 +5,9 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 16, 2026";
+const LAST_UPDATED = "Dec 17, 2026";
 const CONCERTS = [
   { week:"this", artist:"Annie (Civic Theatre production, Nov 20–Dec 20)", venue:"Grand Rapids Civic Theatre", date:"2026-11-20", time:"7:30 PM", genre:"Musical", link:"https://www.grct.org/annie/", added:"2026-10-19" },
-  { week:"this", artist:"GR Symphony: The Muppet Christmas Carol in Concert", venue:"DeVos Performance Hall", date:"2026-12-16", time:"7:30 PM", genre:"Orchestral", link:"https://www.devosperformancehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in-concert-live-to-film", added:"2026-10-19" },
-  { week:"this", artist:"Jamie Dionne & Guests: Arts Marketplace Benefit (holiday concert)", venue:"Midtown GR (at Studio Park)", date:"2026-12-16", time:"7:00 PM", genre:"Holiday", link:"https://www.themidtowngr.com/shows-events/detail/Jamie-Dionne-Guests-Arts-Marketplace-Benefit", added:"2026-10-24" },
   { week:"this", artist:"GR Symphony: The Muppet Christmas Carol in Concert", venue:"DeVos Performance Hall", date:"2026-12-17", time:"7:30 PM", genre:"Orchestral", link:"https://www.devosperformancehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in-concert-live-to-film", added:"2026-10-19" },
   { week:"this", artist:"Michael Longfellow (Dec 17–19)", venue:"Dr. Grins (at The B.O.B.)", date:"2026-12-17", time:"Showtimes on venue site", genre:"Comedy", link:"https://www.thebob.com/drgrins/comedian/index.html?id=1507", added:"2026-10-19" },
   { week:"this", artist:"Candlelight: Christmas Classics (Dec 17)", venue:"Wealthy Theatre", date:"2026-12-17", time:"6:30 PM", genre:"Holiday", link:"https://grcmc.org/event/candlelight-christmas-classics/1707", added:"2026-10-19" },
@@ -600,4 +598,6 @@ const CONCERTS = [
   { week:"later", artist:"Travis Tritt 2027 (with Little Texas)", venue:"Soaring Eagle Casino & Resort", date:"2027-10-01", time:"8:00 PM", genre:"Country", link:"https://soaringeaglecasino.com/events/travis-tritt/", added:"2026-12-16" },
   { week:"later", artist:"Winter Nights: Salsa Night (Amanda Stuart Dance)", venue:"Frederik Meijer Gardens & Sculpture Park", date:"2027-02-16", time:"6:00 PM", genre:"Dance", link:"https://www.meijergardens.org/events/winter-nights-salsa/", added:"2026-12-16" },
   { week:"later", artist:"Winter Nights: GreenHOUSE – Hipster Disco (with marsfade)", venue:"Frederik Meijer Gardens & Sculpture Park", date:"2027-02-23", time:"6:00 PM", genre:"Dance Party", link:"https://www.meijergardens.org/events/winter-nights-hipster-disco/", added:"2026-12-16" },
+  { week:"later", artist:"Magoo", venue:"The Stache (at The Intersection)", date:"2027-03-25", time:"8:00 PM", genre:"Bluegrass", link:"https://sectionlive.com/event/magoo/the-stache/grand-rapids-michigan/", added:"2026-12-17" },
+  { week:"later", artist:"Dizgo + Fireside Collective", venue:"The Stache (at The Intersection)", date:"2027-04-23", time:"7:30 PM", genre:"Live Music", link:"https://sectionlive.com/event/dizgo-fireside-collective/the-stache/grand-rapids-michigan/", added:"2026-12-17" },
 ];

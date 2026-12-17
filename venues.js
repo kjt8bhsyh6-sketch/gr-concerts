@@ -47,7 +47,7 @@ const VENUES = {
   "Dr. Grins (at The B.O.B.)": "The B.O.B., 20 Monroe Ave NW, Grand Rapids, MI 49503",
   "Acrisure Amphitheater": "201 Market Ave SW, Grand Rapids, MI 49503",
   "LMCU Ballpark": "4500 W River Dr NE, Comstock Park, MI 49321",
-  "Amway Stadium": "230 Winter Ave NW, Grand Rapids, MI 49504",
+  "Amway Stadium": "230 Winter Ave NW, Grand Rapids, MI 49503",
   "Park Theatre (Holland)": "Park Theatre, 248 S River Ave, Holland, MI 49423",
   "Jack H. Miller Center for Musical Arts": "Jack H. Miller Center for Musical Arts, 221 Columbia Ave, Holland, MI 49423",
   "Knickerbocker Theatre (Hope College)": "Knickerbocker Theatre, 86 E 8th St, Holland, MI 49423",

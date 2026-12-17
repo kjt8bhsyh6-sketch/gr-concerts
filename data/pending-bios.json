@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16",
-  "count": 231,
+  "generated": "2026-12-17",
+  "count": 233,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -1958,6 +1958,16 @@
       "added": "2026-11-23"
     },
     {
+      "artist": "Magoo",
+      "week": "later",
+      "dates": [
+        "2027-03-25"
+      ],
+      "venue": "The Stache (at The Intersection)",
+      "link": "https://sectionlive.com/event/magoo/the-stache/grand-rapids-michigan/",
+      "added": "2026-12-17"
+    },
+    {
       "artist": "Ninth Key",
       "week": "later",
       "dates": [
@@ -2187,6 +2197,16 @@
       "venue": "Van Andel Arena",
       "link": "https://www.ticketmaster.com/lituation-tour-grand-rapids-michigan-04-23-2027/event/080065869AE23150",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Dizgo + Fireside Collective",
+      "week": "later",
+      "dates": [
+        "2027-04-23"
+      ],
+      "venue": "The Stache (at The Intersection)",
+      "link": "https://sectionlive.com/event/dizgo-fireside-collective/the-stache/grand-rapids-michigan/",
+      "added": "2026-12-17"
     },
     {
       "artist": "Roosevelt Diggs",

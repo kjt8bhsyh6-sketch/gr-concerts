@@ -57,34 +57,6 @@ DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/20
 URL:https://www.crowdwork.com/e/2026-winter-sketch-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-16-gr-symphony-the-muppet-christmas-carol-in-concert@gr-concer
- ts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261216T193000
-DTEND;TZID=America/Detroit:20261216T223000
-SUMMARY:GR Symphony: The Muppet Christmas Carol in Concert
-LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
-DESCRIPTION:Orchestral\, 7:30 PM. Tickets/info: https://www.devosperforman
- cehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in
- -concert-live-to-film (confirm details with the venue)
-URL:https://www.devosperformancehall.com/events/2026/gr-symphony-presents-
- the-muppet-christmas-carol-in-concert-live-to-film
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-16-jamie-dionne-guests-arts-marketplace-benef-1bvkuw@gr-concer
- ts
-DTSTAMP:20261024T120000Z
-DTSTART;TZID=America/Detroit:20261216T190000
-DTEND;TZID=America/Detroit:20261216T220000
-SUMMARY:Jamie Dionne & Guests: Arts Marketplace Benefit (holiday concert)
-LOCATION:Midtown GR (at Studio Park)\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 7:00 PM. Tickets/info: https://www.themidtowngr.com/
- shows-events/detail/Jamie-Dionne-Guests-Arts-Marketplace-Benefit (confirm
-  details with the venue)
-URL:https://www.themidtowngr.com/shows-events/detail/Jamie-Dionne-Guests-A
- rts-Marketplace-Benefit
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-16-hope-repertory-theatre-it-s-a-wonderful-li-1tjtev@gr-concer
  ts
 DTSTAMP:20261216T120000Z
@@ -5514,6 +5486,18 @@ DESCRIPTION:Comedy\, 8:00 PM. Tickets/info: https://www.crowdwork.com/e/li
 URL:https://www.crowdwork.com/e/live-tcp-role-play-play-roll-8pm
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-25-magoo@gr-concerts
+DTSTAMP:20261217T120000Z
+DTSTART;TZID=America/Detroit:20270325T200000
+DTEND;TZID=America/Detroit:20270325T230000
+SUMMARY:Magoo
+LOCATION:The Stache (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Bluegrass\, 8:00 PM. Tickets/info: https://sectionlive.com/eve
+ nt/magoo/the-stache/grand-rapids-michigan/ (confirm details with the venu
+ e)
+URL:https://sectionlive.com/event/magoo/the-stache/grand-rapids-michigan/
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-03-26-the-huey-lewis-and-the-news-experience@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20270326T190000
@@ -6516,6 +6500,19 @@ LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
 DESCRIPTION:Rock\, 8:00 PM. Tickets/info: https://soaringeaglecasino.com/e
  vents/toto-50th-anniversary-tour/ (confirm details with the venue)
 URL:https://soaringeaglecasino.com/events/toto-50th-anniversary-tour/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-23-dizgo-fireside-collective@gr-concerts
+DTSTAMP:20261217T120000Z
+DTSTART;TZID=America/Detroit:20270423T193000
+DTEND;TZID=America/Detroit:20270423T223000
+SUMMARY:Dizgo + Fireside Collective
+LOCATION:The Stache (at The Intersection)\, Grand Rapids\, MI
+DESCRIPTION:Live Music\, 7:30 PM. Tickets/info: https://sectionlive.com/ev
+ ent/dizgo-fireside-collective/the-stache/grand-rapids-michigan/ (confirm 
+ details with the venue)
+URL:https://sectionlive.com/event/dizgo-fireside-collective/the-stache/gra
+ nd-rapids-michigan/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-24-menopause-the-musical@gr-concerts

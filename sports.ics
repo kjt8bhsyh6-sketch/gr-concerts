@@ -660,6 +660,21 @@ DESCRIPTION:Volleyball (MLV)\, 7:00 PM. Tickets/info: https://mlvb.com/tea
 URL:https://mlvb.com/teams/grand-rapids-rise/schedule
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-04-10-michigan-vs-michigan-state-men-s-women-s-s-xol2xg@gr-concer
+ ts
+DTSTAMP:20261217T120000Z
+DTSTART;TZID=America/Detroit:20270410T131500
+DTEND;TZID=America/Detroit:20270410T161500
+SUMMARY:Michigan vs. Michigan State Men's & Women's Soccer Exhibition Doub
+ leheader — Michigan vs. Michigan State
+LOCATION:Amway Stadium\, Grand Rapids\, MI
+DESCRIPTION:Soccer (NCAA exhibition)\, 1:15 PM. Tickets/info: https://www.
+ ticketmaster.com/michigan-vs-michigan-state-mens-womens-grand-rapids-mich
+ igan-04-10-2027/event/0800656DE87D9B20 (confirm details with the venue)
+URL:https://www.ticketmaster.com/michigan-vs-michigan-state-mens-womens-gr
+ and-rapids-michigan-04-10-2027/event/0800656DE87D9B20
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-13-west-michigan-whitecaps-vs-south-bend-cubs@gr-concerts
 DTSTAMP:20261025T120000Z
 DTSTART;TZID=America/Detroit:20270413T183500

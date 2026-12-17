@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-16",
+  "week_start": "2026-12-17",
   "week_end": "2026-12-20",
-  "generated": "2026-12-16T06:34:43-05:00",
-  "commit": "3525059",
+  "generated": "2026-12-17T05:38:59-05:00",
+  "commit": "fcfe577",
   "status": "checked",
   "events": [
     {
@@ -72,42 +72,6 @@
       "end": "2026-12-18",
       "when": "Sun Dec 6 (2–4 PM) & Fri Dec 18 (5:30–8 PM)",
       "id": "seasonal|2026-12-06|High Tea GR, 1522 Wealthy St SE|A Dramatic Reading of Charles Dickens' A Christmas Carol at High Tea GR"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Jamie Dionne & Guests: Arts Marketplace Benefit (holiday concert)",
-      "venue": "Midtown GR (at Studio Park)",
-      "date": "2026-12-16",
-      "time": "7:00 PM",
-      "genre": "Holiday",
-      "url": "https://grhappenings.com/?event=show-2026-12-16-jamie-dionne-guests-arts-marketplace-benef-1bvkuw",
-      "source": "https://www.themidtowngr.com/shows-events/detail/Jamie-Dionne-Guests-Arts-Marketplace-Benefit",
-      "status": "verified",
-      "id": "concerts|2026-12-16|Midtown GR (at Studio Park)|Jamie Dionne & Guests: Arts Marketplace Benefit (holiday concert)"
-    },
-    {
-      "corridor": "concerts",
-      "title": "GR Symphony: The Muppet Christmas Carol in Concert",
-      "venue": "DeVos Performance Hall",
-      "date": "2026-12-16",
-      "time": "7:30 PM",
-      "genre": "Orchestral",
-      "url": "https://grhappenings.com/?event=show-2026-12-16-gr-symphony-the-muppet-christmas-carol-in-concert",
-      "source": "https://www.devosperformancehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in-concert-live-to-film",
-      "status": "verified",
-      "id": "concerts|2026-12-16|DeVos Performance Hall|GR Symphony: The Muppet Christmas Carol in Concert"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Dailey & Vincent: Candy Canes & Coal",
-      "venue": "Holland Civic Center Place",
-      "date": "2026-12-17",
-      "time": "7:30 PM",
-      "genre": "Bluegrass",
-      "url": "https://grhappenings.com/?event=show-2026-12-17-dailey-vincent-candy-canes-coal",
-      "source": "https://hollandciviccenter.com/event/dailey-vincent-candy-canes-coal/",
-      "status": "verified",
-      "id": "concerts|2026-12-17|Holland Civic Center Place|Dailey & Vincent: Candy Canes & Coal"
     },
     {
       "corridor": "concerts",
