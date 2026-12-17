@@ -398,3 +398,53 @@ body.app-page header > .refresh-btn { display: none !important; }
   .ptr.spin .ptr-spin { animation: none; }
   body.app-page * { transition: none !important; }
 }
+
+/* MOCKUP v1 (get-the-app): Android live on Google Play, iPhone coming soon. */
+.ap-get {
+  margin: 20px 0 0;
+  background: var(--cream);
+  color: var(--teal);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  max-width: 34rem;
+}
+.ap-get-h {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  color: var(--teal);
+}
+.ap-get-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.ap-play {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  flex: none;
+}
+.ap-play img { display: block; height: 56px; width: auto; }
+.ap-ios {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #33505a;
+}
+.ap-get-note {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #33505a;
+}
+.ap-final .ap-play { margin-right: 4px; }
+.ap-final .ap-actions { align-items: center; }
+.ap-final .ap-play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+body.app-page .footer-tm { margin: 4px 0 0; font-size: 0.8125rem; color: var(--ink-muted); }

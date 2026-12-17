@@ -104,3 +104,40 @@ html.grh-no-app-banner .app-banner { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .app-banner, .app-banner * { transition: none !important; }
 }
+
+/* MOCKUP v1 (get-the-app): official Google Play badge in the shared strip.
+   Current official badge (en-play-badge.png, 817x242, transparent corners).
+   Clear space around the badge is kept with padding/gaps. */
+.app-banner { min-height: 64px; }
+.app-banner-in { gap: 10px; }
+.app-banner-play {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 2px 0;
+  border-radius: 6px;
+}
+.app-banner-play img {
+  display: block;
+  height: 42px;
+  width: auto;
+}
+.app-banner-txt { line-height: 1.3; }
+@media (max-width: 520px) {
+  .app-banner-learn { display: none; }
+  .app-banner-in { padding-right: 6px; }
+}
+@media (max-width: 390px) {
+  .app-banner-in { gap: 10px; padding-left: 12px; }
+  .app-banner-play img { height: 40px; }
+  .app-banner-txt { font-size: 0.875rem; }
+}
+@media (min-width: 821px) {
+  .app-banner { min-height: 64px; }
+  .app-banner-in { gap: 16px; }
+  .app-banner-play img { height: 48px; }
+}

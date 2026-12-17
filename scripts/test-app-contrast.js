@@ -174,7 +174,7 @@ test('default text keeps one nav row and the reserved banner height; 200% text d
   const b = await openBrowser();
   try {
     await b.send('Page.enable');
-    for (const [file, width, bannerH] of [['index.html', 320, 76], ['index.html', 390, 76], ['index.html', 1280, 52], ['app.html', 320, 0], ['app.html', 390, 0], ['app.html', 1280, 0]]) {
+    for (const [file, width, bannerH] of [['index.html', 320, 64], ['index.html', 390, 64], ['index.html', 1280, 64], ['app.html', 320, 0], ['app.html', 390, 0], ['app.html', 1280, 0]]) {
       await go(b, base + '/' + file, width);
       const lay = await b.ev(LAYOUT);
       assert.deepEqual(lay.navPast, [], file + ' ' + width + ' nav past the viewport');
@@ -194,7 +194,7 @@ test('default text keeps one nav row and the reserved banner height; 200% text d
       if (file === 'index.html') {
         assert.notEqual(lay.bannerOverflow, 'hidden', '200% banner must not clip');
         assert.equal(lay.textInside, true, '200% banner text stays inside the strip');
-        assert.ok(lay.bannerH >= (width >= 821 ? 52 : 76), '200% banner grew or held its minimum, got ' + lay.bannerH);
+        assert.ok(lay.bannerH >= 64, '200% banner grew or held its minimum, got ' + lay.bannerH);
       }
     }
   } finally { b.close(); srv.close(); }
