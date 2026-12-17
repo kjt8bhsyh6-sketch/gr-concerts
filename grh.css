@@ -2937,15 +2937,26 @@
   height: 44px !important;
   min-height: 44px !important;
 }
-.section-nav .hdr-submit:hover { background: rgba(242, 169, 59, 0.24); color: #fff !important; }
+/* Desktop nav pill: the section-nav link rules above (.section-nav a, with !important color) outrank
+   .hdr-submit, so restate the pill on the more specific selector (Sam QA P2, PR #49). */
+.section-nav a.hdr-submit {
+  padding: 0 14px;
+  border: 1.5px solid #F2A93B;
+  border-bottom: 1.5px solid #F2A93B !important;
+  border-radius: 999px;
+  background: rgba(242, 169, 59, 0.12);
+  color: #F7C873 !important;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.section-nav a.hdr-submit:hover { background: rgba(242, 169, 59, 0.24); color: #fff !important; }
+.section-nav a.hdr-submit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .hdr-submit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .section-nav .nav-account { margin-left: 0 !important; }
-.hdr-submit .hs-short { display: none; }
 /* Phone (<700px): compact "+ Submit" pill in the top row, left of Search and
    Filters; the small "Thu, Dec 17" date is hidden there (the day heading below
    still shows the date). Nav row unchanged, no extra row. */
 .hdr-submit-top { display: none; }
-.hdr-submit .hs-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 699px) {
   .section-nav .hdr-submit { display: none !important; }
   .section-nav .nav-account { margin-left: auto !important; }
@@ -2965,5 +2976,4 @@
   .hdr-submit-top { display: none !important; }
   .hdr-submit-row { display: flex; justify-content: flex-end; padding: 2px 16px 6px; }
   .hdr-submit-row .hdr-submit { display: inline-flex !important; margin: 0; padding: 0 12px; font-size: 0.875rem; }
-  .hdr-submit-row .hs-long { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
 }

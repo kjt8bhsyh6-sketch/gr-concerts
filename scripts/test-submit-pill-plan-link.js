@@ -101,6 +101,22 @@ test('browser: Submit pill placement and size; details-only app link; none on ph
       assert.equal(pills[0][0], '+ Submit an event', file + ' desktop pill text');
       assert.match(pills[0][2], /^\/submit(\.html)?$/, file + ' desktop pill href');
       assert.ok(pills[0][3] >= 44 && pills[0][4] >= 44, file + ' desktop pill >= 44px');
+      // Computed style: the desktop nav pill must be the gold-outlined pill from mockup v1, not a plain nav link
+      // (regression guard for Sam QA P2 on PR #49: .section-nav a rules outranked .hdr-submit).
+      const cs = await b.ev("(function(){var a=document.querySelector('.section-nav a.hdr-submit');var c=getComputedStyle(a);var r=a.getBoundingClientRect();return {bt:c.borderTopWidth,bb:c.borderBottomWidth,bc:c.borderTopColor,bbc:c.borderBottomColor,bs:c.borderTopStyle,bls:c.borderLeftStyle,bl:c.borderLeftWidth,br:c.borderLeftColor,radius:c.borderTopLeftRadius,bg:c.backgroundColor,color:c.color,pl:c.paddingLeft,pr:c.paddingRight,h:Math.round(r.height)};})()");
+      assert.equal(cs.bs, 'solid', file + ' desktop pill border style');
+      // Chrome rounds used border widths down to whole device pixels, so 1.5px reads as 1px at DPR 1; require a visible border on every side.
+      for (const side of ['bt', 'bb', 'bl']) assert.ok(parseFloat(cs[side]) >= 1 && parseFloat(cs[side]) <= 1.5, file + ' desktop pill border ' + side + ' visible, got ' + cs[side]);
+      assert.equal(cs.bls, 'solid', file + ' desktop pill side border style');
+      assert.equal(cs.bbc, 'rgb(242, 169, 59)', file + ' desktop pill gold bottom border');
+      assert.equal(cs.bc, 'rgb(242, 169, 59)', file + ' desktop pill gold border');
+      assert.equal(cs.br, 'rgb(242, 169, 59)', file + ' desktop pill gold side border');
+      assert.ok(parseFloat(cs.radius) >= 22, file + ' desktop pill fully rounded, got ' + cs.radius);
+      assert.equal(cs.bg, 'rgba(242, 169, 59, 0.12)', file + ' desktop pill gold-tinted background');
+      assert.equal(cs.color, 'rgb(247, 200, 115)', file + ' desktop pill gold text');
+      assert.equal(cs.pl, '14px', file + ' desktop pill left padding');
+      assert.equal(cs.pr, '14px', file + ' desktop pill right padding');
+      assert.equal(cs.h, 44, file + ' desktop pill 44px tall');
       assert.equal(await b.ev("document.documentElement.scrollWidth <= innerWidth"), true, file + ' desktop no overflow');
       let pane = await b.ev(LINK_INFO + "(document.querySelector('.sp-pane .sp-actions > .plan-app-link'))");
       assert.ok(pane, file + ' desktop pane has the app link');
