@@ -2883,3 +2883,87 @@
 
 /* MOCKUP v1 (get-the-app): Google Play trademark notice in the footer. */
 .footer-tm { margin: 4px 0 0; font-size: 0.8125rem; }
+
+/* Quiet "Plan your whole night in the app" link to /app in the desktop detail pane and phone Details sheet
+   (Bill-approved mockup v1, details-only, 2026-12-17). Not on the phone event cards. */
+.plan-app-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 2px;
+  color: #3B4266;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-color: #9AA1C4;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.plan-app-link:hover { color: #14142A; text-decoration-color: #14142A; }
+.plan-app-link:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; border-radius: 4px; }
+.plan-app-link svg { flex: none; width: 16px; height: 16px; }
+.plan-app-link .plan-app-arrow { text-decoration: none; }
+/* Desktop detail pane + phone details sheet: under the Going / Interested / Share / Calendar row */
+.sp-actions > .plan-app-link { justify-self: start; margin: -4px 0 -6px 2px; }
+
+/* Header "+ Submit an event" pill (Bill-approved mockup v1 add-on, 2026-12-17). Footer link stays. */
+.hdr-submit {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  margin-left: auto;
+  margin-right: 14px;
+  padding: 0 14px;
+  border: 1.5px solid #F2A93B;
+  border-radius: 999px;
+  background: rgba(242, 169, 59, 0.12);
+  color: #F7C873 !important;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none !important;
+  border-bottom: 1.5px solid #F2A93B !important;
+  align-self: center !important;
+  height: 44px !important;
+  min-height: 44px !important;
+}
+.section-nav .hdr-submit:hover { background: rgba(242, 169, 59, 0.24); color: #fff !important; }
+.hdr-submit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.section-nav .nav-account { margin-left: 0 !important; }
+.hdr-submit .hs-short { display: none; }
+/* Phone (<700px): compact "+ Submit" pill in the top row, left of Search and
+   Filters; the small "Thu, Dec 17" date is hidden there (the day heading below
+   still shows the date). Nav row unchanged, no extra row. */
+.hdr-submit-top { display: none; }
+.hdr-submit .hs-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 699px) {
+  .section-nav .hdr-submit { display: none !important; }
+  .section-nav .nav-account { margin-left: auto !important; }
+  .hdr-submit-top { display: inline-flex; margin: 0; padding: 0 10px; font-size: 0.8125rem; grid-area: submit; position: relative; }
+  .mast-type { grid-template-columns: minmax(0, 1fr) auto auto auto !important; grid-template-areas: "brand submit search filters" !important; column-gap: 6px !important; }
+  .m-slim-date { display: none !important; }
+}
+/* Phones under 390px: slightly smaller wordmark so it clears the pill. */
+@media (max-width: 389px) {
+  .mast-title .mast-line { font-size: 0.875rem !important; }
+  .hdr-submit-top { padding: 0 8px; }
+}
+/* 320px phones: no room beside the wordmark, so the pill drops to a slim
+   right-aligned row under the nav instead. */
+.hdr-submit-row { display: none; }
+@media (max-width: 359px) {
+  .hdr-submit-top { display: none !important; }
+  .hdr-submit-row { display: flex; justify-content: flex-end; padding: 2px 16px 6px; }
+  .hdr-submit-row .hdr-submit { display: inline-flex !important; margin: 0; padding: 0 12px; font-size: 0.875rem; }
+  .hdr-submit-row .hs-long { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+}

@@ -811,6 +811,7 @@
             '<p class="hero-live" id="hero-live">' + h(liveLine) + '</p>' +
             '<span class="m-slim-date">' + slimDate + '</span>' +
             '<button type="button" class="m-filters-btn" id="m-filters-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="filters"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg> <span>Filters</span><span class="m-badge" hidden></span></button>' +
+            '<a class="hdr-submit hdr-submit-top" href="submit.html" aria-label="+ Submit an event"><span aria-hidden="true">+ Submit</span></a>' +
             '<button type="button" class="m-search-btn" id="m-search-btn" aria-label="Search" aria-expanded="false" aria-controls="hero-search-slot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>' +
             '<div class="hero-search-slot" id="hero-search-slot"></div>' +
           '</div>' +
@@ -826,8 +827,10 @@
           '<a href="sports.html' + h(VER) + '"' + (page === 'sports' ? ' aria-current="page"' : '') + '>Sports</a>' +
           '<a href="seasonal.html' + h(VER) + '"' + (page === 'seasonal' ? ' aria-current="page"' : '') + '>Seasonal</a>' +
           '<a href="app.html' + h(VER) + '">App</a>' +
+          '<a class="hdr-submit" href="submit.html">+ Submit an event</a>' +
           '<button type="button" class="nav-account" id="nav-account">Sign in</button>' +
         '</nav>' +
+        '<div class="hdr-submit-row"><a class="hdr-submit" href="submit.html">+ Submit an event</a></div>' +
       '</div>';
   }
 

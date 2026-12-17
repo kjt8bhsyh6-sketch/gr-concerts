@@ -152,9 +152,14 @@
         '<div class="qa-pop sp-pop" id="' + esc(calId) + '" role="group" aria-label="Add to calendar" data-lazy-pop="cal" data-item-id="' + id + '" hidden></div></span>';
     }
     acts += '<div class="sp-row">' + row + '</div>' + (D.ftcHTML ? D.ftcHTML(item.ticket, 'sp-ftc') : '');
+    // Quiet link to the app page (Bill-approved mockup v1, details-only, 2026-12-17): desktop detail pane
+    // and phone Details sheet only. Never on the phone event cards.
+    acts += '<a class="plan-app-link" href="/app"' + (a ? ' aria-label="Plan your whole night in the app: ' + a + '"' : '') + '>' + PLAN_APP_ICON +
+      '<span>Plan your whole night in the app</span><span class="plan-app-arrow" aria-hidden="true">\u2192</span></a>';
     return { body: body, acts: acts };
   }
 
+  var PLAN_APP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>';
   function pickLabel(k, on) { return (k === 'going' ? 'Going' : 'Interested') + (on ? ' \u2713' : ''); }
   // grh-ui.js relabels pick buttons with its long form after a tap; keep the pane's short labels (no clipping).
   document.addEventListener('click', function (e) {
