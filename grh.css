@@ -2880,3 +2880,6 @@
       .section-nav a,
       .section-nav button { padding-left: 12px; padding-right: 12px; }
     }
+
+/* MOCKUP v1 (get-the-app): Google Play trademark notice in the footer. */
+.footer-tm { margin: 4px 0 0; font-size: 0.8125rem; }

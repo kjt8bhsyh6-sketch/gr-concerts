@@ -375,3 +375,6 @@ a.read-tickets.b.primary:hover{background:var(--ms-hover);border-color:var(--ms-
 a.btn.sp-btn{margin-top:auto;width:100%;min-height:48px;padding:.6rem .9rem;font-size:1rem;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
 .doc .sp-after{margin-top:1rem}
 .sp-contact a,.sp-terms{display:inline-flex;align-items:center;min-height:44px}
+
+/* MOCKUP v1 (get-the-app): Google Play trademark notice in the footer. */
+.footer-tm { margin: 4px 0 0; font-size: 0.8125rem; }

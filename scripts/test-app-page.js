@@ -18,7 +18,9 @@ test('app.html has its own title, description, canonical, and Play feature graph
   assert.match(html, /<title>GR Happenings app: plan the whole night \| Grand Rapids Happenings<\/title>/);
   const desc = head.match(/<meta name="description" content="([^"]*)">/)[1];
   assert.match(desc, /\$0\.99 \(US\)/);
-  assert.ok(desc.length > 40 && desc.length <= 200);
+  // v1 (Bill approved 2026-12-17): the description names Google Play and the iPhone App Store, 203 chars.
+  assert.ok(desc.length > 40 && desc.length <= 210);
+  assert.match(desc, /Out now on Google Play for Android; iPhone App Store coming soon\.$/);
   assert.ok(head.includes('<link rel="canonical" href="https://grhappenings.com/app">'));
   const m = {};
   for (const x of head.matchAll(/<meta\s+(property|name)="((?:og|twitter):[^"]+)"\s+content="([^"]*)"\s*\/?>/g)) {
@@ -52,12 +54,21 @@ test('feature graphic is the 1024x500 PNG copied into static assets', () => {
 
 test('app.html keeps the approved copy, drops alerts, and does not render Plan It place data', () => {
   const html = read('app.html');
-  assert.match(html, /Coming soon to Google Play and the App Store/);
+  // v1: hero "Get the app" card and bottom CTA use the official Google Play badge; iPhone is a plain note.
+  assert.match(html, /<div class="ap-get">\n<p class="ap-get-h">Get the app<\/p>/);
+  assert.match(html, /<p class="ap-ios">iPhone: App Store coming soon<\/p>/);
+  assert.match(html, /<h2 id="final-h">Get the app on Google Play<\/h2>/);
+  assert.equal((html.match(/<a class="ap-play" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.grhappenings\.events">/g) || []).length, 2, 'hero card and bottom CTA link to Google Play');
+  assert.equal((html.match(/<img src="assets\/badges\/google-play-badge-en\.png" width="817" height="242" alt="Get it on Google Play">/g) || []).length, 2);
+  assert.ok(!/ap-status|Store links will appear here/.test(html), 'old coming-soon status line is gone');
+  assert.ok(!/tailored/i.test(html), 'intro does not say tailored');
+  assert.match(html, /<p class="footer-tm">Google Play and the Google Play logo are trademarks of Google LLC\.<\/p>/);
   assert.match(html, /<li>\$0\.99 \(US\)<\/li>/);
   assert.match(html, /\$0\.99 \(US\) · no ads, no account/);
   assert.ok(!/\balerts?\b/i.test(html), 'no alerts wording');
   assert.ok(!/notification/i.test(html));
-  assert.ok(!/play\.google\.com|apps\.apple\.com|notify me|store badge/i.test(html));
+  assert.ok(!/apps\.apple\.com|notify me/i.test(html), 'no App Store link or badge while iOS is pending');
+  assert.equal((html.match(/play\.google\.com/g) || []).length, 2);
   assert.ok(!/places-gr|venue-geo|plan it/i.test(html));
   assert.ok(!/class="app-banner"/.test(html), 'no banner on /app');
   assert.ok(!/grh-app-banner-dismissed/.test(html));
@@ -88,8 +99,14 @@ test('every other public page has the banner, the App nav link, and Get the app'
     assert.match(html, /Learn more<span class="app-banner-sr"> about the GR Happenings app<\/span>/, f);
     const short = html.match(/class="app-banner-short">([\s\S]*?)<\/span>/)[1];
     const long = html.match(/class="app-banner-long">([\s\S]*?)<\/span>/)[1];
-    assert.ok(!/\$0\.99/.test(short), f + ' mobile banner has no price');
-    assert.match(long, /\$0\.99 \(US\)/);
+    // v1: official Google Play badge + "Android app out now. iPhone App Store coming soon." (mobile: "iPhone app coming soon"), no price.
+    assert.match(html, /<a class="app-banner-play" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.grhappenings\.events"><img src="assets\/badges\/google-play-badge-en\.png" width="817" height="242" alt="Get it on Google Play"><\/a>/, f);
+    assert.equal(long, '<strong>Android app out now.</strong> iPhone App Store coming soon.', f);
+    assert.equal(short, 'iPhone app coming soon', f);
+    const banner = html.slice(html.indexOf('class="app-banner"'), html.indexOf('</aside>') + 8);
+    assert.ok(!/\$0\.99/.test(banner), f + ' banner has no price');
+    assert.ok(!/apps\.apple\.com/i.test(html), f + ' no App Store link');
+    assert.match(html, /<p class="footer-tm">Google Play and the Google Play logo are trademarks of Google LLC\.<\/p>/, f);
     assert.match(html, /<a href="app\.html">Get the app<\/a>/, f);
     assert.match(html, />App<\/a>/, f);
     const first = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -131,4 +148,22 @@ test('sitemap and live-check include /app', () => {
 test('app page does not load a web font', () => {
   const html = read('app.html') + read('app.css') + read('app-banner.css');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|@font-face/.test(html));
+});
+
+test('official Google Play badge is the approved 817x242 PNG, hosted locally', () => {
+  const buf = fs.readFileSync(path.join(ROOT, 'assets/badges/google-play-badge-en.png'));
+  assert.equal(buf.length, 20598);
+  assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), '03c1ac7c085172e36466038568db5a5a9929516acfe977f4038731cd3e837b2d');
+  assert.equal(buf.readUInt32BE(16), 817);
+  assert.equal(buf.readUInt32BE(20), 242);
+  for (const f of [...PUBLIC, 'app.html']) {
+    assert.ok(!/play\.google\.com\/intl|googleusercontent|gstatic/.test(read(f)), f + ' badge is not hotlinked');
+  }
+});
+
+test('v1 banner is 64px tall and the badge link is at least 44px', () => {
+  const css = read('app-banner.css');
+  assert.match(css, /\.app-banner \{ min-height: 64px; \}/);
+  assert.match(css, /\.app-banner-play \{[^}]*min-height: 44px;[^}]*min-width: 44px;/);
+  assert.match(read('app.css'), /\.ap-play \{[^}]*min-height: 44px;[^}]*min-width: 44px;/);
 });
