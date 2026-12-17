@@ -173,18 +173,6 @@ URL:https://www.crowdwork.com/e/live-tcp-role-play-play-roll-after-the-dis
  patch
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-17-dailey-vincent-candy-canes-coal@gr-concerts
-DTSTAMP:20261102T120000Z
-DTSTART;TZID=America/Detroit:20261217T193000
-DTEND;TZID=America/Detroit:20261217T223000
-SUMMARY:Dailey & Vincent: Candy Canes & Coal
-LOCATION:Holland Civic Center Place\, Grand Rapids\, MI
-DESCRIPTION:Bluegrass\, 7:30 PM. Tickets/info: https://hollandciviccenter.
- com/event/dailey-vincent-candy-canes-coal/ (confirm details with the venu
- e)
-URL:https://hollandciviccenter.com/event/dailey-vincent-candy-canes-coal/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-17-the-accidentals-kaboom-studio-orchestra-so-xynjj9@gr-concer
  ts
 DTSTAMP:20261111T120000Z
