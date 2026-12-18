@@ -72,20 +72,6 @@ URL:https://hope.edu/news/2026/arts/its-a-wonderful-life-a-live-radio-play
  -set-for-dec-16-19.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-17-gr-symphony-the-muppet-christmas-carol-in-concert@gr-concer
- ts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261217T193000
-DTEND;TZID=America/Detroit:20261217T223000
-SUMMARY:GR Symphony: The Muppet Christmas Carol in Concert
-LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
-DESCRIPTION:Orchestral\, 7:30 PM. Tickets/info: https://www.devosperforman
- cehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in
- -concert-live-to-film (confirm details with the venue)
-URL:https://www.devosperformancehall.com/events/2026/gr-symphony-presents-
- the-muppet-christmas-carol-in-concert-live-to-film
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-17-michael-longfellow-dec-17-19@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20261217T190000
@@ -96,117 +82,6 @@ DESCRIPTION:Comedy\, Showtimes on venue site. Tickets/info: https://www.th
  ebob.com/drgrins/comedian/index.html?id=1507 (confirm details with the ve
  nue)
 URL:https://www.thebob.com/drgrins/comedian/index.html?id=1507
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-candlelight-christmas-classics-dec-17@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261217T183000
-DTEND;TZID=America/Detroit:20261217T213000
-SUMMARY:Candlelight: Christmas Classics (Dec 17)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 6:30 PM. Tickets/info: https://grcmc.org/event/candl
- elight-christmas-classics/1707 (confirm details with the venue)
-URL:https://grcmc.org/event/candlelight-christmas-classics/1707
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-high-score-comedy-round-12@gr-concerts
-DTSTAMP:20261021T120000Z
-DTSTART;TZID=America/Detroit:20261217T200000
-DTEND;TZID=America/Detroit:20261217T230000
-SUMMARY:High Score Comedy: Round 12
-LOCATION:The Pyramid Scheme\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 8:00 PM. Tickets/info: https://www.ticketweb.com/even
- t/high-score-comedy-round-12-the-pyramid-scheme-tickets/15040143 (confirm
-  details with the venue)
-URL:https://www.ticketweb.com/event/high-score-comedy-round-12-the-pyramid
- -scheme-tickets/15040143
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-candlelight-christmas-carols-on-strings-dec-17@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261217T204500
-DTEND;TZID=America/Detroit:20261217T234500
-SUMMARY:Candlelight: Christmas Carols on Strings (Dec 17)
-LOCATION:Wealthy Theatre\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, 8:45 PM. Tickets/info: https://grcmc.org/event/candl
- elight-christmas-carols-on-strings/1706 (confirm details with the venue)
-URL:https://grcmc.org/event/candlelight-christmas-carols-on-strings/1706
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-yacht-rocket@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261217T170000
-DTEND;TZID=America/Detroit:20261217T200000
-SUMMARY:Yacht Rocket
-LOCATION:Horrocks Market\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://www.horrocksmarket
- .com/events (confirm details with the venue)
-URL:https://www.horrocksmarket.com/events
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-live-tcp-the-dispatch-and-friends-comedy-s-vtg00v@gr-concer
- ts
-DTSTAMP:20261022T120000Z
-DTSTART;TZID=America/Detroit:20261217T190000
-DTEND;TZID=America/Detroit:20261217T220000
-SUMMARY:Live @TCP: The Dispatch (And friends!) - Comedy Show-RPPR
-LOCATION:The Comedy Project\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/li
- ve-tcp-the-dispatch-and-friends-comedy-show-rppr (confirm details with th
- e venue)
-URL:https://www.crowdwork.com/e/live-tcp-the-dispatch-and-friends-comedy-s
- how-rppr
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-live-tcp-role-play-play-roll-after-the-dis-88wfy7@gr-concer
- ts
-DTSTAMP:20261022T120000Z
-DTSTART;TZID=America/Detroit:20261217T203000
-DTEND;TZID=America/Detroit:20261217T233000
-SUMMARY:Live @TCP: Role Play\, Play\, Roll! (After The Dispatch) (Nov 19\,
-  Dec 17)
-LOCATION:The Comedy Project\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 8:30 PM. Tickets/info: https://www.crowdwork.com/e/li
- ve-tcp-role-play-play-roll-after-the-dispatch (confirm details with the v
- enue)
-URL:https://www.crowdwork.com/e/live-tcp-role-play-play-roll-after-the-dis
- patch
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-the-accidentals-kaboom-studio-orchestra-so-xynjj9@gr-concer
- ts
-DTSTAMP:20261111T120000Z
-DTSTART;TZID=America/Detroit:20261217T190000
-DTEND;TZID=America/Detroit:20261217T220000
-SUMMARY:The Accidentals & Kaboom Studio Orchestra – Sonus Borealis
-LOCATION:The Big Room\, Grand Rapids\, MI
-DESCRIPTION:Holiday\, Time on ticket page. Tickets/info: https://www.etix.
- com/ticket/p/98729191/the-accidentals-and-kaboom-studio-orchestra-sonus-b
- orealis-grand-rapids-the-big-room (confirm details with the venue)
-URL:https://www.etix.com/ticket/p/98729191/the-accidentals-and-kaboom-stud
- io-orchestra-sonus-borealis-grand-rapids-the-big-room
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-paul-perry-live-music-ascend-lounge@gr-concerts
-DTSTAMP:20261201T120000Z
-DTSTART;TZID=America/Detroit:20261217T170000
-DTEND;TZID=America/Detroit:20261217T200000
-SUMMARY:Paul Perry (live music\, Ascend Lounge)
-LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
- .com/events/paul-perry-2-2/2026-12-17/ (confirm details with the venue)
-URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-17/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-17-open-mic-with-will-free-21@gr-concerts
-DTSTAMP:20261216T120000Z
-DTSTART;TZID=America/Detroit:20261217T210000
-DTEND;TZID=America/Detroit:20261218T000000
-SUMMARY:Open Mic with Will (free\, 21+)
-LOCATION:Mulligan's Pub\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 9:00 PM. Tickets/info: https://mulliganspubgr.com/ 
- (confirm details with the venue)
-URL:https://mulliganspubgr.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-18-river-city-improv-dec-18@gr-concerts
@@ -3380,6 +3255,22 @@ DESCRIPTION:Comedy\, 9:30 PM. Tickets/info: https://www.etix.com/ticket/p/
   (confirm details with the venue)
 URL:https://www.etix.com/ticket/p/96243752/dusty-slaythe-neighborhood-guy-
  tour-grand-rapids-silvas-big-room
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-05-the-big-two-a-night-of-metallica-megadeth-1xcybo@gr-concert
+ s
+DTSTAMP:20261218T120000Z
+DTSTART;TZID=America/Detroit:20270205T193000
+DTEND;TZID=America/Detroit:20270205T223000
+SUMMARY:The Big Two: A Night of Metallica & Megadeth feat. The Four Horsem
+ en & Meccadeth
+LOCATION:The Intersection (main room)\, Grand Rapids\, MI
+DESCRIPTION:Tribute\, 7:30 PM. Tickets/info: https://sectionlive.com/event
+ /the-big-two-the-four-horsemen-meccadeth-a-night-of-metallica-and-megadet
+ h/the-intersection/grand-rapids-michigan/ (confirm details with the venue
+ )
+URL:https://sectionlive.com/event/the-big-two-the-four-horsemen-meccadeth-
+ a-night-of-metallica-and-megadeth/the-intersection/grand-rapids-michigan/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-06-pop-scholars-improv-comedy-feb-6@gr-concerts
@@ -6941,6 +6832,19 @@ LOCATION:Gun Lake Casino Resort\, Grand Rapids\, MI
 DESCRIPTION:Live Show\, 8:00 PM. Tickets/info: https://gunlakecasino.com/e
  vent/the-price-is-right-live-3/ (confirm details with the venue)
 URL:https://gunlakecasino.com/event/the-price-is-right-live-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-08-kevin-sullivan-18@gr-concerts
+DTSTAMP:20261218T120000Z
+DTSTART;TZID=America/Detroit:20270508T193000
+DTEND;TZID=America/Detroit:20270508T223000
+SUMMARY:Kevin Sullivan (18+)
+LOCATION:The Intersection (main room)\, Grand Rapids\, MI
+DESCRIPTION:Comedy\, 7:30 PM. Tickets/info: https://sectionlive.com/event/
+ kevin-sullivan/the-intersection/grand-rapids-michigan/ (confirm details w
+ ith the venue)
+URL:https://sectionlive.com/event/kevin-sullivan/the-intersection/grand-ra
+ pids-michigan/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-09-clap-your-hands-say-yeah@gr-concerts

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17",
-  "count": 233,
+  "generated": "2026-12-18",
+  "count": 228,
   "pending": [
     {
       "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
@@ -21,77 +21,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/2026-winter-sketch-comedy-show",
       "added": "2026-10-22"
-    },
-    {
-      "artist": "Candlelight: Christmas Classics (Dec 17)",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/candlelight-christmas-classics/1707",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "High Score Comedy: Round 12",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/high-score-comedy-round-12-the-pyramid-scheme-tickets/15040143",
-      "added": "2026-10-21"
-    },
-    {
-      "artist": "Candlelight: Christmas Carols on Strings (Dec 17)",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/candlelight-christmas-carols-on-strings/1706",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "Yacht Rocket",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Live @TCP: The Dispatch (And friends!) - Comedy Show-RPPR",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "The Comedy Project",
-      "link": "https://www.crowdwork.com/e/live-tcp-the-dispatch-and-friends-comedy-show-rppr",
-      "added": "2026-10-22"
-    },
-    {
-      "artist": "Live @TCP: Role Play, Play, Roll! (After The Dispatch) (Nov 19, Dec 17)",
-      "week": "this",
-      "dates": [
-        "2026-12-17"
-      ],
-      "venue": "The Comedy Project",
-      "link": "https://www.crowdwork.com/e/live-tcp-role-play-play-roll-after-the-dispatch",
-      "added": "2026-10-22"
-    },
-    {
-      "artist": "Paul Perry (live music, Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-17",
-        "2026-12-24"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-17/",
-      "added": "2026-12-01"
     },
     {
       "artist": "River City Improv (Dec 18)",
@@ -324,6 +253,16 @@
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/6th-annual-park-theatre-open-mic-red-green-party/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Paul Perry (live music, Ascend Lounge)",
+      "week": "next",
+      "dates": [
+        "2026-12-24"
+      ],
+      "venue": "Soaring Eagle Casino & Resort",
+      "link": "https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-24/",
+      "added": "2026-12-01"
     },
     {
       "artist": "Nathan Walton & the Remedy",
@@ -1336,6 +1275,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/king-ink-wilson-ave-the-pyramid-scheme-tickets/14434694",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "The Big Two: A Night of Metallica & Megadeth feat. The Four Horsemen & Meccadeth",
+      "week": "later",
+      "dates": [
+        "2027-02-05"
+      ],
+      "venue": "The Intersection (main room)",
+      "link": "https://sectionlive.com/event/the-big-two-the-four-horsemen-meccadeth-a-night-of-metallica-and-megadeth/the-intersection/grand-rapids-michigan/",
+      "added": "2026-12-18"
     },
     {
       "artist": "Smells Like Nirvana (with Dead Original)",

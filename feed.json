@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-17",
+  "week_start": "2026-12-18",
   "week_end": "2026-12-20",
-  "generated": "2026-12-17T05:38:59-05:00",
-  "commit": "fcfe577",
+  "generated": "2026-12-18T05:34:39-05:00",
+  "commit": "a4fb59e",
   "status": "checked",
   "events": [
     {
@@ -72,54 +72,6 @@
       "end": "2026-12-18",
       "when": "Sun Dec 6 (2–4 PM) & Fri Dec 18 (5:30–8 PM)",
       "id": "seasonal|2026-12-06|High Tea GR, 1522 Wealthy St SE|A Dramatic Reading of Charles Dickens' A Christmas Carol at High Tea GR"
-    },
-    {
-      "corridor": "concerts",
-      "title": "GR Symphony: The Muppet Christmas Carol in Concert",
-      "venue": "DeVos Performance Hall",
-      "date": "2026-12-17",
-      "time": "7:30 PM",
-      "genre": "Orchestral",
-      "url": "https://grhappenings.com/?event=show-2026-12-17-gr-symphony-the-muppet-christmas-carol-in-concert",
-      "source": "https://www.devosperformancehall.com/events/2026/gr-symphony-presents-the-muppet-christmas-carol-in-concert-live-to-film",
-      "status": "verified",
-      "id": "concerts|2026-12-17|DeVos Performance Hall|GR Symphony: The Muppet Christmas Carol in Concert"
-    },
-    {
-      "corridor": "concerts",
-      "title": "High Score Comedy: Round 12",
-      "venue": "The Pyramid Scheme",
-      "date": "2026-12-17",
-      "time": "8:00 PM",
-      "genre": "Comedy",
-      "url": "https://grhappenings.com/?event=show-2026-12-17-high-score-comedy-round-12",
-      "source": "https://www.ticketweb.com/event/high-score-comedy-round-12-the-pyramid-scheme-tickets/15040143",
-      "status": "verified",
-      "id": "concerts|2026-12-17|The Pyramid Scheme|High Score Comedy: Round 12"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Candlelight: Christmas Carols on Strings (Dec 17)",
-      "venue": "Wealthy Theatre",
-      "date": "2026-12-17",
-      "time": "8:45 PM",
-      "genre": "Holiday",
-      "url": "https://grhappenings.com/?event=show-2026-12-17-candlelight-christmas-carols-on-strings-dec-17",
-      "source": "https://grcmc.org/event/candlelight-christmas-carols-on-strings/1706",
-      "status": "verified",
-      "id": "concerts|2026-12-17|Wealthy Theatre|Candlelight: Christmas Carols on Strings (Dec 17)"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Michael Longfellow (Dec 17–19)",
-      "venue": "Dr. Grins (at The B.O.B.)",
-      "date": "2026-12-17",
-      "time": "Showtimes on venue site",
-      "genre": "Comedy",
-      "url": "https://grhappenings.com/?event=show-2026-12-17-michael-longfellow-dec-17-19",
-      "source": "https://www.thebob.com/drgrins/comedian/index.html?id=1507",
-      "status": "verified",
-      "id": "concerts|2026-12-17|Dr. Grins (at The B.O.B.)|Michael Longfellow (Dec 17–19)"
     },
     {
       "corridor": "concerts",
