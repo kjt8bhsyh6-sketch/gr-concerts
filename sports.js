@@ -4,7 +4,7 @@
 //   link = the team's OFFICIAL ticket page, added = the date you added it (NEW badge for 7 days).
 // SEASON_NOTES: teams not playing right now get a short note card instead of games.
 // Remove a team's note once its games are listed in GAMES.
-const SPORTS_UPDATED = "Dec 17, 2026";
+const SPORTS_UPDATED = "Dec 21, 2026";
 const TEAMS = [
   { name:"Grand Rapids Griffins", sport:"Hockey (AHL)", site:"https://griffinshockey.com/schedule/home-schedule" },
   { name:"Grand Rapids Gold", sport:"Basketball (NBA G League)", site:"https://grandrapids.gleague.nba.com/schedule" },
@@ -15,8 +15,6 @@ const TEAMS = [
   { name:"Michigan vs. Michigan State Men's & Women's Soccer Exhibition Doubleheader", sport:"Soccer (NCAA exhibition)", site:"https://www.amwaystadium.com/events/2027/michigan-vs-michigan-state-mens--womens-soccer-exhibition" },
 ];
 const GAMES = [
-  { team:"Grand Rapids Griffins", opponent:"Milwaukee Admirals", date:"2026-12-18", time:"7:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },
-  { team:"Grand Rapids Griffins", opponent:"Milwaukee Admirals", date:"2026-12-19", time:"7:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },
   { team:"Grand Rapids Griffins", opponent:"Milwaukee Admirals", date:"2026-12-31", time:"6:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },
   { team:"Grand Rapids Griffins", opponent:"Iowa Wild", date:"2027-01-09", time:"7:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },
   { team:"Grand Rapids Griffins", opponent:"Rockford IceHogs", date:"2027-01-10", time:"4:00 PM", venue:"Van Andel Arena", link:"https://griffinshockey.evenue.net/events/S", added:"2026-10-20" },

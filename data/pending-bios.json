@@ -1,17 +1,7 @@
 {
-  "generated": "2026-12-18",
-  "count": 228,
+  "generated": "2026-12-21",
+  "count": 209,
   "pending": [
-    {
-      "artist": "Jellybean Station – Improv Comedy Show (Dec 5–19)",
-      "week": "this",
-      "dates": [
-        "2026-12-05"
-      ],
-      "venue": "The Comedy Project",
-      "link": "https://www.crowdwork.com/e/jellybean-station-improv-comedy-show",
-      "added": "2026-10-22"
-    },
     {
       "artist": "2026 Winter Sketch Comedy Show (Dec 11–Jan 23)",
       "week": "this",
@@ -23,220 +13,8 @@
       "added": "2026-10-22"
     },
     {
-      "artist": "River City Improv (Dec 18)",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/river-city-improv/1644",
-      "added": "2026-10-19"
-    },
-    {
-      "artist": "The American Hotel System's 2nd Annual Hometown Hotel Holiday ft. Megan Stark + Low Light",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/the-american-hotel-systems-2nd-the-pyramid-scheme-tickets/14393154",
-      "added": "2026-10-22"
-    },
-    {
-      "artist": "Asamu Johnson & the Associates",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Crazy Hearse – Neil Young Tribute",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "SpeakEZ Lounge",
-      "link": "https://localspins.com/local-spins-speakez-lounge-the-fall-lineup-of-michigan-stars-in-an-intimate-setting-local-spins/",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "The Bootstrap Boys Winter Solstice Party wsg Rowdy Fingers & the Ready Boys",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "link": "https://www.ticketweb.com/event/the-bootstrap-boys-winter-solstice-tip-top-deluxe-bar-tickets/14362974",
-      "added": "2026-10-23"
-    },
-    {
-      "artist": "Free Show Friday: The Mannequins + The Bloody Pickups + Secret Satan (ROCK!)",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Speciation Artisan Ales",
-      "link": "https://speciationartisanales.com/events/rawk-2026",
-      "added": "2026-12-01"
-    },
-    {
-      "artist": "Rachelle Rae (Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-18",
-        "2026-12-31"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/rachelle-rae/2026-12-18/",
-      "added": "2026-12-01"
-    },
-    {
-      "artist": "Ghost Pipe, Cavalcade, Tongue (free, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Mulligan's Pub",
-      "link": "https://mulliganspubgr.com/",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "REVAMP Presents: Alt Night ($10 cover)",
-      "week": "this",
-      "dates": [
-        "2026-12-18"
-      ],
-      "venue": "Billy's Lounge",
-      "link": "https://billyslounge.com/",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "Conflict For A Cause (with Annex Void, From This Point On, The Harbor Divide)",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "The Pyramid Scheme",
-      "link": "https://www.ticketweb.com/event/cause-for-conflict-presents-conflict-the-pyramid-scheme-tickets/15013023",
-      "added": "2026-10-20"
-    },
-    {
-      "artist": "Allendale Jazz Orchestra",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Horrocks Market",
-      "link": "https://www.horrocksmarket.com/events",
-      "added": "2026-11-19"
-    },
-    {
-      "artist": "Chris Casello Trio",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "link": "https://www.ticketweb.com/event/chris-casello-trio-tip-top-deluxe-bar-tickets/14330584",
-      "added": "2026-10-23"
-    },
-    {
-      "artist": "Bradley Sinclair and The Corey Sound (6 & 9 PM shows)",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Midtown GR (at Studio Park)",
-      "link": "https://www.themidtowngr.com/shows-events/detail/Bradley-Sinclair-and-The-Corey-Sound",
-      "added": "2026-10-23"
-    },
-    {
-      "artist": "Emo Nite",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Elevation (at The Intersection)",
-      "link": "https://www.etix.com/ticket/p/83786413/emo-nite-grand-rapids-the-intersection-elevation",
-      "added": "2026-10-28"
-    },
-    {
-      "artist": "Michael McDaniel & Pat Sievert",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Coral Gables (Saugatuck)",
-      "link": "https://www.saugatuckcomedy.com/product/michael-mcdaniel-pat-sievert/R6IQGXHIDSH3CRPGGRIHLX4K",
-      "added": "2026-11-02"
-    },
-    {
-      "artist": "Rage Against the Tool: Rage Against the Machine + TOOL Tributes (Down Rodeo & IONS)",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Park Theatre (Holland)",
-      "link": "https://parktheatreholland.org/",
-      "added": "2026-11-12"
-    },
-    {
-      "artist": "Brother Hyde (Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/brother-hyde/",
-      "added": "2026-12-01"
-    },
-    {
-      "artist": "Hot Girls, Red Belly, Ugly Boys (free, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Mulligan's Pub",
-      "link": "https://mulliganspubgr.com/",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "Try N' See Love R&B",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Billy's Lounge",
-      "link": "https://billyslounge.com/",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "THE HOLIDAY COMMUNITY COMEDY SHOW!!",
-      "week": "this",
-      "dates": [
-        "2026-12-19"
-      ],
-      "venue": "Wealthy Theatre",
-      "link": "https://grcmc.org/event/the-holiday-community-comedy-show/1846",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "80's Night (Back to the 80's)",
-      "week": "this",
-      "dates": [
-        "2026-12-20",
-        "2026-12-27"
-      ],
-      "venue": "Billy's Lounge",
-      "link": "https://billyslounge.com/",
-      "added": "2026-12-16"
-    },
-    {
       "artist": "BassBin: Mellow, DatGuyBlue, Driz",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-21"
       ],
@@ -246,7 +24,7 @@
     },
     {
       "artist": "6th Annual Park Theatre Open Mic Red & Green Party",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-22"
       ],
@@ -256,7 +34,7 @@
     },
     {
       "artist": "Paul Perry (live music, Ascend Lounge)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-24"
       ],
@@ -266,7 +44,7 @@
     },
     {
       "artist": "Nathan Walton & the Remedy",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -276,7 +54,7 @@
     },
     {
       "artist": "Sweet Dee and the Wild Honeys, with Bobcat Opossum",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -286,7 +64,7 @@
     },
     {
       "artist": "Risque (Ascend Lounge)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -296,7 +74,7 @@
     },
     {
       "artist": "A Night of R&B and Old School Hip Hop ft. DJ Composition + Troy Ceasar",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -306,7 +84,7 @@
     },
     {
       "artist": "Free Show Friday: The Moonrays (cosmic surf rock)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -316,7 +94,7 @@
     },
     {
       "artist": "The Bloody Pickups, TBD (free, 21+)",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -326,7 +104,7 @@
     },
     {
       "artist": "MGP Presents: DJ Dogfood & Friends",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -336,7 +114,7 @@
     },
     {
       "artist": "Psychoblab Showcase 13: Revenge of the Nog 2",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-26"
       ],
@@ -346,7 +124,7 @@
     },
     {
       "artist": "Pinball Disco ft. The DJ Bob Marino + Drop Catch + Slim Buddha + The Seventh",
-      "week": "next",
+      "week": "this",
       "dates": [
         "2026-12-27"
       ],
@@ -355,8 +133,18 @@
       "added": "2026-10-30"
     },
     {
+      "artist": "80's Night (Back to the 80's)",
+      "week": "this",
+      "dates": [
+        "2026-12-27"
+      ],
+      "venue": "Billy's Lounge",
+      "link": "https://billyslounge.com/",
+      "added": "2026-12-16"
+    },
+    {
       "artist": "Cast/Miscast Caberet (West Michigan Theatre Company) (5:30 PM)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-28"
       ],
@@ -366,7 +154,7 @@
     },
     {
       "artist": "Cast/Miscast Caberet (West Michigan Theatre Company) (8 PM)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-28"
       ],
@@ -376,7 +164,7 @@
     },
     {
       "artist": "BassBin: DJ Phazer, AltoH, ODYS",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-28"
       ],
@@ -386,7 +174,7 @@
     },
     {
       "artist": "Hypakritz (Ascend Lounge)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-29"
       ],
@@ -396,7 +184,7 @@
     },
     {
       "artist": "Spit For Athena + Man At Arms + Paucity + Strange Plains",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-30"
       ],
@@ -406,7 +194,7 @@
     },
     {
       "artist": "Y'all Band (Ascend Lounge)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-30"
       ],
@@ -416,7 +204,7 @@
     },
     {
       "artist": "NYE Countdown with Brena (131 Sportsbar & Lounge)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -426,7 +214,7 @@
     },
     {
       "artist": "Neon Lights Vegas Nights – New Year's Eve Party (live band & DJ TBA, Entertainment Hall)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -436,7 +224,7 @@
     },
     {
       "artist": "Joe Hertler & The Rainbow Seekers – New Year’s Eve 2026 (with Y-NOT)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -446,7 +234,7 @@
     },
     {
       "artist": "Holland’s Ultimate New Year’s Eve Bash (SOLD OUT)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -456,7 +244,7 @@
     },
     {
       "artist": "Backwards Compatible NYE (with DJ Silvahalo, Sylock, Sam Fabiano, Dreas, APX, and visuals from Juggable Offense)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -465,8 +253,18 @@
       "added": "2026-11-19"
     },
     {
+      "artist": "Rachelle Rae (Ascend Lounge)",
+      "week": "next",
+      "dates": [
+        "2026-12-31"
+      ],
+      "venue": "Soaring Eagle Casino & Resort",
+      "link": "https://soaringeaglecasino.com/events/rachelle-rae/2026-12-31/",
+      "added": "2026-12-01"
+    },
+    {
       "artist": "New Year's Eve: Fermented Plague, Furnace Winds, Cast the Veil (free, 21+)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -476,7 +274,7 @@
     },
     {
       "artist": "New Year's Eve Bash: DJ Money Mike & Friends",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -486,7 +284,7 @@
     },
     {
       "artist": "Hannah Rose Graves Band wsg Stevie Reidz & Co",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2026-12-31"
       ],
@@ -496,7 +294,7 @@
     },
     {
       "artist": "Cultura Group presents FIESTA HOUSE",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-01"
       ],
@@ -506,7 +304,7 @@
     },
     {
       "artist": "River City Improv (Jan 2)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-02"
       ],
@@ -516,7 +314,7 @@
     },
     {
       "artist": "The Burdens + Boob Sweat + The Ultraviolets + Victory Lap",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-02"
       ],
@@ -526,7 +324,7 @@
     },
     {
       "artist": "The Kennedy Affair Blues Band",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-02"
       ],
@@ -536,7 +334,7 @@
     },
     {
       "artist": "Unity in Music (free, 21+)",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-02"
       ],
@@ -546,7 +344,7 @@
     },
     {
       "artist": "Starfarm",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-02"
       ],
@@ -556,7 +354,7 @@
     },
     {
       "artist": "Lie. + ATJ + Zudocks + The Capstone Volunteers",
-      "week": "later",
+      "week": "next",
       "dates": [
         "2027-01-03"
       ],
@@ -1455,6 +1253,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/femtronica-pop-up-ft-ganja-the-pyramid-scheme-tickets/14435534",
       "added": "2026-11-16"
+    },
+    {
+      "artist": "Red Flag Rave ft. Lowke & Ronan (free, 21+; Wawyé Oasis)",
+      "week": "later",
+      "dates": [
+        "2027-02-13"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/red-flag-rave/",
+      "added": "2026-12-21"
     },
     {
       "artist": "Tate Butts – The Something To Believe In Tour",
