@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-21",
-  "count": 209,
+  "count": 225,
   "pending": [
     {
       "artist": "2026 Winter Sketch Comedy Show (Dec 11–Jan 23)",
@@ -23,6 +23,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "Metal Mondays (no cover, 21+)",
+      "week": "this",
+      "dates": [
+        "2026-12-21"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/metal-mondays-tip-top-deluxe-bar-tickets/15119753",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "6th Annual Park Theatre Open Mic Red & Green Party",
       "week": "this",
       "dates": [
@@ -31,6 +41,16 @@
       "venue": "Park Theatre (Holland)",
       "link": "https://parktheatreholland.org/event/6th-annual-park-theatre-open-mic-red-green-party/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Tip Top Tuesday Comedy (free, 21+)",
+      "week": "this",
+      "dates": [
+        "2026-12-22"
+      ],
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "link": "https://www.ticketweb.com/event/tip-top-tuesday-comedy-tip-top-deluxe-bar-tickets/15119763",
+      "added": "2026-12-21"
     },
     {
       "artist": "Paul Perry (live music, Ascend Lounge)",
@@ -83,7 +103,7 @@
       "added": "2026-12-10"
     },
     {
-      "artist": "Free Show Friday: The Moonrays (cosmic surf rock)",
+      "artist": "Free Show SATURDAY: The Moonrays (cosmic surf rock)",
       "week": "this",
       "dates": [
         "2026-12-26"
@@ -463,6 +483,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "Free Show Friday: Futuretime String Band (folk/bluegrass)",
+      "week": "later",
+      "dates": [
+        "2027-01-08"
+      ],
+      "venue": "Speciation Artisan Ales",
+      "link": "https://speciationartisanales.com/events/futuretime-string-band-1-8-27",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Jordan Rock (with Ricarlo Williams-Winston)",
       "week": "later",
       "dates": [
@@ -501,6 +531,16 @@
       "venue": "Horrocks Market",
       "link": "https://www.horrocksmarket.com/events",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "PREACHER’S DAUGHTERS – LISBETH vs. ETHEL NIGHT (18+)",
+      "week": "later",
+      "dates": [
+        "2027-01-09"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/preachers-daughters-lisbeth-the-pyramid-scheme-tickets/15122763",
+      "added": "2026-12-21"
     },
     {
       "artist": "Halfway to Yesterday + Versatile + Julie's Bones + FuzzBuster",
@@ -632,6 +672,16 @@
       "venue": "Tip Top Deluxe Bar & Grill",
       "link": "https://www.ticketweb.com/event/a-benefit-for-dancing-daina-tip-top-deluxe-bar-tickets/15105443",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Strike Time Dance Company: \"Dancing American Art\" (Jan 15, 7 PM & Jan 16, 2 PM)",
+      "week": "later",
+      "dates": [
+        "2027-01-15"
+      ],
+      "venue": "Knickerbocker Theatre (Hope College)",
+      "link": "https://calendar.hope.edu/event/strike-time-dance-company",
+      "added": "2026-12-21"
     },
     {
       "artist": "Mega 80's – The Ultimate 80's Retro Party (Jan 16)",
@@ -1335,6 +1385,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "LOUDERNOW – Emo and Pop-Punk Tribute",
+      "week": "later",
+      "dates": [
+        "2027-02-19"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/loudernow-emo-and-the-pyramid-scheme-tickets/15118783",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Buffalo Traffic Jam – Pictures of You Tour",
       "week": "later",
       "dates": [
@@ -1475,6 +1535,16 @@
       "added": "2026-11-02"
     },
     {
+      "artist": "Too Hype Crew – 90s Hip Hop (free; 131 Sportsbar & Lounge)",
+      "week": "later",
+      "dates": [
+        "2027-02-27"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/too-hype-crew-4/",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Shorts & Sounds: Volume 2 (short films + live indie music)",
       "week": "later",
       "dates": [
@@ -1555,6 +1625,16 @@
       "added": "2026-12-15"
     },
     {
+      "artist": "TURN UP THE BRIGHTNESS: A Girl-EDM & Internet Club Party (18+)",
+      "week": "later",
+      "dates": [
+        "2027-03-05"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/turn-up-the-brightness-a-the-pyramid-scheme-tickets/15118833",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Matt Schuster – Acoustic Nights Tour",
       "week": "later",
       "dates": [
@@ -1593,6 +1673,16 @@
       "venue": "Jack H. Miller Center for Musical Arts",
       "link": "https://calendar.hope.edu/event/chapel-choir-concert-9615",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Bass, Bars, Beatbox tour featuring Cofresi, Fungi Flows + J Rose Loops, TechTonic Live Band (18+)",
+      "week": "later",
+      "dates": [
+        "2027-03-06"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/bass-bars-beatbox-tour-featuring-the-pyramid-scheme-tickets/15125233",
+      "added": "2026-12-21"
     },
     {
       "artist": "August the Band, with Dave's at 7",
@@ -1715,6 +1805,16 @@
       "added": "2026-11-23"
     },
     {
+      "artist": "Mar in Color (album release show) + Shayla Hamady + MA REILLY",
+      "week": "later",
+      "dates": [
+        "2027-03-24"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/mar-in-color-album-release-the-pyramid-scheme-tickets/15118863",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Magoo",
       "week": "later",
       "dates": [
@@ -1743,6 +1843,16 @@
       "venue": "Gun Lake Casino Resort",
       "link": "https://gunlakecasino.com/event/sushi-roll/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Comedian AJ Wilkerson",
+      "week": "later",
+      "dates": [
+        "2027-03-26"
+      ],
+      "venue": "Park Theatre (Holland)",
+      "link": "https://parktheatreholland.org/event/comedian-aj-wilkerson/",
+      "added": "2026-12-21"
     },
     {
       "artist": "Trillium Irish Band, with Ironwood",
@@ -1845,6 +1955,16 @@
       "added": "2026-10-23"
     },
     {
+      "artist": "The Play That Goes Wrong (GRCC Players, Apr 8–10)",
+      "week": "later",
+      "dates": [
+        "2027-04-08"
+      ],
+      "venue": "GRCC Spectrum Theater",
+      "link": "https://www.grcc.edu/schools-departments/theater/spectrum-theater/spectrum-theater-calendar",
+      "added": "2026-12-21"
+    },
+    {
       "artist": "Magical Mystery Doors – Beatles, Led Zeppelin & Doors Tribute",
       "week": "later",
       "dates": [
@@ -1853,6 +1973,16 @@
       "venue": "Four Winds Silver Creek Event Center",
       "link": "https://www.ticketmaster.com/magical-mystery-doors-new-buffalo-michigan-04-09-2027/event/0400656388502A0B",
       "added": "2026-11-11"
+    },
+    {
+      "artist": "Hope Orchestra Concert with Concerto & Aria Winners",
+      "week": "later",
+      "dates": [
+        "2027-04-09"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/orchestra-concert-2482",
+      "added": "2026-12-21"
     },
     {
       "artist": "Amber Autry: Happy Holler Tour",
@@ -1874,6 +2004,16 @@
       "venue": "Lowell Arts at Sound Check",
       "link": "https://www.lowellarts.org/music-concerts/lowell-arts-at-sound-check",
       "added": "2026-10-23"
+    },
+    {
+      "artist": "Hope College Combined Choirs Concert",
+      "week": "later",
+      "dates": [
+        "2027-04-10"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/spera-veritas-concert-6082",
+      "added": "2026-12-21"
     },
     {
       "artist": "Calvin Gospel Choir Spring Concert",
@@ -1914,6 +2054,16 @@
       "venue": "Midtown GR (at Studio Park)",
       "link": "https://www.themidtowngr.com/shows-events/detail/River-City-Improv",
       "added": "2026-11-18"
+    },
+    {
+      "artist": "Hope College Jazz Ensembles Concert",
+      "week": "later",
+      "dates": [
+        "2027-04-17"
+      ],
+      "venue": "Jack H. Miller Center for Musical Arts",
+      "link": "https://calendar.hope.edu/event/jazz-ensembles-concert-4566",
+      "added": "2026-12-21"
     },
     {
       "artist": "Gabby Bryan (Apr 22–24)",
@@ -2096,6 +2246,16 @@
       "venue": "DeVos Performance Hall",
       "link": "https://www.ticketmaster.com/josh-johnsons-comedy-band-camp-grand-rapids-michigan-06-12-2027/event/0800656EF05B92C2",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Noche De Tentaciones (18+)",
+      "week": "later",
+      "dates": [
+        "2027-10-19"
+      ],
+      "venue": "GLC Live at 20 Monroe",
+      "link": "https://www.ticketmaster.com/noche-de-tentaciones-18-grand-rapids-michigan-10-19-2027/event/08006323F82740D0",
+      "added": "2026-12-21"
     }
   ]
 }

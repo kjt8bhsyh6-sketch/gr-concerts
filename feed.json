@@ -4,8 +4,8 @@
   "timezone": "America/Detroit",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "generated": "2026-12-21T05:33:49-05:00",
-  "commit": "7e77b7e",
+  "generated": "2026-12-21T06:06:44-05:00",
+  "commit": "11361d7",
   "status": "checked",
   "events": [
     {
@@ -36,6 +36,18 @@
     },
     {
       "corridor": "concerts",
+      "title": "Metal Mondays (no cover, 21+)",
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "date": "2026-12-21",
+      "time": "3:00 PM",
+      "genre": "Metal",
+      "url": "https://grhappenings.com/?event=show-2026-12-21-metal-mondays-no-cover-21",
+      "source": "https://www.ticketweb.com/event/metal-mondays-tip-top-deluxe-bar-tickets/15119753",
+      "status": "verified",
+      "id": "concerts|2026-12-21|Tip Top Deluxe Bar & Grill|Metal Mondays (no cover, 21+)"
+    },
+    {
+      "corridor": "concerts",
       "title": "Founders Open Mic – hosted by Big Jake Bootstrap",
       "venue": "Founders Brewing Taproom",
       "date": "2026-12-22",
@@ -45,6 +57,18 @@
       "source": "https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
       "status": "verified",
       "id": "concerts|2026-12-22|Founders Brewing Taproom|Founders Open Mic – hosted by Big Jake Bootstrap"
+    },
+    {
+      "corridor": "concerts",
+      "title": "Tip Top Tuesday Comedy (free, 21+)",
+      "venue": "Tip Top Deluxe Bar & Grill",
+      "date": "2026-12-22",
+      "time": "9:00 PM",
+      "genre": "Comedy",
+      "url": "https://grhappenings.com/?event=show-2026-12-22-tip-top-tuesday-comedy-free-21",
+      "source": "https://www.ticketweb.com/event/tip-top-tuesday-comedy-tip-top-deluxe-bar-tickets/15119763",
+      "status": "verified",
+      "id": "concerts|2026-12-22|Tip Top Deluxe Bar & Grill|Tip Top Tuesday Comedy (free, 21+)"
     },
     {
       "corridor": "concerts",
@@ -60,15 +84,15 @@
     },
     {
       "corridor": "concerts",
-      "title": "Free Show Friday: The Moonrays (cosmic surf rock)",
+      "title": "Free Show SATURDAY: The Moonrays (cosmic surf rock)",
       "venue": "Speciation Artisan Ales",
       "date": "2026-12-26",
       "time": "8:00 PM",
       "genre": "Rock",
-      "url": "https://grhappenings.com/?event=show-2026-12-26-free-show-friday-the-moonrays-cosmic-surf-rock",
+      "url": "https://grhappenings.com/?event=show-2026-12-26-free-show-saturday-the-moonrays-cosmic-surf-rock",
       "source": "https://speciationartisanales.com/events/the-moonrays-fun-times-in-space-2026-dec",
       "status": "verified",
-      "id": "concerts|2026-12-26|Speciation Artisan Ales|Free Show Friday: The Moonrays (cosmic surf rock)"
+      "id": "concerts|2026-12-26|Speciation Artisan Ales|Free Show SATURDAY: The Moonrays (cosmic surf rock)"
     },
     {
       "corridor": "concerts",

@@ -152,6 +152,22 @@ URL:https://www.meijergardens.org/events/2027-orchid-show-presented-by-gra
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-23-orchids-at-twilight-at-meijer-gardens@gr-seasonal
+DTSTAMP:20261221T120000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Orchids at Twilight at Meijer Gardens
+LOCATION:Frederik Meijer Gardens\, 1000 E Beltline Ave NE\, Grand Rapids\,
+  MI
+DESCRIPTION:Evening Event. Sat Jan 23\, 2027 · 6–8 PM · after-hours Orchid
+  Show with live music\, light bites included · $35 (members save 10%). In
+ fo: https://www.meijergardens.org/events/orchids-at-twilight/?occurrence=
+ 2027-01-23 (confirm details with the organizer)
+URL:https://www.meijergardens.org/events/orchids-at-twilight/?occurrence=2
+ 027-01-23
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-04-beauty-and-the-beast-themed-afternoon-tea-at-high@gr-season
  al
 DTSTAMP:20261216T120000Z
