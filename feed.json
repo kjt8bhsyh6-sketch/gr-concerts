@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-21",
+  "week_start": "2026-12-22",
   "week_end": "2026-12-27",
-  "generated": "2026-12-21T06:06:44-05:00",
-  "commit": "11361d7",
+  "generated": "2026-12-22T06:25:49-05:00",
+  "commit": "121f673",
   "status": "checked",
   "events": [
     {
@@ -33,18 +33,6 @@
       "end": "2027-01-31",
       "when": "Dec 3–Jan 31 · Thu 11 AM–5:30 PM, Fri–Sun 10 AM–5:30 PM (last seating 4 PM) · Full Afternoon Tea $45, Half $30, Fairy Tea (8 & under) $22",
       "id": "seasonal|2026-12-03|High Tea GR, 1522 Wealthy St SE|Victorian Christmas & Winter Afternoon Tea at High Tea GR"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Metal Mondays (no cover, 21+)",
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "date": "2026-12-21",
-      "time": "3:00 PM",
-      "genre": "Metal",
-      "url": "https://grhappenings.com/?event=show-2026-12-21-metal-mondays-no-cover-21",
-      "source": "https://www.ticketweb.com/event/metal-mondays-tip-top-deluxe-bar-tickets/15119753",
-      "status": "verified",
-      "id": "concerts|2026-12-21|Tip Top Deluxe Bar & Grill|Metal Mondays (no cover, 21+)"
     },
     {
       "corridor": "concerts",

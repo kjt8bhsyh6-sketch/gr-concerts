@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21",
-  "count": 225,
+  "generated": "2026-12-22",
+  "count": 229,
   "pending": [
     {
       "artist": "2026 Winter Sketch Comedy Show (Dec 11–Jan 23)",
@@ -11,26 +11,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/2026-winter-sketch-comedy-show",
       "added": "2026-10-22"
-    },
-    {
-      "artist": "BassBin: Mellow, DatGuyBlue, Driz",
-      "week": "this",
-      "dates": [
-        "2026-12-21"
-      ],
-      "venue": "Billy's Lounge",
-      "link": "https://billyslounge.com/",
-      "added": "2026-12-16"
-    },
-    {
-      "artist": "Metal Mondays (no cover, 21+)",
-      "week": "this",
-      "dates": [
-        "2026-12-21"
-      ],
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "link": "https://www.ticketweb.com/event/metal-mondays-tip-top-deluxe-bar-tickets/15119753",
-      "added": "2026-12-21"
     },
     {
       "artist": "6th Annual Park Theatre Open Mic Red & Green Party",
@@ -103,16 +83,6 @@
       "added": "2026-12-10"
     },
     {
-      "artist": "Free Show SATURDAY: The Moonrays (cosmic surf rock)",
-      "week": "this",
-      "dates": [
-        "2026-12-26"
-      ],
-      "venue": "Speciation Artisan Ales",
-      "link": "https://speciationartisanales.com/events/the-moonrays-fun-times-in-space-2026-dec",
-      "added": "2026-12-15"
-    },
-    {
       "artist": "The Bloody Pickups, TBD (free, 21+)",
       "week": "this",
       "dates": [
@@ -141,6 +111,16 @@
       "venue": "Tip Top Deluxe Bar & Grill",
       "link": "https://www.ticketweb.com/event/psychoblab-showcase-13-revenge-of-tip-top-deluxe-bar-tickets/15064923",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Bryan Bixby & Pat Sievert",
+      "week": "this",
+      "dates": [
+        "2026-12-26"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/bryan-bixby-pat-sievert/59",
+      "added": "2026-12-22"
     },
     {
       "artist": "Pinball Disco ft. The DJ Bob Marino + Drop Catch + Slim Buddha + The Seventh",
@@ -313,6 +293,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "DJ Ron E Roc – NYE (free; Social Bar & Lounge)",
+      "week": "next",
+      "dates": [
+        "2026-12-31"
+      ],
+      "venue": "Gun Lake Casino Resort",
+      "link": "https://gunlakecasino.com/event/dj-ron-e-roc-3/",
+      "added": "2026-12-22"
+    },
+    {
       "artist": "Cultura Group presents FIESTA HOUSE",
       "week": "next",
       "dates": [
@@ -371,6 +361,16 @@
       "venue": "Billy's Lounge",
       "link": "https://billyslounge.com/",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Will Green & Brian Atkinson",
+      "week": "next",
+      "dates": [
+        "2027-01-02"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/will-green-brian-atkinson/25",
+      "added": "2026-12-22"
     },
     {
       "artist": "Lie. + ATJ + Zudocks + The Capstone Volunteers",
@@ -764,6 +764,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "Rodney Lumpkins & Ricardo Angulo",
+      "week": "later",
+      "dates": [
+        "2027-01-16"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/rodney-lumpkins-ricardo-angulo/9",
+      "added": "2026-12-22"
+    },
+    {
       "artist": "The Bloody Pickups + The Ultraviolets + The Mannequins + Dog Skull",
       "week": "later",
       "dates": [
@@ -804,7 +814,7 @@
       "added": "2026-10-19"
     },
     {
-      "artist": "The Deltaz",
+      "artist": "SOLD OUT! The Deltaz and Davey & The Midnights",
       "week": "later",
       "dates": [
         "2027-01-22"
@@ -912,6 +922,16 @@
       "venue": "DeVos Performance Hall",
       "link": "https://www.ticketmaster.com/msvma-high-school-honors-choir-grand-rapids-michigan-01-23-2027/event/08006583EF5392EE",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Allen Trieu & Darius Walker",
+      "week": "later",
+      "dates": [
+        "2027-01-23"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/allen-trieu-darius-walker/17",
+      "added": "2026-12-22"
     },
     {
       "artist": "A Conversation with Pete Buttigieg",
@@ -1032,16 +1052,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/squawk-box-improv-comedy-show",
       "added": "2026-11-20"
-    },
-    {
-      "artist": "Cyclops – The Eye Witness Tour (18+)",
-      "week": "later",
-      "dates": [
-        "2027-01-30"
-      ],
-      "venue": "Elevation (at The Intersection)",
-      "link": "https://www.etix.com/ticket/p/33925809/cyclops-presentsthe-eye-witnesstour-grand-rapids-the-intersection-elevation",
-      "added": "2026-12-01"
     },
     {
       "artist": "Nightsnake – Whitesnake Tribute (free; Wawyé Oasis Entertainment)",
@@ -1173,6 +1183,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/club-carter-jay-z-the-pyramid-scheme-tickets/15088583",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "David Brooks & TBA",
+      "week": "later",
+      "dates": [
+        "2027-02-06"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/david-brooks-tba/63",
+      "added": "2026-12-22"
     },
     {
       "artist": "All Things Equal – The Life & Trials of Ruth Bader Ginsburg",
@@ -1445,6 +1465,16 @@
       "added": "2026-12-10"
     },
     {
+      "artist": "Tom E. Thompson & Ray Roberts",
+      "week": "later",
+      "dates": [
+        "2027-02-20"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/tom-e-thompson-ray-roberts/WN72U3353QGAZUJXH674DY5K",
+      "added": "2026-12-22"
+    },
+    {
       "artist": "DOOM GONG",
       "week": "later",
       "dates": [
@@ -1525,13 +1555,13 @@
       "added": "2026-10-23"
     },
     {
-      "artist": "Matt Lauria & TBA",
+      "artist": "Matt Lauria & Kim Cook",
       "week": "later",
       "dates": [
         "2027-02-27"
       ],
       "venue": "Coral Gables (Saugatuck)",
-      "link": "https://www.saugatuckcomedy.com/product/matt-lauria-tba/32",
+      "link": "https://www.saugatuckcomedy.com/product/matt-lauria-kim-cook/32",
       "added": "2026-11-02"
     },
     {
@@ -1705,16 +1735,6 @@
       "added": "2026-11-12"
     },
     {
-      "artist": "MILLINGTON PLUS POTIONSELLER",
-      "week": "later",
-      "dates": [
-        "2027-03-13"
-      ],
-      "venue": "The Stache (at The Intersection)",
-      "link": "https://www.etix.com/ticket/p/77368943/millington-plus-potionseller-grand-rapids-the-intersection-the-stache",
-      "added": "2026-12-01"
-    },
-    {
       "artist": "Sullivan King – Anthems of the Afterlife Tour (with Tynan, Benda) (18+)",
       "week": "later",
       "dates": [
@@ -1763,6 +1783,16 @@
       "venue": "Gun Lake Casino Resort",
       "link": "https://gunlakecasino.com/event/jedi_mind_trip/",
       "added": "2026-12-10"
+    },
+    {
+      "artist": "Mike Marvell & TBA",
+      "week": "later",
+      "dates": [
+        "2027-03-20"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/mike-marvell-tba/57",
+      "added": "2026-12-22"
     },
     {
       "artist": "The Funeral Portrait – A Hex On The Nation",
@@ -2174,6 +2204,16 @@
       "venue": "Jack H. Miller Center for Musical Arts",
       "link": "https://calendar.hope.edu/event/janice-carissa-piano",
       "added": "2026-12-16"
+    },
+    {
+      "artist": "Larry Reeb & TBA",
+      "week": "later",
+      "dates": [
+        "2027-05-01"
+      ],
+      "venue": "Coral Gables (Saugatuck)",
+      "link": "https://www.saugatuckcomedy.com/product/larry-reeb-tba/18",
+      "added": "2026-12-22"
     },
     {
       "artist": "Revival: The Creedence Clearwater Story",
