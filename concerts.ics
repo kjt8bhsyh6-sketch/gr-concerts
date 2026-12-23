@@ -35,57 +35,6 @@ DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/20
 URL:https://www.crowdwork.com/e/2026-winter-sketch-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-22-dolly-parton-s-smoky-mountain-christmas-carol@gr-concerts
-DTSTAMP:20261019T120000Z
-DTSTART;TZID=America/Detroit:20261222T193000
-DTEND;TZID=America/Detroit:20261222T223000
-SUMMARY:Dolly Parton's Smoky Mountain Christmas Carol
-LOCATION:DeVos Performance Hall\, Grand Rapids\, MI
-DESCRIPTION:Musical\, 7:30 PM. Tickets/info: https://www.ticketmaster.com/
- dolly-partons-smoky-mountain-christmas-carol-grand-rapids-michigan-12-22-
- 2026/event/0800653588982716 (confirm details with the venue)
-URL:https://www.ticketmaster.com/dolly-partons-smoky-mountain-christmas-ca
- rol-grand-rapids-michigan-12-22-2026/event/0800653588982716
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-22-founders-open-mic-hosted-by-big-jake-bootstrap@gr-concerts
-DTSTAMP:20261119T120000Z
-DTSTART;TZID=America/Detroit:20261222T183000
-DTEND;TZID=America/Detroit:20261222T213000
-SUMMARY:Founders Open Mic – hosted by Big Jake Bootstrap
-LOCATION:Founders Brewing Taproom\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 6:30 PM. Tickets/info: https://foundersbrewing.com/
- visit-connect/grand-rapids-taproom/ (confirm details with the venue)
-URL:https://foundersbrewing.com/visit-connect/grand-rapids-taproom/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-22-6th-annual-park-theatre-open-mic-red-green-party@gr-concert
- s
-DTSTAMP:20261210T120000Z
-DTSTART;TZID=America/Detroit:20261222T193000
-DTEND;TZID=America/Detroit:20261222T223000
-SUMMARY:6th Annual Park Theatre Open Mic Red & Green Party
-LOCATION:Park Theatre (Holland)\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 7:30 PM. Tickets/info: https://parktheatreholland.o
- rg/event/6th-annual-park-theatre-open-mic-red-green-party/ (confirm detai
- ls with the venue)
-URL:https://parktheatreholland.org/event/6th-annual-park-theatre-open-mic-
- red-green-party/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-22-tip-top-tuesday-comedy-free-21@gr-concerts
-DTSTAMP:20261221T120000Z
-DTSTART;TZID=America/Detroit:20261222T210000
-DTEND;TZID=America/Detroit:20261223T000000
-SUMMARY:Tip Top Tuesday Comedy (free\, 21+)
-LOCATION:Tip Top Deluxe Bar & Grill\, Grand Rapids\, MI
-DESCRIPTION:Comedy\, 9:00 PM. Tickets/info: https://www.ticketweb.com/even
- t/tip-top-tuesday-comedy-tip-top-deluxe-bar-tickets/15119763 (confirm det
- ails with the venue)
-URL:https://www.ticketweb.com/event/tip-top-tuesday-comedy-tip-top-deluxe-
- bar-tickets/15119763
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-24-paul-perry-live-music-ascend-lounge@gr-concerts
 DTSTAMP:20261201T120000Z
 DTSTART;TZID=America/Detroit:20261224T170000

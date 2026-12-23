@@ -2,10 +2,10 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-22",
+  "week_start": "2026-12-23",
   "week_end": "2026-12-27",
-  "generated": "2026-12-22T06:25:49-05:00",
-  "commit": "121f673",
+  "generated": "2026-12-23T05:34:20-05:00",
+  "commit": "6703d6a",
   "status": "checked",
   "events": [
     {
@@ -33,30 +33,6 @@
       "end": "2027-01-31",
       "when": "Dec 3–Jan 31 · Thu 11 AM–5:30 PM, Fri–Sun 10 AM–5:30 PM (last seating 4 PM) · Full Afternoon Tea $45, Half $30, Fairy Tea (8 & under) $22",
       "id": "seasonal|2026-12-03|High Tea GR, 1522 Wealthy St SE|Victorian Christmas & Winter Afternoon Tea at High Tea GR"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Founders Open Mic – hosted by Big Jake Bootstrap",
-      "venue": "Founders Brewing Taproom",
-      "date": "2026-12-22",
-      "time": "6:30 PM",
-      "genre": "Open Mic",
-      "url": "https://grhappenings.com/?event=show-2026-12-22-founders-open-mic-hosted-by-big-jake-bootstrap",
-      "source": "https://foundersbrewing.com/visit-connect/grand-rapids-taproom/",
-      "status": "verified",
-      "id": "concerts|2026-12-22|Founders Brewing Taproom|Founders Open Mic – hosted by Big Jake Bootstrap"
-    },
-    {
-      "corridor": "concerts",
-      "title": "Tip Top Tuesday Comedy (free, 21+)",
-      "venue": "Tip Top Deluxe Bar & Grill",
-      "date": "2026-12-22",
-      "time": "9:00 PM",
-      "genre": "Comedy",
-      "url": "https://grhappenings.com/?event=show-2026-12-22-tip-top-tuesday-comedy-free-21",
-      "source": "https://www.ticketweb.com/event/tip-top-tuesday-comedy-tip-top-deluxe-bar-tickets/15119763",
-      "status": "verified",
-      "id": "concerts|2026-12-22|Tip Top Deluxe Bar & Grill|Tip Top Tuesday Comedy (free, 21+)"
     },
     {
       "corridor": "concerts",
