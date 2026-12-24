@@ -48,6 +48,11 @@
     var max = new Date(Date.UTC(+p.year, +p.month - 1, +p.day + 731)).toISOString().slice(0, 10);
     dateInput.min = min;
     dateInput.max = max;
+  try {
+    const cat = new URLSearchParams(location.search).get("category");
+    const genreEl = document.getElementById("genre"); if (cat === "craft-show" && genreEl) genreEl.value = "Craft Show / Vendor Fair";
+  } catch {}
+
   })();
 
   var priceInput = document.getElementById("price");

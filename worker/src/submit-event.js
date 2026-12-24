@@ -2,7 +2,7 @@
 // The Worker entrypoint strips a leading /api prefix before this runs.
 import { VENUE_KEYS } from "./venue-keys.js";
 
-export const GENRES = ["Rock", "Jazz", "Blues", "Hip-Hop", "Country", "Folk", "Electronic", "Classical", "Comedy", "Open Mic", "Other"];
+export const GENRES = ["Rock", "Jazz", "Blues", "Hip-Hop", "Country", "Folk", "Electronic", "Classical", "Comedy", "Open Mic", "Craft Show / Vendor Fair", "Other"];
 export const SUBMIT_ORIGINS = [
   "https://grhappenings.com",
   "https://www.grhappenings.com",
