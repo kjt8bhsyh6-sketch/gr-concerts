@@ -64,7 +64,29 @@ export const SOURCES = [
   { id: 'grandville-dda-ical', name: 'Grandville DDA iCal', url: 'https://downtowngrandville.com/?ical=1', kind: 'ical', defaultCity: 'Grandville' },
   { id: 'gps-harvestfest', name: 'Grandville Public Schools Harvest Fest', url: 'https://www.gpsbulldogs.org/apps/pages/harvestfest', kind: 'host-harvestfest', defaultCity: 'Grandville' },
   { id: 'vendorsmap-gr', name: 'VendorsMap Grand Rapids', url: 'https://vendorsmap.com/cities/grand-rapids', kind: 'vendorsmap', defaultCity: 'Grand Rapids' },
+  // Indie venue watchlist (Bill-approved 2026-12-24): venue-owned pages with on-site craft/maker market evidence.
+  // Watch sources only; a person confirms any hit on the venue page before it is listed.
+  { id: 'indie-city-built', name: 'City Built Brewing Company events (Squarespace JSON)', url: 'https://www.citybuiltbrewing.com/events?format=json', kind: 'squarespace-json', defaultCity: 'Grand Rapids', venueName: 'City Built Brewing Company', indie: true },
+  { id: 'indie-downtown-market', name: 'Grand Rapids Downtown Market public events (Squarespace JSON)', url: 'https://www.downtownmarketgr.com/public-events?format=json', kind: 'squarespace-json', defaultCity: 'Grand Rapids', venueName: 'Grand Rapids Downtown Market', indie: true },
+  { id: 'indie-fulton-street-market', name: 'Fulton Street Market events (Squarespace JSON)', url: 'https://www.fultonstreetmarket.org/events?format=json', kind: 'squarespace-json', defaultCity: 'Grand Rapids', venueName: 'Fulton Street Market', indie: true },
+  { id: 'indie-studio-park', name: 'Studio Park Holiday Market (Arts Marketplace)', url: 'https://www.studioparkgr.com/holiday-market', kind: 'studio-park-market', defaultCity: 'Grand Rapids', venueName: 'Studio Park', indie: true },
+  { id: 'indie-made-market', name: 'Made Market at the Goei Center', url: 'https://mademkt.com/markets/grand-rapids/', kind: 'made-market', defaultCity: 'Grand Rapids', venueName: 'Goei Center', indie: true },
+  { id: 'indie-gram', name: 'Grand Rapids Art Museum Merchants + Makers page (JSON-LD)', url: 'https://www.artmuseumgr.org/events/merchants-makers-at-gram', kind: 'gram-jsonld', defaultCity: 'Grand Rapids', venueName: 'Grand Rapids Art Museum', indie: true },
+  { id: 'indie-lowell-arts', name: 'Lowell Arts Artist Market', url: 'https://www.lowellarts.org/gallery-exhibits/artist-market', kind: 'lowell-arts-market', defaultCity: 'Lowell', venueName: 'Lowell Arts', indie: true },
 ];
+
+// Indie venue calendars mix markets with concerts, trivia, yoga, etc. Keep titles that name a
+// market, makers, artisan, handmade, craft, vendor, bazaar, art fair, or pop-up, and drop classes,
+// workshops, concerts, music, food-only, and resale events.
+const INDIE_MARKET_RE = /\b(markets?|markt|makers?|artisans?|handmade|handcrafted|crafts?|crafters?|vendors?|bazaars?|art\s+fair|pop-?ups?)\b/i;
+const INDIE_EXCLUDE_RE = /\b(class|classes|workshop|workshops|lesson|lessons|concert|live\s+music|music|band|dj|trivia|karaoke|comedy|open\s+mic|yoga|food\s+trucks?|food\s+pop-?ups?|farmers?'?\s+market|rummage|garage\s+sale|yard\s+sale|paint\s*(?:&|and)\s*sip|storytime|bingo|beer\s+(?:release|festival)|watch\s+party|culinary|cooking|tasting|reception)\b/i;
+
+export function isIndieMarketTitle(title) {
+  const t = String(title || '').trim();
+  if (!t) return false;
+  if (INDIE_EXCLUDE_RE.test(t)) return false;
+  return INDIE_MARKET_RE.test(t);
+}
 
 export function detroitToday(now = new Date()) {
   return now.toLocaleDateString('en-CA', { timeZone: 'America/Detroit' });
@@ -87,6 +109,180 @@ export function isCraftShowTitle(title) {
   if (!t) return false;
   if (EXCLUDE_RE.test(t)) return false;
   return INCLUDE_RE.test(t);
+}
+
+const MONTH_WORD = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+
+/** "November 18 – December 23" with no year -> { sm, sd, em, ed } or null. */
+function parseMonthDayRangeNoYear(text) {
+  const re = new RegExp('\\b' + MONTH_WORD + '\\.?\\s+(\\d{1,2})\\s*[\u2013\u2014-]\\s*(?:' + MONTH_WORD + '\\.?\\s+)?(\\d{1,2})\\b(?!,?\\s+\\d{4})', 'i');
+  const m = re.exec(String(text || ''));
+  if (!m) return null;
+  const sm = MONTHS[m[1].toLowerCase()];
+  const em = m[3] ? MONTHS[m[3].toLowerCase()] : sm;
+  if (!sm || !em) return null;
+  return { sm, sd: String(m[2]).padStart(2, '0'), em, ed: String(m[4]).padStart(2, '0') };
+}
+
+/** "November 5, 2026 – January 16, 2027" -> { date, endDate }. */
+function parseCrossMonthRange(text) {
+  const re = new RegExp('\\b' + MONTH_WORD + '\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})\\s*[\u2013\u2014-]\\s*' + MONTH_WORD + '\\.?\\s+(\\d{1,2}),?\\s+(\\d{4})\\b', 'i');
+  const m = re.exec(String(text || ''));
+  if (!m) return { date: '', endDate: '' };
+  const a = MONTHS[m[1].toLowerCase()], b = MONTHS[m[4].toLowerCase()];
+  if (!a || !b) return { date: '', endDate: '' };
+  return {
+    date: m[3] + '-' + a + '-' + String(m[2]).padStart(2, '0'),
+    endDate: m[6] + '-' + b + '-' + String(m[5]).padStart(2, '0'),
+  };
+}
+
+function addDaysIso(iso, days) {
+  const d = new Date(iso + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Year for a yearless month-day range, anchored on a date the page itself publishes
+ * (Last-Modified, else the footer copyright year), never on "today", so the parsed
+ * date does not drift when the calendar turns. Picks the candidate start closest to
+ * the anchor; ties go to the later start.
+ */
+export function resolveYearlessRange(r, anchorDate) {
+  const ay = Number(String(anchorDate).slice(0, 4));
+  let best = null;
+  for (const y of [ay - 1, ay, ay + 1]) {
+    const crosses = r.em < r.sm || (r.em === r.sm && r.ed < r.sd);
+    const date = y + '-' + r.sm + '-' + r.sd;
+    const endDate = (crosses ? y + 1 : y) + '-' + r.em + '-' + r.ed;
+    const dist = Math.abs(Date.parse(date + 'T12:00:00Z') - Date.parse(anchorDate + 'T12:00:00Z'));
+    if (!best || dist < best.dist || (dist === best.dist && date > best.date)) best = { date, endDate, dist };
+  }
+  return { date: best.date, endDate: best.endDate };
+}
+
+function headerDate(headers, name) {
+  const v = headers && typeof headers.get === 'function' ? headers.get(name) : null;
+  const t = v ? Date.parse(v) : NaN;
+  return Number.isNaN(t) ? '' : new Date(t).toISOString().slice(0, 10);
+}
+
+function detroitDateFromMs(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return new Date(n).toLocaleDateString('en-CA', { timeZone: 'America/Detroit' });
+}
+
+function squarespaceItems(data, source, listKey) {
+  const out = [];
+  const base = new URL(source.url).origin;
+  for (const it of Array.isArray(data[listKey]) ? data[listKey] : []) {
+    if (!it || typeof it !== 'object') continue;
+    const title = decodeHtml(it.title || '');
+    const date = detroitDateFromMs(it.startDate);
+    const endDate = detroitDateFromMs(it.endDate) || date;
+    if (!title || !date) continue;
+    const full = typeof it.fullUrl === 'string' ? it.fullUrl : '';
+    const url = full ? (full.startsWith('http') ? full : base + full) : source.url;
+    const loc = it.location && typeof it.location === 'object' ? decodeHtml(it.location.addressTitle || '') : '';
+    const venue = [loc || source.venueName, source.defaultCity].filter(Boolean).join(', ');
+    out.push({ title, date, endDate, venue, city: source.defaultCity, url, sourceId: source.id });
+  }
+  return out;
+}
+
+/**
+ * Squarespace events JSON (?format=json).
+ * items = upcoming market-type events, plus multi-day market events that Squarespace moved to
+ * "past" because they started earlier but are still running (e.g. Christkindl Markt on its last day).
+ * watchDates = start dates of every event listed on the page (upcoming + past), before filtering.
+ * A "past" multi-day market is kept only while its start date is still listed and it has not ended.
+ */
+export function parseSquarespaceJson(body, source) {
+  const data = JSON.parse(String(body || ''));
+  if (!data || typeof data !== 'object' || (!Array.isArray(data.upcoming) && !Array.isArray(data.past))) {
+    throw new Error(source.id + ': Squarespace JSON has no upcoming/past event lists');
+  }
+  const upcoming = squarespaceItems(data, source, 'upcoming');
+  const past = squarespaceItems(data, source, 'past');
+  const items = upcoming.filter(it => isIndieMarketTitle(it.title));
+  const seen = new Set(items.map(it => it.url + '|' + it.date));
+  for (const it of past) {
+    if (!isIndieMarketTitle(it.title)) continue;
+    if (!it.endDate || it.endDate <= it.date) continue;
+    const k = it.url + '|' + it.date;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    items.push({ ...it, listedAsPast: true });
+  }
+  return { items, watchDates: [...upcoming, ...past].map(it => it.date) };
+}
+
+export function parseStudioParkMarket(html, source, meta = {}) {
+  const text = stripTags(html);
+  if (!/The Holiday Market\s+Presented by Arts Marketplace/i.test(text) || !/handmade|handcrafted/i.test(text)) return [];
+  let date = '', endDate = '';
+  const range = parseMonthDayRangeNoYear(text);
+  if (range) {
+    const copy = /\u00a9\s*(20\d{2})\s+Studio C/i.exec(text);
+    const anchor = (copy ? copy[1] + '-12-31' : '') || meta.lastModifiedDate;
+    if (!anchor) return [];
+    ({ date, endDate } = resolveYearlessRange(range, anchor));
+  } else {
+    ({ date, endDate } = parseMonthDayYear(text));
+  }
+  if (!date) return [];
+  return [{
+    title: 'Studio Park Holiday Market presented by Arts Marketplace',
+    date, endDate,
+    venue: 'Studio Park, 123 Ionia Ave SW, Grand Rapids',
+    city: 'Grand Rapids', url: source.url, sourceId: source.id,
+  }];
+}
+
+export function parseMadeMarket(html, source) {
+  const h = String(html || '');
+  const titleTag = decodeHtml((/<title>([^<]*)<\/title>/i.exec(h) || [])[1] || '');
+  if (!/grand rapids/i.test(titleTag)) return [];
+  const dm = /<h5[^>]*>\s*([^<]*\d{4}[^<]*)<\/h5>/i.exec(h);
+  const { date, endDate } = parseMonthDayYear(dm ? stripTags(dm[1]) : '');
+  if (!date) return [];
+  const hm = /<h3[^>]*>([\s\S]*?)<\/h3>/i.exec(h);
+  const heading = hm ? stripTags(hm[1]).replace(/\s+/g, ' ').trim() : '';
+  if (!/market/i.test(heading)) return [];
+  return [{
+    title: 'Made Market ' + heading,
+    date, endDate,
+    venue: (/Goei Center/i.test(h) ? 'Goei Center, 818 Butterworth St SW, ' : '') + 'Grand Rapids',
+    city: 'Grand Rapids', url: source.url, sourceId: source.id,
+  }];
+}
+
+export function parseGramJsonLd(html, source) {
+  const want = source.url.replace(/\/$/, '');
+  // The page keeps the merchants-makers-at-gram URL, but the event name can change
+  // (live 2026-12-24: "Create & Collaborate at GRAM", described as an "Artist and Maker Market").
+  const makerMarket = /maker/i.test(want) && /\b(makers?|merchants|artisan|handmade|craft)\b/i.test(stripTags(html));
+  return parseAllEventsJsonLd(html, source)
+    .filter(it => String(it.url || '').replace(/\/$/, '') === want)
+    .map(it => ({ ...it, city: it.city || source.defaultCity, venueMarketPage: makerMarket }));
+}
+
+export function parseLowellArtsMarket(html, source) {
+  const text = stripTags(String(html || '').replace(/&ndash;|&#8211;|&#x2013;/gi, '–').replace(/&mdash;|&#8212;|&#x2014;/gi, '—'));
+  const idx = text.search(/Market Dates/i);
+  if (!/Artist Market/i.test(text) || idx < 0) return [];
+  const after = text.slice(idx, idx + 200);
+  let { date, endDate } = parseCrossMonthRange(after);
+  if (!date) ({ date, endDate } = parseMonthDayYear(after));
+  if (!date) return [];
+  return [{
+    title: 'Lowell Arts Artist Market',
+    date, endDate,
+    venue: 'Lowell Arts, Lowell',
+    city: 'Lowell', url: source.url, sourceId: source.id,
+  }];
 }
 
 function decodeHtml(s) {
@@ -243,18 +439,46 @@ export function parseVendorsMap(html, source) {
   return items;
 }
 
-export function parseSource(source, body) {
+export function parseSource(source, body, meta = {}) {
   switch (source.kind) {
     case 'allevents-jsonld': return parseAllEventsJsonLd(body, source);
     case 'fairsandfestivals-mi': return parseFairsAndFestivalsMi(body, source);
     case 'ical': return parseIcal(body, source);
     case 'host-harvestfest': return parseGpsHarvestFest(body, source);
     case 'vendorsmap': return parseVendorsMap(body, source);
+    case 'studio-park-market': return parseStudioParkMarket(body, source, meta);
+    case 'made-market': return parseMadeMarket(body, source);
+    case 'gram-jsonld': return parseGramJsonLd(body, source);
+    case 'lowell-arts-market': return parseLowellArtsMarket(body, source);
     default: return [];
   }
 }
 
-export function filterItems(items, today) {
+/**
+ * Parse any source into { items, watchDates?, structural }.
+ * structural=false means an indie venue page no longer has the format its parser expects
+ * (redesign, error page); the run reports that source as failed instead of hashing an empty list.
+ */
+export function parseSourceResult(source, body, meta = {}) {
+  if (source.kind === 'squarespace-json') {
+    return { ...parseSquarespaceJson(body, source), structural: true };
+  }
+  const items = parseSource(source, body, meta);
+  return { items, structural: !source.indie || indiePageRecognized(source, body) };
+}
+
+function indiePageRecognized(source, body) {
+  const h = String(body || '');
+  switch (source.kind) {
+    case 'studio-park-market': return /holiday\s+market/i.test(h);
+    case 'made-market': return /<title>[^<]*made market/i.test(h);
+    case 'gram-jsonld': return /application\/ld\+json/i.test(h);
+    case 'lowell-arts-market': return /artist\s+market/i.test(h);
+    default: return true;
+  }
+}
+
+export function filterItems(items, today, watchDates = null) {
   return items.filter(it => {
     if (!it.title) return false;
     if (!it.date) return false;
@@ -263,7 +487,19 @@ export function filterItems(items, today) {
     if (!it.endDate && it.date < today) return false;
     const locText = [it.city, it.venue, it.title].filter(Boolean).join(' ');
     if (!isInGrhArea(locText)) return false;
-    if (!isCraftShowTitle(it.title)) return false;
+    if (String(it.sourceId || '').startsWith('indie-')) {
+      if (!it.venueMarketPage && !isIndieMarketTitle(it.title)) return false;
+      if (it.venueMarketPage && INDIE_EXCLUDE_RE.test(it.title)) return false;
+      if (it.listedAsPast) {
+        if (!(it.endDate >= today)) return false;
+        if (watchDates && watchDates.size) {
+          const stillListed = [it.date, addDaysIso(it.date, -1), addDaysIso(it.date, 1)].some(d => watchDates.has(d));
+          if (!stillListed) return false;
+        }
+      }
+    } else if (!isCraftShowTitle(it.title)) {
+      return false;
+    }
     return true;
   }).map(it => ({
     title: it.title,
@@ -306,7 +542,7 @@ async function fetchSource(source, prevState, fetchImpl = fetch) {
       return { status: 304, notModified: true, body: '', etag, lastModified };
     }
     const body = res.ok ? await res.text() : '';
-    return { status: res.status, notModified: false, body, etag, lastModified };
+    return { status: res.status, notModified: false, body, etag, lastModified, headers: res.headers };
   } catch (err) {
     return { status: 0, error: String(err && err.message || err), notModified: false, body: '', etag: prevState?.etag || null, lastModified: prevState?.lastModified || null };
   } finally {
@@ -368,8 +604,23 @@ export async function runCollector(opts = {}) {
       continue;
     }
 
-    const rawItems = parseSource(src, fetched.body);
-    const filtered = filterItems(rawItems, today);
+    let parsed;
+    try {
+      parsed = parseSourceResult(src, fetched.body, { lastModifiedDate: headerDate(fetched.headers, 'last-modified') });
+    } catch (err) {
+      parsed = { items: [], structural: false, parseError: String(err && err.message || err) };
+    }
+    if (!parsed.structural) {
+      results.push({
+        id: src.id, url: src.url, status: fetched.status,
+        error: parsed.parseError || 'page format not recognized (parser found no expected structure)',
+        changed: false, hash: prev?.hash || null, totalParsed: 0, upcomingCount: 0,
+      });
+      continue;
+    }
+    const rawItems = parsed.items;
+    const watchDates = parsed.watchDates ? new Set(parsed.watchDates) : null;
+    const filtered = filterItems(rawItems, today, watchDates);
     const hash = hashEventList(filtered);
     const changed = !prev || prev.hash !== hash;
     if (changed) changedSources++;
