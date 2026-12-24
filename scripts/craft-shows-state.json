@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24T00:08:03.127Z",
+  "sources": {
+    "allevents-gr": {
+      "url": "https://allevents.in/grand-rapids/craft-shows",
+      "hash": "278787bb0c9285be4a77ce313a5cd670728157a545ad7af793db74311f0340b8",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 2,
+      "items": [
+        {
+          "title": "NV Band Boosters Spring Craft Show",
+          "date": "2027-04-24",
+          "endDate": "2027-04-24",
+          "venue": "4451 Hunsberger Ave NE, Grand Rapids, MI 49525-6126, United States, 4451 Hunsberger Ave NE, Grand Rapids, MI 49525-6126, United States, Grand Rapids",
+          "city": "Grand Rapids",
+          "area": "Grand Rapids",
+          "url": "https://allevents.in/grand-rapids/nv-band-boosters-spring-craft-show/200031272866357",
+          "sourceId": "allevents-gr"
+        },
+        {
+          "title": "Vendor Market & Craft Show",
+          "date": "2027-10-16",
+          "endDate": "2027-10-16",
+          "venue": "401 North Park St NE, Grand Rapids, MI, United States, Michigan 49525, 401 N Park St NE, Grand Rapids, MI 49525-2583, United States, Grand Rapids",
+          "city": "Grand Rapids",
+          "area": "Grand Rapids",
+          "url": "https://allevents.in/grand-rapids/vendor-market-and-craft-show/200030872365114",
+          "sourceId": "allevents-gr"
+        }
+      ],
+      "checkedAt": "2026-12-24T00:07:49.284Z"
+    },
+    "allevents-grandville": {
+      "url": "https://allevents.in/grandville/craft-shows",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 0,
+      "items": [],
+      "checkedAt": "2026-12-24T00:07:49.965Z"
+    },
+    "allevents-rockford": {
+      "url": "https://allevents.in/rockford-mi/craft-shows",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 0,
+      "items": [],
+      "checkedAt": "2026-12-24T00:07:50.692Z"
+    },
+    "allevents-lowell": {
+      "url": "https://allevents.in/lowell/craft-shows",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 0,
+      "items": [],
+      "checkedAt": "2026-12-24T00:07:51.381Z"
+    },
+    "allevents-hudsonville": {
+      "url": "https://allevents.in/hudsonville/craft-shows",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 0,
+      "items": [],
+      "checkedAt": "2026-12-24T00:07:52.090Z"
+    },
+    "allevents-grand-haven": {
+      "url": "https://allevents.in/grand-haven/craft-shows",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 0,
+      "items": [],
+      "checkedAt": "2026-12-24T00:07:52.789Z"
+    },
+    "fairsandfestivals-mi": {
+      "url": "https://www.fairsandfestivals.net/states/MI",
+      "hash": "7e495fcc3b724b445121012c94f145dbd7e2459e9a2dd8403ffefc9dcd78f227",
+      "etag": null,
+      "lastModified": "Thu, 24 Dec 2026 00:07:57 GMT",
+      "totalParsed": 211,
+      "items": [
+        {
+          "title": "2027 Hudsonville Spring Market",
+          "date": "2027-05-21",
+          "endDate": "2027-05-21",
+          "venue": "Hudsonville , MI Hudsonville Fairgrounds",
+          "city": "Hudsonville",
+          "area": "Nearby Kent County",
+          "url": "https://www.fairsandfestivals.net/events/details/2027-hudsonville-spring-market",
+          "sourceId": "fairsandfestivals-mi"
+        },
+        {
+          "title": "2027 East Grand Rapids Fine Art Fair",
+          "date": "2027-06-18",
+          "endDate": "2027-06-18",
+          "venue": "East Grand Rapids , MI Gaslight Village",
+          "city": "East Grand Rapids",
+          "area": "Grand Rapids",
+          "url": "https://www.fairsandfestivals.net/events/details/2027-east-grand-rapids-fine-art-fair",
+          "sourceId": "fairsandfestivals-mi"
+        },
+        {
+          "title": "2027 Hudsonville Fall Market",
+          "date": "2027-09-24",
+          "endDate": "2027-09-24",
+          "venue": "Hudsonville , MI Hudsonville Fairgrounds",
+          "city": "Hudsonville",
+          "area": "Nearby Kent County",
+          "url": "https://www.fairsandfestivals.net/events/details/2027-hudsonville-fall-market",
+          "sourceId": "fairsandfestivals-mi"
+        }
+      ],
+      "checkedAt": "2026-12-24T00:07:57.178Z"
+    },
+    "grandville-dda-ical": {
+      "url": "https://downtowngrandville.com/?ical=1",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 5,
+      "items": [],
+      "checkedAt": "2026-12-24T00:08:01.579Z"
+    },
+    "gps-harvestfest": {
+      "url": "https://www.gpsbulldogs.org/apps/pages/harvestfest",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": null,
+      "lastModified": null,
+      "totalParsed": 1,
+      "items": [],
+      "checkedAt": "2026-12-24T00:08:02.417Z"
+    },
+    "vendorsmap-gr": {
+      "url": "https://vendorsmap.com/cities/grand-rapids",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "etag": "W/\"c1yvcmnq1062aa\"",
+      "lastModified": null,
+      "totalParsed": 23,
+      "items": [],
+      "checkedAt": "2026-12-24T00:08:03.127Z"
+    }
+  }
+}

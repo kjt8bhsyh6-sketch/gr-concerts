@@ -40,6 +40,7 @@ const DEFAULT_BASE = 'https://grhappenings.com';
 const PAGES = [
   { name: 'home', path: '/' },
   { name: 'sports', path: '/sports' },
+  { name: 'craft-shows', path: '/craft-shows' },
   { name: 'seasonal', path: '/seasonal' },
   { name: 'privacy', path: '/privacy' },
   { name: 'submit', path: '/submit' },

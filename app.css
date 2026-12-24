@@ -448,3 +448,18 @@ body.app-page header > .refresh-btn { display: none !important; }
 .ap-final .ap-actions { align-items: center; }
 .ap-final .ap-play:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 body.app-page .footer-tm { margin: 4px 0 0; font-size: 0.8125rem; color: var(--ink-muted); }
+
+/* Keep 5 tabs (Concerts · Sports · Craft Shows · Seasonal · App) + Sign in on one row on 360-480px phones */
+@media (max-width: 480px) {
+  .app-nav { gap: 4px 5px; justify-content: space-between; }
+  .app-nav a, .app-nav button { min-width: 0; font-size: 0.8125rem; padding-left: 0; padding-right: 0; }
+  .app-nav .app-nav-account { margin-left: 0; }
+}
+@media (max-width: 374px) {
+  .app-nav { gap: 4px 3px; }
+  .app-nav a, .app-nav button { font-size: 0.75rem; }
+}
+@media (max-width: 340px) {
+  .app-nav { gap: 4px 2px; }
+  .app-nav a, .app-nav button { font-size: 0.6875rem; letter-spacing: -0.02em; }
+}
