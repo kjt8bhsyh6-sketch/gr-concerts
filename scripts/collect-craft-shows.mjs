@@ -292,14 +292,14 @@ function sleep(ms) {
   return new Promise(r => setTimeout(r, ms));
 }
 
-async function fetchSource(source, prevState) {
+async function fetchSource(source, prevState, fetchImpl = fetch) {
   const headers = { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,text/calendar,*/*;q=0.8' };
   if (prevState?.etag) headers['If-None-Match'] = prevState.etag;
   if (prevState?.lastModified) headers['If-Modified-Since'] = prevState.lastModified;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch(source.url, { headers, redirect: 'follow', signal: ctrl.signal });
+    const res = await fetchImpl(source.url, { headers, redirect: 'follow', signal: ctrl.signal });
     const etag = res.headers.get('etag') || prevState?.etag || null;
     const lastModified = res.headers.get('last-modified') || prevState?.lastModified || null;
     if (res.status === 304) {
@@ -319,8 +319,24 @@ export async function runCollector(opts = {}) {
   const statePath = opts.statePath || DEFAULT_STATE;
   const today = opts.today || detroitToday();
   let state = { version: 1, updatedAt: null, sources: {} };
-  if (fs.existsSync(statePath)) {
-    try { state = JSON.parse(fs.readFileSync(statePath, 'utf8')); } catch { /* start fresh */ }
+  let rawState = null;
+  try {
+    rawState = fs.readFileSync(statePath, 'utf8');
+  } catch (err) {
+    // Only a missing state file starts fresh. Any other read error stops the run.
+    if (!err || err.code !== 'ENOENT') {
+      throw new Error('Could not read collector state file ' + statePath + ': ' + String(err && err.message || err) + '. Left unchanged.');
+    }
+  }
+  if (rawState !== null) {
+    try {
+      state = JSON.parse(rawState);
+    } catch (err) {
+      throw new Error('Collector state file ' + statePath + ' is not valid JSON (' + String(err && err.message || err) + '). Left unchanged; fix or restore it before running again.');
+    }
+    if (!state || typeof state !== 'object' || Array.isArray(state) || (state.sources != null && (typeof state.sources !== 'object' || Array.isArray(state.sources)))) {
+      throw new Error('Collector state file ' + statePath + ' has an unexpected shape. Left unchanged; fix or restore it before running again.');
+    }
   }
   state.sources = state.sources || {};
 
@@ -333,7 +349,7 @@ export async function runCollector(opts = {}) {
     const src = SOURCES[i];
     if (i > 0) await sleep(GAP_MS);
     const prev = state.sources[src.id] || null;
-    const fetched = await fetchSource(src, prev);
+    const fetched = await fetchSource(src, prev, opts.fetchImpl || fetch);
 
     if (fetched.notModified && prev) {
       results.push({
@@ -392,10 +408,14 @@ export async function runCollector(opts = {}) {
     fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
   }
 
+  const failedSources = results.filter(r => r.error).length;
   return {
     today,
     dryRun,
     sourcesChecked: results.length,
+    failedSources,
+    succeededSources: results.length - failedSources,
+    allSourcesFailed: results.length > 0 && failedSources === results.length,
     changedSources,
     unchangedSources: results.length - changedSources,
     totalUpcomingMatches: allUpcoming.length,
@@ -417,6 +437,17 @@ function parseArgs(argv) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const opts = parseArgs(process.argv.slice(2));
-  const summary = await runCollector(opts);
+  let summary;
+  try {
+    summary = await runCollector(opts);
+  } catch (err) {
+    console.error(String(err && err.message || err));
+    process.exit(1);
+  }
   console.log(JSON.stringify(summary, null, 2));
+  // A run where every source failed is a failure, so a scheduled run does not look green.
+  if (summary.allSourcesFailed) {
+    console.error('All ' + summary.sourcesChecked + ' craft-show sources failed; exiting non-zero.');
+    process.exitCode = 1;
+  }
 }
