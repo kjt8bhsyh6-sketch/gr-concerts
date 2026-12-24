@@ -88,12 +88,17 @@ function realIsoDate(s) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
-test('craft-shows.js dates are real ISO dates matching the verified Farmgirl Flea dates', () => {
+test('craft-shows.js dates are real ISO dates matching the 7 verified 2027 craft shows', () => {
   const ctx = {};
   vm.runInNewContext(read('craft-shows.js') + '; this.CRAFT_SHOWS = CRAFT_SHOWS;', ctx);
   const expected = {
     'farmgirl-flea-spring-market-2027': { date: '2027-05-21', end: '2027-05-22', link: 'https://www.farmgirlflea.com/spring-market' },
     'farmgirl-flea-fall-market-2027': { date: '2027-09-24', end: '2027-09-25', link: 'https://www.farmgirlflea.com/fall-market' },
+    'sandy-pines-craft-vendor-show-memorial-2027': { date: '2027-05-29', end: '2027-05-29', link: 'https://sandypines.com/event/craft-vendor-show/2027-05-29/', town: 'Hopkins' },
+    'sandy-pines-craft-vendor-show-fourth-of-july-2027': { date: '2027-07-03', end: '2027-07-03', link: 'https://sandypines.com/event/craft-vendor-show/2027-05-29/', town: 'Hopkins' },
+    'sandy-pines-craft-vendor-show-christmas-2027': { date: '2027-08-07', end: '2027-08-07', link: 'https://sandypines.com/event/craft-vendor-show/2027-05-29/', town: 'Hopkins' },
+    'sandy-pines-craft-vendor-show-labor-day-2027': { date: '2027-09-04', end: '2027-09-04', link: 'https://sandypines.com/event/craft-vendor-show/2027-05-29/', town: 'Hopkins' },
+    'east-grand-rapids-fine-art-fair-2027': { date: '2027-06-18', end: '2027-06-20', link: 'https://www.theguild.org/fair/egr-fine-art-fair/', town: 'East Grand Rapids' },
   };
   assert.equal(ctx.CRAFT_SHOWS.length, Object.keys(expected).length);
   for (const s of ctx.CRAFT_SHOWS) {
@@ -106,7 +111,23 @@ test('craft-shows.js dates are real ISO dates matching the verified Farmgirl Fle
     assert.equal(s.date, e.date, s.id + ' start date');
     assert.equal(s.end, e.end, s.id + ' end date');
     assert.equal(s.link, e.link, s.id + ' primary link');
+    if (e.town) assert.equal(s.town, e.town, s.id + ' town');
     assert.ok(s.dates.includes(String(Number(s.date.slice(8)))), s.id + ' display dates include start day');
+  }
+});
+
+test('every craft show uses one of the 4 Area pills, ids are unique, and data is in date order', () => {
+  const ctx = {};
+  vm.runInNewContext(read('craft-shows.js') + '; this.CRAFT_SHOWS = CRAFT_SHOWS;', ctx);
+  const pills = ['Grand Rapids', 'Grandville & Wyoming', 'Nearby Kent County', 'Holland & Lakeshore'];
+  const ids = new Set();
+  let prev = '';
+  for (const s of ctx.CRAFT_SHOWS) {
+    assert.ok(pills.includes(s.area), s.id + ' area is an Area pill: ' + s.area);
+    assert.ok(!ids.has(s.id), 'unique id: ' + s.id);
+    ids.add(s.id);
+    assert.ok(s.date >= prev, s.id + ' is in date order');
+    prev = s.date;
   }
 });
 
