@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23",
-  "count": 227,
+  "generated": "2026-12-25",
+  "count": 230,
   "pending": [
     {
       "artist": "2026 Winter Sketch Comedy Show (Dec 11–Jan 23)",
@@ -11,16 +11,6 @@
       "venue": "The Comedy Project",
       "link": "https://www.crowdwork.com/e/2026-winter-sketch-comedy-show",
       "added": "2026-10-22"
-    },
-    {
-      "artist": "Paul Perry (live music, Ascend Lounge)",
-      "week": "this",
-      "dates": [
-        "2026-12-24"
-      ],
-      "venue": "Soaring Eagle Casino & Resort",
-      "link": "https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-24/",
-      "added": "2026-12-01"
     },
     {
       "artist": "Nathan Walton & the Remedy",
@@ -1054,6 +1044,16 @@
       "added": "2026-12-16"
     },
     {
+      "artist": "West Michigan Choral Lab Concert",
+      "week": "later",
+      "dates": [
+        "2027-01-30"
+      ],
+      "venue": "Fountain Street Church",
+      "link": "https://fountainstreet.churchcenter.com/calendar/event/244572525",
+      "added": "2026-12-24"
+    },
+    {
       "artist": "Lily Bomb + Zero Sun + Two Dollar Bills (rescheduled from Dec 9, 2026)",
       "week": "later",
       "dates": [
@@ -1062,6 +1062,16 @@
       "venue": "The Pyramid Scheme",
       "link": "https://www.ticketweb.com/event/rescheduled-lily-bomb-zero-the-pyramid-scheme-tickets/14435274",
       "added": "2026-11-12"
+    },
+    {
+      "artist": "West Michigan Choral Concert",
+      "week": "later",
+      "dates": [
+        "2027-01-31"
+      ],
+      "venue": "Fountain Street Church",
+      "link": "https://fountainstreet.churchcenter.com/calendar/event/244572621",
+      "added": "2026-12-24"
     },
     {
       "artist": "Winter Nights: Grand Rapids Ballet",
@@ -1395,6 +1405,16 @@
       "added": "2026-12-21"
     },
     {
+      "artist": "Concert – Grand Rapids String Quartet",
+      "week": "later",
+      "dates": [
+        "2027-02-19"
+      ],
+      "venue": "Fountain Street Church",
+      "link": "https://fountainstreet.churchcenter.com/calendar/event/242114623",
+      "added": "2026-12-24"
+    },
+    {
       "artist": "Buffalo Traffic Jam – Pictures of You Tour",
       "week": "later",
       "dates": [
@@ -1453,6 +1473,16 @@
       "venue": "Coral Gables (Saugatuck)",
       "link": "https://www.saugatuckcomedy.com/product/tom-e-thompson-ray-roberts/WN72U3353QGAZUJXH674DY5K",
       "added": "2026-12-22"
+    },
+    {
+      "artist": "Anime Night feat. Shadow Realm (18+)",
+      "week": "later",
+      "dates": [
+        "2027-02-20"
+      ],
+      "venue": "The Pyramid Scheme",
+      "link": "https://www.ticketweb.com/event/anime-night-feat-shadow-realm-the-pyramid-scheme-tickets/15126883",
+      "added": "2026-12-24"
     },
     {
       "artist": "DOOM GONG",

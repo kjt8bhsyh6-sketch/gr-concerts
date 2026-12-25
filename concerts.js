@@ -5,7 +5,7 @@
 // and appear in "Just Announced" at the top of the page.
 // affiliate (optional): a partner/affiliate URL for the SAME official seller. If set, the Tickets button uses it;
 // otherwise it uses link. See EDITING.md for the rules. Example: affiliate:"https://..."
-const LAST_UPDATED = "Dec 23, 2026";
+const LAST_UPDATED = "Dec 25, 2026";
 const CONCERTS = [
   { week:"this", artist:"Mustard Plug's Annual Ska-liday Show (with Flatfoot 56, Wack Trucks, Dance Contraption)", venue:"The Intersection (main room)", date:"2026-12-26", time:"7:00 PM", genre:"Ska", link:"https://www.etix.com/ticket/p/84039906/mustard-plugs-annual-skaliday-show-with-flatfoot-56wack-trucks-and-dance-contraption-grand-rapids-the-intersection", added:"2026-10-19" },
   { week:"this", artist:"Nathan Walton & the Remedy", venue:"Horrocks Market", date:"2026-12-26", time:"5:00 PM", genre:"Live Music", link:"https://www.horrocksmarket.com/events", added:"2026-11-19" },
@@ -380,7 +380,6 @@ const CONCERTS = [
   { week:"this", artist:"Jazz Jam w/ Tommy Pancy (Dec 27)", venue:"Speciation Artisan Ales", date:"2026-12-27", time:"5:00 PM", genre:"Jazz", link:"https://speciationartisanales.com/events/jazz-jam-12-27", added:"2026-11-20" },
   { week:"later", artist:"Barely Alive presents RECONNECT Tour (support TBA) (18+)", venue:"Elevation (at The Intersection)", date:"2027-02-20", time:"9:00 PM", genre:"Electronic", link:"https://www.etix.com/ticket/p/45601740/barely-alive-presents-reconnect-tour-grand-rapids-the-intersection-elevation", added:"2026-11-20" },
   { week:"later", artist:"The Toasters – 46 Years in Ska", venue:"The Pyramid Scheme", date:"2027-03-23", time:"7:00 PM", genre:"Ska", link:"https://www.ticketweb.com/event/the-toasters-46-the-pyramid-scheme-tickets/14445884", added:"2026-11-23" },
-  { week:"this", artist:"Paul Perry (live music, Ascend Lounge)", venue:"Soaring Eagle Casino & Resort", date:"2026-12-24", time:"5:00 PM", genre:"Live Music", link:"https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-24/", added:"2026-12-01" },
   { week:"this", artist:"Risque (Ascend Lounge)", venue:"Soaring Eagle Casino & Resort", date:"2026-12-26", time:"10:00 PM", genre:"Live Music", link:"https://soaringeaglecasino.com/events/risque/", added:"2026-12-01" },
   { week:"next", artist:"Hypakritz (Ascend Lounge)", venue:"Soaring Eagle Casino & Resort", date:"2026-12-29", time:"10:00 PM", genre:"Live Music", link:"https://soaringeaglecasino.com/events/hypakritz/", added:"2026-12-01" },
   { week:"next", artist:"Y'all Band (Ascend Lounge)", venue:"Soaring Eagle Casino & Resort", date:"2026-12-30", time:"9:00 PM", genre:"Live Music", link:"https://soaringeaglecasino.com/events/yall-band/", added:"2026-12-01" },
@@ -469,7 +468,6 @@ const CONCERTS = [
   { week:"later", artist:"Ostia World Trio", venue:"Horrocks Market", date:"2027-01-21", time:"5:00 PM", genre:"Live Music", link:"https://www.horrocksmarket.com/events", added:"2026-12-16" },
   { week:"later", artist:"Midnight Vinyl", venue:"Horrocks Market", date:"2027-01-23", time:"5:00 PM", genre:"Live Music", link:"https://www.horrocksmarket.com/events", added:"2026-12-16" },
   { week:"later", artist:"Edye & Mike", venue:"Horrocks Market", date:"2027-01-29", time:"5:00 PM", genre:"Live Music", link:"https://www.horrocksmarket.com/events", added:"2026-12-16" },
-  { week:"this", artist:"Open Mic DJ Night: DJ Grey Sky, Antholo-G (free, 21+)", venue:"Mulligan's Pub", date:"2026-12-24", time:"9:00 PM", genre:"Open Mic", link:"https://mulliganspubgr.com/", added:"2026-12-16" },
   { week:"this", artist:"The Bloody Pickups, TBD (free, 21+)", venue:"Mulligan's Pub", date:"2026-12-26", time:"10:00 PM", genre:"Live Music", link:"https://mulliganspubgr.com/", added:"2026-12-16" },
   { week:"next", artist:"New Year's Eve: Fermented Plague, Furnace Winds, Cast the Veil (free, 21+)", venue:"Mulligan's Pub", date:"2026-12-31", time:"9:00 PM", genre:"Live Music", link:"https://mulliganspubgr.com/", added:"2026-12-16" },
   { week:"next", artist:"Unity in Music (free, 21+)", venue:"Mulligan's Pub", date:"2027-01-02", time:"10:00 PM", genre:"Live Music", link:"https://mulliganspubgr.com/", added:"2026-12-16" },
@@ -596,4 +594,10 @@ const CONCERTS = [
   { week:"later", artist:"GVSU Wind Symphony Concert (Louis Armstrong Theatre)", venue:"GVSU Haas Center for Performing Arts", date:"2027-04-16", time:"7:30 PM", genre:"Classical", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/d8b14ce3-4bb7-42ee-87de-93dae806e696", added:"2026-12-22" },
   { week:"later", artist:"Guest Artist Recital: Maxim Lando, Gilmore Piano Festival", venue:"GVSU Haas Center for Performing Arts", date:"2027-04-18", time:"2:00 PM", genre:"Classical", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/fe38f906-ce29-4655-99bf-39a7da40dc7f", added:"2026-12-22" },
   { week:"later", artist:"GVSU Spring Dance Concert (Apr 24, 7:00 PM & Apr 25, 2:00 PM; free; Louis Armstrong Theatre)", venue:"GVSU Haas Center for Performing Arts", date:"2027-04-24", time:"7:00 PM", genre:"Dance", link:"https://www.gvsu.edu/mtd/module/79aaee59-6d1b-48aa-bea3-52de6bfb8896/event/b3c65882-91c1-459d-a1da-c7440823a592", added:"2026-12-22" },
+  { week:"later", artist:"West Michigan Choral Lab Concert", venue:"Fountain Street Church", date:"2027-01-30", time:"4:00 PM", genre:"Choral", link:"https://fountainstreet.churchcenter.com/calendar/event/244572525", added:"2026-12-24" },
+  { week:"later", artist:"West Michigan Choral Concert", venue:"Fountain Street Church", date:"2027-01-31", time:"4:00 PM", genre:"Choral", link:"https://fountainstreet.churchcenter.com/calendar/event/244572621", added:"2026-12-24" },
+  { week:"later", artist:"Concert – Grand Rapids String Quartet", venue:"Fountain Street Church", date:"2027-02-19", time:"7:00 PM", genre:"Classical", link:"https://fountainstreet.churchcenter.com/calendar/event/242114623", added:"2026-12-24" },
+  { week:"later", artist:"Anime Night feat. Shadow Realm (18+)", venue:"The Pyramid Scheme", date:"2027-02-20", time:"6:00 PM", genre:"Dance Party", link:"https://www.ticketweb.com/event/anime-night-feat-shadow-realm-the-pyramid-scheme-tickets/15126883", added:"2026-12-24" },
+  { week:"later", artist:"Duke Tumatoe & The Power Trio (21+)", venue:"Tip Top Deluxe Bar & Grill", date:"2027-03-13", time:"8:00 PM", genre:"Blues", link:"https://www.ticketweb.com/event/duke-tumatoe-the-power-tip-top-deluxe-bar-tickets/15138133", added:"2026-12-24" },
+  { week:"later", artist:"Expressions Dance: Winter Performance Showcase 2027", venue:"Wealthy Theatre", date:"2027-01-23", time:"1:00 PM", genre:"Dance", link:"https://grcmc.org/event/expressions-dance-winter-performance-showcase-2027/1812", added:"2026-12-24" },
 ];

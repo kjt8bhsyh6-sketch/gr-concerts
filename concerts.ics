@@ -35,28 +35,6 @@ DESCRIPTION:Comedy\, 7:00 PM. Tickets/info: https://www.crowdwork.com/e/20
 URL:https://www.crowdwork.com/e/2026-winter-sketch-comedy-show
 END:VEVENT
 BEGIN:VEVENT
-UID:2026-12-24-paul-perry-live-music-ascend-lounge@gr-concerts
-DTSTAMP:20261201T120000Z
-DTSTART;TZID=America/Detroit:20261224T170000
-DTEND;TZID=America/Detroit:20261224T200000
-SUMMARY:Paul Perry (live music\, Ascend Lounge)
-LOCATION:Soaring Eagle Casino & Resort\, Grand Rapids\, MI
-DESCRIPTION:Live Music\, 5:00 PM. Tickets/info: https://soaringeaglecasino
- .com/events/paul-perry-2-2/2026-12-24/ (confirm details with the venue)
-URL:https://soaringeaglecasino.com/events/paul-perry-2-2/2026-12-24/
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-24-open-mic-dj-night-dj-grey-sky-antholo-g-free-21@gr-concerts
-DTSTAMP:20261216T120000Z
-DTSTART;TZID=America/Detroit:20261224T210000
-DTEND;TZID=America/Detroit:20261225T000000
-SUMMARY:Open Mic DJ Night: DJ Grey Sky\, Antholo-G (free\, 21+)
-LOCATION:Mulligan's Pub\, Grand Rapids\, MI
-DESCRIPTION:Open Mic\, 9:00 PM. Tickets/info: https://mulliganspubgr.com/ 
- (confirm details with the venue)
-URL:https://mulliganspubgr.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-26-mustard-plug-s-annual-ska-liday-show-with-g22z6v@gr-concert
  s
 DTSTAMP:20261019T120000Z
@@ -2173,6 +2151,20 @@ DESCRIPTION:Comedy\, 8:00 PM. Tickets/info: https://www.saugatuckcomedy.co
 URL:https://www.saugatuckcomedy.com/product/allen-trieu-darius-walker/17
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-23-expressions-dance-winter-performance-showc-1e5im8@gr-concer
+ ts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270123T130000
+DTEND;TZID=America/Detroit:20270123T160000
+SUMMARY:Expressions Dance: Winter Performance Showcase 2027
+LOCATION:Wealthy Theatre\, Grand Rapids\, MI
+DESCRIPTION:Dance\, 1:00 PM. Tickets/info: https://grcmc.org/event/express
+ ions-dance-winter-performance-showcase-2027/1812 (confirm details with th
+ e venue)
+URL:https://grcmc.org/event/expressions-dance-winter-performance-showcase-
+ 2027/1812
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-24-alexandra-kay-the-one-woman-show@gr-concerts
 DTSTAMP:20261029T120000Z
 DTSTART;TZID=America/Detroit:20270124T200000
@@ -2602,6 +2594,17 @@ URL:https://www.ticketweb.com/event/crooked-root-tip-top-deluxe-bar-ticket
  s/15062793
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-30-west-michigan-choral-lab-concert@gr-concerts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270130T160000
+DTEND;TZID=America/Detroit:20270130T190000
+SUMMARY:West Michigan Choral Lab Concert
+LOCATION:Fountain Street Church\, Grand Rapids\, MI
+DESCRIPTION:Choral\, 4:00 PM. Tickets/info: https://fountainstreet.churchc
+ enter.com/calendar/event/244572525 (confirm details with the venue)
+URL:https://fountainstreet.churchcenter.com/calendar/event/244572525
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-31-josh-rose-drew-nelson-acoustic-stew-music-guild@gr-concerts
 DTSTAMP:20261022T120000Z
 DTSTART;TZID=America/Detroit:20270131T150000
@@ -2652,6 +2655,17 @@ DESCRIPTION:Family Show\, 12:00 PM. Tickets/info: https://sectionlive.com/
  irm details with the venue)
 URL:https://sectionlive.com/event/the-rock-and-roll-playhouse/the-stache/g
  rand-rapids-michigan/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-31-west-michigan-choral-concert@gr-concerts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270131T160000
+DTEND;TZID=America/Detroit:20270131T190000
+SUMMARY:West Michigan Choral Concert
+LOCATION:Fountain Street Church\, Grand Rapids\, MI
+DESCRIPTION:Choral\, 4:00 PM. Tickets/info: https://fountainstreet.churchc
+ enter.com/calendar/event/244572621 (confirm details with the venue)
+URL:https://fountainstreet.churchcenter.com/calendar/event/244572621
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-02-winter-nights-grand-rapids-ballet@gr-concerts
@@ -3730,6 +3744,17 @@ URL:https://www.ticketweb.com/event/loudernow-emo-and-the-pyramid-scheme-t
  ickets/15118783
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-19-concert-grand-rapids-string-quartet@gr-concerts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270219T190000
+DTEND;TZID=America/Detroit:20270219T220000
+SUMMARY:Concert – Grand Rapids String Quartet
+LOCATION:Fountain Street Church\, Grand Rapids\, MI
+DESCRIPTION:Classical\, 7:00 PM. Tickets/info: https://fountainstreet.chur
+ chcenter.com/calendar/event/242114623 (confirm details with the venue)
+URL:https://fountainstreet.churchcenter.com/calendar/event/242114623
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-20-buffalo-traffic-jam-pictures-of-you-tour@gr-concerts
 DTSTAMP:20261019T120000Z
 DTSTART;TZID=America/Detroit:20270220T190000
@@ -3848,6 +3873,19 @@ DESCRIPTION:Comedy\, 8:00 PM. Tickets/info: https://www.saugatuckcomedy.co
  tails with the venue)
 URL:https://www.saugatuckcomedy.com/product/tom-e-thompson-ray-roberts/WN7
  2U3353QGAZUJXH674DY5K
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-20-anime-night-feat-shadow-realm-18@gr-concerts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270220T180000
+DTEND;TZID=America/Detroit:20270220T210000
+SUMMARY:Anime Night feat. Shadow Realm (18+)
+LOCATION:The Pyramid Scheme\, Grand Rapids\, MI
+DESCRIPTION:Dance Party\, 6:00 PM. Tickets/info: https://www.ticketweb.com
+ /event/anime-night-feat-shadow-realm-the-pyramid-scheme-tickets/15126883 
+ (confirm details with the venue)
+URL:https://www.ticketweb.com/event/anime-night-feat-shadow-realm-the-pyra
+ mid-scheme-tickets/15126883
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-21-shovels-rope@gr-concerts
@@ -4794,6 +4832,19 @@ DESCRIPTION:Live Music\, 7:00 PM. Tickets/info: https://www.etix.com/ticke
  he-stache (confirm details with the venue)
 URL:https://www.etix.com/ticket/p/77368943/millington-plus-potionseller-gr
  and-rapids-the-intersection-the-stache
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-13-duke-tumatoe-the-power-trio-21@gr-concerts
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/Detroit:20270313T200000
+DTEND;TZID=America/Detroit:20270313T230000
+SUMMARY:Duke Tumatoe & The Power Trio (21+)
+LOCATION:Tip Top Deluxe Bar & Grill\, Grand Rapids\, MI
+DESCRIPTION:Blues\, 8:00 PM. Tickets/info: https://www.ticketweb.com/event
+ /duke-tumatoe-the-power-tip-top-deluxe-bar-tickets/15138133 (confirm deta
+ ils with the venue)
+URL:https://www.ticketweb.com/event/duke-tumatoe-the-power-tip-top-deluxe-
+ bar-tickets/15138133
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-14-denny-love-show-love-tour@gr-concerts

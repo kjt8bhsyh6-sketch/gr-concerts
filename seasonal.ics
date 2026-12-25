@@ -7,34 +7,6 @@ X-WR-CALNAME:Grand Rapids Seasonal Events
 X-WR-TIMEZONE:America/Detroit
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
-UID:2026-11-18-grand-rapids-christkindl-markt@gr-seasonal
-DTSTAMP:20261019T120000Z
-DTSTART;VALUE=DATE:20261118
-DTEND;VALUE=DATE:20261225
-SUMMARY:Grand Rapids Christkindl Markt
-LOCATION:Downtown Market\, 435 Ionia Ave SW\, Grand Rapids\, MI
-DESCRIPTION:Holiday Market. Nov 18–Dec 24 · Wed 11 AM–8 PM\, Thu–Fri 11 AM
- –9 PM\, Sat 10 AM–9 PM\, Sun 10 AM–8 PM · closed Mon/Tue & Thanksgiving\;
-  special hours Nov 25 10 AM–5 PM\, Dec 21–23 11 AM–9 PM\, Dec 24 10 AM–3 
- PM. Info: https://christkindlmarktgr.com/ (confirm details with the organ
- izer)
-URL:https://christkindlmarktgr.com/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-11-18-holiday-market-at-studio-park@gr-seasonal
-DTSTAMP:20261019T120000Z
-DTSTART;VALUE=DATE:20261118
-DTEND;VALUE=DATE:20261224
-SUMMARY:Holiday Market at Studio Park
-LOCATION:Studio Park Piazza\, downtown\, Grand Rapids\, MI
-DESCRIPTION:Holiday Market. Nov 18–Dec 23 · Wed–Sun (closed Mon/Tue & Than
- ksgiving)\; final days Dec 21–23 open Mon–Wed 1–9 PM. Info: https://www.s
- tudioparkgr.com/holiday-market (confirm details with the organizer)
-URL:https://www.studioparkgr.com/holiday-market
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-11-23-enlighten-at-meijer-gardens@gr-seasonal
 DTSTAMP:20261019T120000Z
 DTSTART;VALUE=DATE:20261123

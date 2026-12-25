@@ -2,25 +2,12 @@
   "title": "Grand Rapids Happenings — this week",
   "home": "https://grhappenings.com/",
   "timezone": "America/Detroit",
-  "week_start": "2026-12-23",
+  "week_start": "2026-12-25",
   "week_end": "2026-12-27",
-  "generated": "2026-12-23T05:34:20-05:00",
-  "commit": "6703d6a",
+  "generated": "2026-12-25T06:09:48-05:00",
+  "commit": "fd365f4",
   "status": "checked",
   "events": [
-    {
-      "corridor": "seasonal",
-      "title": "Grand Rapids Christkindl Markt",
-      "venue": "Downtown Market, 435 Ionia Ave SW",
-      "date": "2026-11-18",
-      "genre": "Holiday Market",
-      "url": "https://grhappenings.com/seasonal?event=ev-2026-11-18-grand-rapids-christkindl-markt",
-      "source": "https://christkindlmarktgr.com/",
-      "status": "verified",
-      "end": "2026-12-24",
-      "when": "Nov 18–Dec 24 · Wed 11 AM–8 PM, Thu–Fri 11 AM–9 PM, Sat 10 AM–9 PM, Sun 10 AM–8 PM · closed Mon/Tue & Thanksgiving; special hours Nov 25 10 AM–5 PM, Dec 21–23 11 AM–9 PM, Dec 24 10 AM–3 PM",
-      "id": "seasonal|2026-11-18|Downtown Market, 435 Ionia Ave SW|Grand Rapids Christkindl Markt"
-    },
     {
       "corridor": "seasonal",
       "title": "Victorian Christmas & Winter Afternoon Tea at High Tea GR",
