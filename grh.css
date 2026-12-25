@@ -3152,3 +3152,53 @@
 }
 #view-craft .qa-btn svg,
 #craft-sheet .qa-btn svg { width: 16px; height: 16px; }
+
+/* === Classes & Creative Studios (/classes) === */
+@media (min-width: 721px) {
+  .section-nav { column-gap: 20px; }
+}
+.classes-intro { margin: 16px 0 4px; }
+.classes-intro h2 { margin: 0 0 6px; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 850; color: var(--ink); }
+.classes-intro p { margin: 0; max-width: 70ch; color: var(--ink-muted); font-size: 1rem; line-height: 1.5; }
+.classes-filters { display: block; margin-top: 16px; }
+.studio-group { margin-top: 20px; }
+.studio-group .day-header-left, .studio-group .day-meta { min-width: 0; }
+.studio-group .season-header { flex-wrap: wrap; gap: 6px 12px; }
+.studio-group .season-header .day-weekday { white-space: normal; overflow-wrap: anywhere; }
+.studio-group .day-count { white-space: normal; }
+.classes-filters #q-classes { min-height: 44px; }
+.studio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.studio-card { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line, #dcdde8); border-radius: 12px; padding: 16px; }
+.studio-kicker { margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.studio-name { margin: 0 0 6px; font-size: 1.125rem; line-height: 1.25; font-weight: 800; color: var(--ink); overflow-wrap: anywhere; }
+.studio-offer { margin: 0 0 12px; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.5; }
+.studio-note { margin: -4px 0 12px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px; border-radius: 6px; background: #FFF7E6; border: 1px solid #E8C27A; color: #5A3A00; font-size: 0.875rem; font-weight: 700; }
+.studio-cta { margin-top: auto; }
+.studio-cta-pending { margin-top: auto; font-size: 0.875rem; color: var(--ink-muted); font-weight: 600; }
+#view-classes .btn-buy { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 64px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--navy, #14142a); color: #fff; font: inherit; font-weight: 700; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; cursor: pointer; }
+#view-classes .btn-buy:hover { background: #26264a; }
+#view-classes .btn-buy:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+.studio-empty { margin-top: 20px; padding: 24px 20px; background: #fff; border: 1px solid var(--line, #dcdde8); border-radius: 12px; }
+.studio-empty h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+.studio-empty p { margin: 0 0 14px; color: var(--ink-muted); font-size: 0.9375rem; }
+.monitor-card { margin-top: 28px; background: #fff; border: 1px solid var(--line, #dcdde8); border-left: 4px solid var(--gold, #F2A93B); border-radius: 12px; padding: 18px; }
+.monitor-card h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 800; color: var(--ink); }
+.monitor-card p { margin: 0; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.5; max-width: 70ch; }
+.monitor-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.monitor-list li { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: #F1F0EC; border: 1px solid #E3E0D9; font-size: 0.9375rem; font-weight: 600; color: #374151; }
+.suggest-studio-cta { margin: 18px 0 28px; padding: 18px 20px; background: var(--surface-tint, #FBF9F5); border: 1px solid var(--line, #dcdde8); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.suggest-studio-copy h2 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 800; color: var(--ink); }
+.suggest-studio-copy p { margin: 0; font-size: 0.9375rem; color: var(--ink-muted); line-height: 1.45; max-width: 60ch; }
+@media (max-width: 899px) {
+  .studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .classes-filters .area-scroll { flex-wrap: wrap; overflow-x: visible; }
+}
+@media (max-width: 599px) {
+  .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .studio-card { padding: 14px; }
+  .classes-intro h2 { font-size: 1.45rem; }
+  #view-classes .btn-buy { width: 100%; }
+  .suggest-studio-cta { padding: 16px; }
+}
