@@ -4,7 +4,7 @@
 // Served two ways: https://grhappenings.com/api/* (Worker route, first-party; sets HttpOnly cookie grh_s) and
 // https://grh-profiles.grhappenings.workers.dev/* (legacy; Bearer token only). The /api prefix is stripped.
 import { publicClick } from './click.js';
-import { publicEvents } from "./public-events.js";
+import { publicEvents, publicCategories, contentPublished } from "./public-events.js";
 import { handleSubmitEvent } from "./submit-event.js";
 import { loadData, matchPicks, renderEmail, listProfiles, unsubSig, unsubUrl, checkLinks, venuePage } from "./alerts.js";
 // Production origins. github.io stays while the old GitHub Pages copy still forwards visitors (legacy, Bearer token only).
@@ -232,7 +232,11 @@ export default {
 async function handle(req, env) {
     const url = new URL(req.url), path = url.pathname.replace(/^\/api(?=\/|$)/, "") || "/";
     // Private event submissions (own CORS: grhappenings.com + www only). Never publishes a listing.
+    // Signed publish webhook from GitHub Actions (HMAC-SHA256, own secret); before public/auth routes.
+    if (path === "/internal/content-published") return contentPublished(req, env);
     if (path === "/submit-event") return handleSubmitEvent(req, env);
+    // Dynamic categories manifest (open CORS, ETag); same pre-auth handling as the events feed.
+    if (path === "/public/categories") return publicCategories(req, env);
     // Public read-only events feed (open CORS, cached 10 min); handled before the credentialed-CORS/auth paths.
     if (path === "/public/events") return publicEvents(req, env);
   if (path === "/public/click") return publicClick(req, env);
