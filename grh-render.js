@@ -805,7 +805,7 @@
         '</div>' +
         '<div class="mast-hero">' +
           '<div class="mast-type">' +
-            '<p class="mast-kicker reveal">West Michigan · Concerts · Sports · Craft Shows · Seasonal</p>' +
+            '<p class="mast-kicker reveal">West Michigan · Concerts · Sports · Craft Shows · Classes · Seasonal</p>' +
             '<h1 class="mast-title reveal reveal-2"><span class="mast-line">Grand Rapids</span><span class="mast-line mast-line-2">Happenings</span></h1>' +
             '<p class="mast-sub-row reveal reveal-3"><span class="mast-subtitle" id="mast-subtitle">' + h(subText) + '</span><span class="mast-edition">' + h(fmtLongDate(today)) + '</span></p>' +
             '<p class="hero-live" id="hero-live">' + h(liveLine) + '</p>' +
@@ -826,6 +826,7 @@
           '<a href="index.html' + h(VER) + '"' + (page === 'concerts' ? ' aria-current="page"' : '') + '>Concerts</a>' +
           '<a href="sports.html' + h(VER) + '"' + (page === 'sports' ? ' aria-current="page"' : '') + '>Sports</a>' +
           '<a href="craft-shows.html' + h(VER) + '">Craft Shows</a>' +
+          '<a href="classes.html' + h(VER) + '">Classes</a>' +
           '<a href="seasonal.html' + h(VER) + '"' + (page === 'seasonal' ? ' aria-current="page"' : '') + '>Seasonal</a>' +
           '<a href="app.html' + h(VER) + '">App</a>' +
           '<a class="hdr-submit" href="submit.html">+ Submit an event</a>' +
