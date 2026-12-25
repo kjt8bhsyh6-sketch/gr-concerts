@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # publish webhook lists the data/content files changed in this push
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -34,3 +36,72 @@ jobs:
           LIVE_CHECK_NOW: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           LIVE_CHECK_OPEN_ISSUE: ${{ github.event_name == 'push' && '1' || inputs.open_issue && '1' || '' }}
         run: node scripts/live-check.mjs
+
+      # grh.content.published (Spec v1): after the live check passes, tell the Worker the new content is live so it
+      # purges + re-warms /api/public/events, ?format=v2 and /api/public/categories and writes content:stamp to KV.
+      # Skipped when the repo secret GRH_PUBLISH_WEBHOOK_SECRET is not set. The secret is never printed.
+      - name: Send grh.content.published webhook
+        if: success()
+        env:
+          GRH_PUBLISH_WEBHOOK_SECRET: ${{ secrets.GRH_PUBLISH_WEBHOOK_SECRET }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'EOF'
+          import crypto from "node:crypto";
+          import fs from "node:fs";
+          import { execFileSync } from "node:child_process";
+
+          const secret = process.env.GRH_PUBLISH_WEBHOOK_SECRET || "";
+          if (!secret) { console.log("grh.content.published: skipped (GRH_PUBLISH_WEBHOOK_SECRET not set)"); process.exit(0); }
+
+          const CONTENT = ["concerts.js", "sports.js", "seasonal.js", "craft-shows.js", "venues.js", "bios.js", "places-gr.json"];
+          const manual = process.env.EVENT_NAME === "workflow_dispatch";
+          let changed = [];
+          if (!manual) {
+            const head = process.env.COMMIT_SHA || "HEAD";
+            let before = process.env.BEFORE_SHA || "";
+            try {
+              if (!before || /^0+$/.test(before)) before = execFileSync("git", ["rev-parse", head + "~1"], { encoding: "utf8" }).trim();
+              changed = execFileSync("git", ["diff", "--name-only", before, head], { encoding: "utf8" }).split("\n").map(s => s.trim()).filter(Boolean);
+            } catch (e) {
+              console.log("grh.content.published: could not diff this push; treating content as changed");
+              changed = CONTENT.slice();
+            }
+          }
+          const changedContent = changed.filter(f => CONTENT.includes(f));
+          if (!manual && !changedContent.length) { console.log("grh.content.published: skipped (no data/content files changed)"); process.exit(0); }
+
+          const html = fs.readFileSync("index.html", "utf8");
+          const stamps = [...html.matchAll(/\?v=(\d{8,14})/g)].map(m => m[1]);
+          const stamp = stamps.sort((a, b) => stamps.filter(s => s === b).length - stamps.filter(s => s === a).length)[0] || null;
+          const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Detroit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+          const asUTC = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+          const offMin = Math.round((asUTC - Math.floor(Date.now() / 1000) * 1000) / 60000), a = Math.abs(offMin);
+          const off = (offMin < 0 ? "-" : "+") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0");
+          const published_at = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${off}`;
+
+          const body = JSON.stringify({
+            event: "grh.content.published",
+            commit: process.env.COMMIT_SHA || null,
+            stamp,
+            published_at,
+            changed_files: changedContent,
+            feeds: [
+              "https://grhappenings.com/api/public/events",
+              "https://grhappenings.com/api/public/categories",
+              "https://grhappenings.com/places-gr.json"
+            ]
+          });
+          const ts = String(Math.floor(Date.now() / 1000));
+          const sig = crypto.createHmac("sha256", secret).update(ts + "." + body).digest("hex");
+          const res = await fetch("https://grhappenings.com/api/internal/content-published", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-GRH-Timestamp": ts, "X-GRH-Signature": "sha256=" + sig, "User-Agent": "GRHappeningsLinkCheck/1.0 (+https://grhappenings.com)" },
+            body
+          });
+          const text = await res.text();
+          console.log("grh.content.published: HTTP " + res.status + " " + text.slice(0, 300));
+          if (!res.ok) process.exit(1);
+          EOF
