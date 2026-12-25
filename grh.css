@@ -3202,3 +3202,9 @@
   #view-classes .btn-buy { width: 100%; }
   .suggest-studio-cta { padding: 16px; }
 }
+
+/* ---- Classes tab: keep the 7-item phone nav (Concerts · Sports · Craft Shows · Classes · Seasonal · App · Sign in) on one row ---- */
+@media (max-width: 413px) {
+  .section-nav { column-gap: 1px !important; }
+  .section-nav a, .section-nav button { letter-spacing: -0.03em; }
+}
